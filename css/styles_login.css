@@ -1,0 +1,198 @@
+/* =========================================
+   COLORES DE FLOR DE AMATISTA
+========================================= */
+
+:root {
+    --primary: #E13ED7;
+    --secondary: #E074CB;
+    --tertiary: #C4005E;
+    --neutral: #72CCE0;
+
+    --background: #d2f3fc;
+    --white: #FFFFFF;
+
+    --text: #332536;
+    --text-light: #806F82;
+
+    --border: #F3C5E9;
+
+    --success: #D9F3DF;
+    --success-text: #287B3B;
+
+    --warning: #FFE5CF;
+    --warning-text: #A65B20;
+}
+
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* =========================================
+   FONDO DEL LOGIN
+========================================= */
+
+.login-bg {
+    min-height: 100vh;
+    background-color: var(--background);
+    background-image: radial-gradient(#72CCE0 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* =========================================
+   TARJETA DEL LOGIN
+========================================= */
+
+.card-bk {
+    width: 100%;
+    padding: 35px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(51, 37, 54, 0.12);
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.login-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   TÍTULOS
+========================================= */
+
+.card-bk h1 {
+    color: var(--tertiary);
+    font-weight: 700;
+}
+
+.card-bk p {
+    color: var(--text-light);
+}
+
+/* =========================================
+   CAMPOS DEL FORMULARIO
+========================================= */
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background-color: #FFFAFE;
+    color: var(--text);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(225, 62, 215, 0.12);
+}
+
+/* =========================================
+   BOTÓN DE INGRESO
+========================================= */
+
+.btn-wine {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--tertiary);
+    color: var(--white);
+    font-weight: 700;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-wine:hover {
+    background-color: #9F004D;
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   ENLACE VOLVER
+========================================= */
+
+.navlink {
+    color: var(--tertiary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navlink:hover {
+    color: var(--primary);
+}
+
+/* =========================================
+   MENSAJES DE ERROR
+========================================= */
+
+#err {
+    margin-top: 15px;
+}
+
+
+/* LOGO */
+
+.login-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .card-bk {
+        padding: 25px 20px;
+    }
+
+    .login-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+}

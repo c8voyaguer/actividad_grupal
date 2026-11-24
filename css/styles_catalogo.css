@@ -1,0 +1,24 @@
+/* =========================================
+   COLORES DE FLOR DE AMATISTA
+========================================= */
+
+:root {
+    --primary: #E13ED7;
+    --secondary: #E074CB;
+    --tertiary: #C4005E;
+    --neutral: #72CCE0;
+
+    --background: #d2f3fc;
+    --white: #FFFFFF;
+
+    --text: #332536;
+    --text-light: #806F82;
+
+    --border: #F3C5E9;
+
+    --success: #D9F3DF;
+    --success-text: #287B3B;
+
+    --warning: #FFE5CF;
+    --warning-text: #A65B20;
+}
