@@ -95,3 +95,105 @@
       font-size: 0.75rem;
       font-weight: 500;
     }
+
+    /* Login */
+    .login-bg {
+      min-height: 100vh;
+      background:
+        
+        radial-gradient(circle at 85% 80%, rgba(74, 88, 153, 0.16), transparent 32rem),
+        linear-gradient(135deg, var(--ds-neutral-bg), var(--ds-pink-light));
+    }
+
+    .place-items-center {
+      place-items: center;
+    }
+
+    .card-bk {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--ds-neutral-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 20px 45px rgba(74, 88, 153, 0.14),
+                  0 6px 18px rgba(131, 24, 67, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .text-gold {
+      color: var(--ds-fuchsia);
+    }
+
+    .text-muted-bk {
+      color: #64748b;
+    }
+
+    .navlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ds-berry);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .navlink:hover {
+      color: var(--ds-fuchsia);
+      transform: translateX(-2px);
+    }
+
+    .login-bg .form-label {
+      color: var(--ds-berry);
+      font-weight: 600;
+    }
+
+    .login-bg .form-control {
+      min-height: 48px;
+      border: 1px solid var(--ds-neutral-border);
+      border-radius: 0.75rem;
+      background-color: rgba(255, 255, 255, 0.82);
+      padding-inline: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-bg .form-control:focus {
+      border-color: var(--ds-fuchsia);
+      box-shadow: 0 0 0 0.25rem rgba(190, 24, 93, 0.12);
+      background-color: #ffffff;
+    }
+
+    .login-bg .form-control::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn-wine {
+      min-height: 48px;
+      border: 1px solid var(--ds-berry);
+      border-radius: 0.75rem;
+      background: var(--ds-berry);
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 18px rgba(131, 24, 67, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .btn-wine:hover,
+    .btn-wine:focus {
+      border-color: var(--ds-berry-dark);
+      background: var(--ds-berry-dark);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(131, 24, 67, 0.25);
+    }
+
+    @media (max-width: 575.98px) {
+      .login-bg .container {
+        padding-inline: 1rem;
+      }
+
+      .card-bk {
+        padding: 1.25rem !important;
+        border-radius: 1rem;
+      }
+    }
