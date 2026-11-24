@@ -1,137 +1,112 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flor De Amatista</title>
-  <!--links// bootstrap, bootstrap-icons, tailwind, google fonts-->
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossorigin="" href="https://fonts.gstatic.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-    rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles_index.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'brand-neutral': '#effbff',
-            'brand-neutral-dark': '#def8ff',
-            'brand-neutral-border': '#c8f0fb',
-            'brand-pink-light': '#fdf2f8',
-            'brand-pink-subtle': '#fce7f3',
-            'brand-pink-border': '#fbcfe8',
-            'brand-fuchsia': '#be185d',
-            'brand-amethyst': '#e13ed7',
-            'brand-berry': '#831843',
-            'brand-berry-dark': '#500724',
-            'brand-dusk': '#4a5899',
-          },
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-</head>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flor De Amatista</title>
+    <!--links// bootstrap, bootstrap-icons, tailwind, google fonts-->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles_index.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
 
 
-<body class="bg-mesh-glow">
+  <body class="bg-mesh-glow">
 
-  <!--header y navbar -->
-  <header class="sticky top navbar-glass">
-    <div class="container py-3">
-      <div class="d-flex align-items-center justify-content-between">
-        <!--logo-->
-        <a href="index.html" class="d-flex align-items-center text-decoration-none gap-3">
-          <div class="w-10 h-10 rounded-xl d-flex align-items-center justify-content-center shadow-sm">
-            <img src="#" alt="Logo">
+    <!--header y navbar -->
+    <header class="sticky top navbar-glass">
+      <div class="container py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <!--logo-->
+          <a href="index.html" class="d-flex align-items-center text-decoration-none gap-3">
+            <div class="w-10 h-10 rounded-xl d-flex align-items-center justify-content-center shadow-sm">
+              <img src="#" alt="Logo">
+            </div>
+            <div>
+              <span class="d-block fw-bold fs-5 tracking-light text-brand-berry leading-tight">Flor De Amatista</span>
+              <span class="d-block text-xs text-brand-fuchsia tracking-wider text-uppercase">Moda &amp; Donacion De
+                Prendas</span>
+            </div>
+          </a>
+          <!--navegacion centro-->
+          <nav class="d-none d-md-flex align-items-center gap-2">
+            <a class="px-3 py-1.5 rounded-full text-sm fw-medium text-slate-600 hover:text-brand-fuchsia hover:bg-white/60 transition text-decoration-none"
+              href="#">Inicio</a>
+            <a class="px-3 py-1.5 rounded-full text-sm fw-medium text-slate-600 hover:text-brand-fuchsia hover:bg-white/60 transition text-decoration-none"
+              href="#">Catalogo</a>
+            <a class="px-3 py-1.5 rounded-full text-sm fw-medium text-slate-600 hover:text-brand-fuchsia hover:bg-white/60 transition text-decoration-none"
+              href="#">Dona Tus Prendas</a>
+          </nav>
+          <!--boton de admin-->
+
+          <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-sm btn-outline-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-2 text-sm shadow-sm"
+              href="./paginas/login.html">
+              <i class="bi bi-shield-lock-fill text-brand-fuchsia"></i>
+              <span>Acceso Administrativo</span></a>
           </div>
-          <div>
-            <span class="d-block fw-bold fs-5 tracking-light text-brand-berry leading-tight">Flor De Amatista</span>
-            <span class="d-block text-xs text-brand-fuchsia tracking-wider text-uppercase">Moda &amp; Donacion De
-              Prendas</span>
-          </div>
-        </a>
-        <!--navegacion centro-->
-        <nav class="d-none d-md-flex align-items-center gap-2">
-          <a class="px-3 py-1.5 rounded-full text-sm fw-medium text-slate-600 hover:text-brand-fuchsia hover:bg-white/60 transition text-decoration-none"
-            href="#">Inicio</a>
-          <a class="px-3 py-1.5 rounded-full text-sm fw-medium text-slate-600 hover:text-brand-fuchsia hover:bg-white/60 transition text-decoration-none"
-            href="#">Catalogo</a>
-          <a class="px-3 py-1.5 rounded-full text-sm fw-medium text-slate-600 hover:text-brand-fuchsia hover:bg-white/60 transition text-decoration-none"
-            href="#">Dona Tus Prendas</a>
-        </nav>
-        <!--boton de admin-->
 
-        <div class="d-flex align-items-center gap-2">
-          <a class="btn btn-sm btn-outline-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-2 text-sm shadow-sm"
-            href="./login.html">
-            <i class="bi bi-shield-lock-fill text-brand-fuchsia"></i>
-            <span>Acceso Administrativo</span></a>
         </div>
-
       </div>
-    </div>
 
-    </nav>
-  </header>
+      </nav>
+    </header>
 
-  <!--main//hero-->
-  <section class="py-5 position-relative" id="##">
-    <div class="container py-md-4">
-      <div class="row align-items-center gap-2 gy-5">
-        <div class="col-md-7">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-pink-light border border-brand-pink-border mb-4">
-            <span class="w-2 h-2 rounded-full bg-brand-fuchsia animate-pulse"></span>
-            <span class="text-xs fw-semibold tracking-wide text-brand-berry uppercase">Espacio de compra-venta oficial
-              registrado</span>
-          </div>
-          <h1 class="display-4 fw-extrabold text-slate-900 tracking-tight leading-tight mb-4">Moda Que Nos Conecta,
-            Prendas con
-            <span
-              class="text-transparent bg-clip-text bg-gradient-to-r from-brand-berry via-brand-fuchsia to-brand-amethyst italic">
-              HISTORIA</span>
-          </h1>
-          <p class="fs-5 text-slate-600 fw-normal leading-relaxed mb-4 max-w-2xl italic">
-            Somos una empresa cooperativa que se dedica a la fabricacion de prendas y al intercambio
-            textil consciente y etico, recibimos y reparamos prendas ademas te poner a tu alcance variadas piezas
-            textiles.
-          </p>
-          <!--separacion estrategica para no perderme-->
-          <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-            <a class="btn btn-berry btn-lg rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2 shadow-sm fs-6"
-              href="#catalogo">
-              <i class="bi bi-grid-fill"></i>
-              <span>Explora nuestro Catalogo!</span>
-            </a>
-          </div>
-          <div
-            class="d-flex flex-wrap align-items-center gap-4 text-xs fw-medium text-slate-500 pt-2 border-top border-brand-neutral-border">
-            <div class="d-flex align-items-center gap-1.5">
-              <i class="bi bi-check-circle-fill text-brand-fuchsia"></i>
-              <span>Precios solidarios de 18.000 - 22.000$COP En adelante! </span>
+    <!--main//hero-->
+    <section class="py-5 position-relative" id="##">
+      <div class="container py-md-4">
+        <div class="row align-items-center gap-2 gy-5">
+          <div class="col-md-7">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-pink-light border border-brand-pink-border mb-4">
+              <span class="w-2 h-2 rounded-full bg-brand-fuchsia animate-pulse"></span>
+              <span class="text-xs fw-semibold tracking-wide text-brand-berry uppercase">Espacio de compra-venta oficial
+                registrado</span>
             </div>
-            <div class="d-flex align-items-center gap-1.5">
-              <i class="bi bi-arrow-repeat text-brand-dusk"></i>
-              <span>Trueques y Donaciones</span>
+            <h1 class="display-4 fw-extrabold text-slate-900 tracking-tight leading-tight mb-4">Moda Que Nos Conecta,
+              Prendas con
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-brand-berry via-brand-fuchsia to-brand-amethyst italic">
+                HISTORIA</span>
+            </h1>
+            <p class="fs-5 text-slate-600 fw-normal leading-relaxed mb-4 max-w-2xl italic">
+              Somos una empresa cooperativa que se dedica a la fabricacion de prendas y al intercambio
+              textil consciente y etico, recibimos y reparamos prendas ademas te poner a tu alcance variadas piezas
+              textiles.
+            </p>
+            <!--separacion estrategica para no perderme-->
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+              <a class="btn btn-berry btn-lg rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2 shadow-sm fs-6"
+                href="#catalogo">
+                <i class="bi bi-grid-fill"></i>
+                <span>Explora nuestro Catalogo!</span>
+              </a>
+            </div>
+            <div
+              class="d-flex flex-wrap align-items-center gap-4 text-xs fw-medium text-slate-500 pt-2 border-top border-brand-neutral-border">
+              <div class="d-flex align-items-center gap-1.5">
+                <i class="bi bi-check-circle-fill text-brand-fuchsia"></i>
+                <span>Precios solidarios de 18.000 - 22.000$COP En adelante! </span>
+              </div>
+              <div class="d-flex align-items-center gap-1.5">
+                <i class="bi bi-arrow-repeat text-brand-dusk"></i>
+                <span>Trueques y Donaciones</span>
+              </div>
             </div>
           </div>
-        </div>
 
-  </section>
+    </section>
 
-  </main>
+    </main>
 
-</body>
+  </body>
 
 </html>
