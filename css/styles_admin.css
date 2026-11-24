@@ -8,7 +8,7 @@
     --tertiary: #C4005E;
     --neutral: #72CCE0;
 
-    --background: #F8F7FA;
+    --background: #d2f3fc;
     --white: #FFFFFF;
 
     --text: #332536;
@@ -965,6 +965,29 @@ tbody tr:hover {
     color: var(--text-light);
 }
 
+
+/* CHECKBOX DE VISIBILIDAD */
+
+#product-visible {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 16px;
+}
+
+#product-form label:has(#product-visible) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: fit-content !important;
+}
+
+#product-form label:has(#product-visible) span {
+    margin: 0 !important;
+    padding: 0 !important;
+}
 
 /* =========================================
    RESPONSIVE - TABLETS

@@ -1,475 +1,719 @@
-<title>Flor de Amatista | Administración</title>
+<!DOCTYPE html>
+<html lang="es">
 
-<!-- FUENTE -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- TAILWIND CSS -->
-<script src="../js/tailwind_config.js"></script>
-<script src="https://cdn.tailwindcss.com"></script>
+        <title>Flor de Amatista | Administración</title>
 
-<!-- ANIMATE.CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+        <!-- FUENTE -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- BOOTSTRAP ICONS: SOLO ICONOS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <!-- TAILWIND CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="../js/tailwind_config.js"></script>
 
-<!-- ESTILOS PROPIOS -->
-<link rel="stylesheet" href="../css/styles_admin.css">
+        <!-- ANIMATE.CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
-<!-- JAVASCRIPT -->
-<script src="../js/admin.js" defer></script>
+        <!-- BOOTSTRAP ICONS: SOLO ICONOS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-<div class="dashboard flex min-h-screen">
+        <!-- ESTILOS PROPIOS -->
+        <link rel="stylesheet" href="../css/styles_admin.css">
 
-    <!-- MENU LATERAL -->
-    <aside class="sidebar">
+        <!-- JAVASCRIPT -->
+        <script type="module" src="../js/admin.js"></script>
+    </head>
 
-        <div class="brand">
-            <!-- LOGO: COLOCA TU ARCHIVO EN img/logo.jpeg -->
-            <img src="../img/logo.jpeg" alt="Logo Flor de Amatista">
+    <body>
 
-            <div class="brand-info">
-                <h2>Flor de Amatista</h2>
-                <span>GESTIÓN CIRCULAR</span>
+    <div class="dashboard flex min-h-screen">
+
+        <!-- =========================================
+            MENU LATERAL
+        ========================================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <img src="../img/logo.jpeg" alt="Logo Flor de Amatista">
+
+                <div class="brand-info">
+                    <h2>Flor de Amatista</h2>
+                    <span>GESTIÓN CIRCULAR</span>
+                </div>
             </div>
-        </div>
 
-        <!-- PERFIL ADMINISTRADOR -->
-        <div class="admin-profile">
-            <div class="admin-avatar">A</div>
+            <!-- PERFIL ADMINISTRADOR -->
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
 
-            <div class="admin-info">
-                <strong>Administrador</strong>
-                <span>Sede Barrio Antiguo</span>
+                <div class="admin-info">
+                    <strong>Administrador</strong>
+                    <span>Sede Barrio Antiguo</span>
+                </div>
             </div>
-        </div>
 
-        <!-- NAVEGACIÓN -->
-        <nav class="navigation">
-            <a href="#inicio" class="nav-link active">
-                <i class="bi bi-grid"></i>
-                <span>Panel Principal</span>
+            <!-- NAVEGACIÓN -->
+            <nav class="navigation">
+
+                <a href="#inicio" class="nav-link active">
+                    <i class="bi bi-grid"></i>
+                    <span>Panel Principal</span>
+                </a>
+
+                <a href="#catalogo" class="nav-link">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Inventario Textil</span>
+                </a>
+
+                <a href="#anuncios" class="nav-link">
+                    <i class="bi bi-heart"></i>
+                    <span>Anuncios de la Tienda</span>
+                </a>
+
+                <a href="#voluntariado" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Voluntariado</span>
+                </a>
+
+                <a href="#estadisticas" class="nav-link">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Métricas Circulares</span>
+                </a>
+
+            </nav>
+
+            <!-- VOLVER A LA TIENDA -->
+            <a href="../index.html" class="back-link">
+                <i class="bi bi-arrow-left"></i>
+                Volver a la Tienda
             </a>
 
-            <a href="#catalogo" class="nav-link">
-                <i class="bi bi-box-seam"></i>
-                <span>Inventario Textil</span>
-            </a>
+        </aside>
 
-            <a href="#anuncios" class="nav-link">
-                <i class="bi bi-heart"></i>
-                <span>Donaciones & Triaje</span>
-            </a>
 
-            <a href="#voluntariado" class="nav-link">
-                <i class="bi bi-people"></i>
-                <span>Voluntariado</span>
-            </a>
+        <!-- =========================================
+            CONTENIDO PRINCIPAL
+        ========================================== -->
 
-            <a href="#estadisticas" class="nav-link">
-                <i class="bi bi-bar-chart-line"></i>
-                <span>Métricas Circulares</span>
-            </a>
-        </nav>
+        <main class="main-content" id="inicio">
 
-        <!-- VOLVER A LA TIENDA -->
-        <a href="../index.html" class="back-link">
-            <i class="bi bi-arrow-left"></i>
-            Volver a la Tienda
-        </a>
+            <!-- BARRA SUPERIOR -->
+            <header class="topbar">
 
-    </aside>
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="main-content" id="inicio">
-
-        <!-- BARRA SUPERIOR -->
-        <header class="topbar">
-            <div class="breadcrumb">
-                <i class="bi bi-house"></i>
-                <span>Terminal Operativo</span>
-                <span>•</span>
-                <span>Barrio Antiguo</span>
-            </div>
-
-            <div class="topbar-actions">
-                <button class="icon-button" aria-label="Notificaciones">
-                    <i class="bi bi-bell"></i>
-                </button>
-
-                <div class="user-avatar">A</div>
-            </div>
-        </header>
-
-        <!-- BIENVENIDA -->
-        <section class="welcome-panel animate__animated animate__fadeIn">
-            <div class="welcome-info">
-                <h1>Panel de Gestión y Control del Catálogo</h1>
-
-                <span class="status">
-                    <i class="bi bi-circle-fill"></i>
-                    Modo Administrador Activo
-                </span>
-
-                <p>
-                    Sincronización omnicanal Flor de Amatista
-                    • Barrio Antiguo y catálogo online circular.
-                </p>
-            </div>
-
-            <div class="welcome-actions">
-                <button class="btn btn-light" id="download-report">
-                    <i class="bi bi-download"></i>
-                    Descargar Reporte
-                </button>
-
-                <button class="btn btn-primary" id="publish-changes">
-                    <i class="bi bi-arrow-repeat"></i>
-                    Publicar Cambios
-                </button>
-
-                <button class="btn btn-primary" id="register-product">
-                    <i class="bi bi-plus-circle"></i>
-                    Registrar Nueva Prenda
-                </button>
-            </div>
-        </section>
-
-        <!-- ESTADÍSTICAS -->
-        <section class="statistics" id="estadisticas">
-
-            <article class="stat-card animate__animated animate__fadeInUp">
-                <div class="stat-heading">
-                    <span>PRENDAS EN CATÁLOGO</span>
-                    <i class="bi bi-bag-heart"></i>
-                </div>
-                <h2>428</h2>
-                <p>
-                    <strong>+34 esta semana</strong>
-                    <br>
-                    Prendas catalogadas con trazabilidad.
-                </p>
-            </article>
-
-            <article class="stat-card animate__animated animate__fadeInUp">
-                <div class="stat-heading">
-                    <span>TRIAJE & DONACIONES</span>
-                    <i class="bi bi-box2-heart"></i>
-                </div>
-                <h2>62</h2>
-                <p>
-                    <strong>Lotes en cola</strong>
-                    <br>
-                    Pendientes de desinfección y costura.
-                </p>
-            </article>
-
-            <article class="stat-card animate__animated animate__fadeInUp">
-                <div class="stat-heading">
-                    <span>FONDO COMUNITARIO</span>
-                    <i class="bi bi-currency-euro"></i>
-                </div>
-                <h2>2.430 €</h2>
-                <p>
-                    <strong>Mes actual</strong>
-                    <br>
-                    Destinado a talleres barriales.
-                </p>
-            </article>
-
-            <article class="stat-card animate__animated animate__fadeInUp">
-                <div class="stat-heading">
-                    <span>RESERVAS PICKUP</span>
-                    <i class="bi bi-calendar-check"></i>
-                </div>
-                <h2>19</h2>
-                <p>
-                    <strong>Prendas</strong>
-                    <br>
-                    Listas en mostrador para recogida.
-                </p>
-            </article>
-
-        </section>
-
-        <!-- ANUNCIOS -->
-        <section class="announcement" id="anuncios">
-
-            <div class="announcement-heading">
-                <div class="announcement-title">
-                    <div class="announcement-icon">
-                        <i class="bi bi-megaphone"></i>
-                    </div>
-
-                    <div>
-                        <h2>Actualizar Anuncio y Avisos de la Tienda</h2>
-                        <p>
-                            Este mensaje se despliega como franja superior
-                            en el escaparate digital y caja física.
-                        </p>
-                    </div>
+                <div class="breadcrumb">
+                    <i class="bi bi-house"></i>
+                    <span>Panel Administrativo</span>
+                    <span>•</span>
+                    <span>Flor de Amatista</span>
                 </div>
 
-                <span class="published-status" id="announcement-status">
-                    <i class="bi bi-circle-fill"></i>
-                    Estado: Publicado
-                </span>
-            </div>
+                <div class="topbar-actions">
+                    <button class="icon-button" aria-label="Notificaciones">
+                        <i class="bi bi-bell"></i>
+                    </button>
 
-            <div class="announcement-form">
-                <div class="form-group">
-                    <label for="announcement-text">
-                        Texto del Anuncio Destacado
-                    </label>
-
-                    <input
-                        type="text"
-                        id="announcement-text"
-                        value="Flor de Amatista • Campaña de Abrigos en marcha"
-                        maxlength="150"
-                    >
+                    <div class="user-avatar">A</div>
                 </div>
 
-                <div class="form-group">
-                    <label for="announcement-type">Tono del Aviso</label>
+            </header>
 
-                    <select id="announcement-type">
-                        <option value="solidario">Solidario / Campaña</option>
-                        <option value="informativo">Informativo</option>
-                        <option value="promocional">Promocional</option>
-                    </select>
-                </div>
 
-                <button class="btn btn-primary" id="update-announcement">
-                    <i class="bi bi-check-circle"></i>
-                    Actualizar
-                </button>
-            </div>
+            <!-- =========================================
+                BIENVENIDA
+            ========================================== -->
 
-            <p class="announcement-preview" id="announcement-preview"></p>
+            <section class="welcome-panel animate__animated animate__fadeIn">
 
-        </section>
+                <div class="welcome-info">
 
-        <!-- CATÁLOGO -->
-        <section class="catalog" id="catalogo">
+                    <h1>Panel de Gestión y Control del Catálogo</h1>
 
-            <div class="catalog-header">
-                <div class="catalog-info">
-                    <h2>Catálogo Circular Activo</h2>
+                    <span class="status">
+                        <i class="bi bi-circle-fill"></i>
+                        Modo Administrador Activo
+                    </span>
+
                     <p>
-                        Gestión directa de existencias, ajuste ágil
-                        de precios solidarios y visibilidad.
+                        Administra las prendas, existencias y publicaciones
+                        de Flor de Amatista.
                     </p>
+
                 </div>
 
-                <!-- BÚSQUEDA Y FILTROS -->
-                <div class="catalog-filters">
-                    <div class="search-box">
-                        <i class="bi bi-search"></i>
-                        <input
-                            type="search"
-                            id="search-product"
-                            placeholder="Buscar por SKU, prenda o tejido..."
-                        >
+                <div class="welcome-actions">
+
+                    <button class="btn btn-light" id="download-report">
+                        <i class="bi bi-download"></i>
+                        Descargar Reporte
+                    </button>
+
+                    <button class="btn btn-primary" id="publish-changes">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Actualizar Catálogo
+                    </button>
+
+                    <button class="btn btn-primary" id="register-product">
+                        <i class="bi bi-plus-circle"></i>
+                        Registrar Nueva Prenda
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                ESTADÍSTICAS
+            ========================================== -->
+
+            <section class="statistics" id="estadisticas">
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>PRENDAS EN CATÁLOGO</span>
+                        <i class="bi bi-bag-heart"></i>
                     </div>
 
-                    <select id="filter-category">
-                        <option value="">Todas las Categorías</option>
-                        <option value="Abrigos">Abrigos</option>
-                        <option value="Punto">Punto</option>
-                        <option value="Denim">Denim</option>
-                        <option value="Accesorios">Accesorios</option>
-                        <option value="Calzado">Calzado</option>
-                    </select>
+                    <h2 id="total-products">0</h2>
 
-                    <select id="filter-status">
-                        <option value="">Todos los Estados</option>
-                        <option value="Publicado">Publicado</option>
-                        <option value="Reservado">Reservado</option>
-                        <option value="Oculto">Oculto</option>
-                    </select>
+                    <p>
+                        Prendas registradas en el inventario.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>UNIDADES DISPONIBLES</span>
+                        <i class="bi bi-box2-heart"></i>
+                    </div>
+
+                    <h2 id="total-stock">0</h2>
+
+                    <p>
+                        Unidades disponibles en inventario.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>VALOR DEL INVENTARIO</span>
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+
+                    <h2 id="total-value">$0</h2>
+
+                    <p>
+                        Valor total de las prendas registradas.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card animate__animated animate__fadeInUp">
+
+                    <div class="stat-heading">
+                        <span>PRENDAS PUBLICADAS</span>
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <h2 id="published-products">0</h2>
+
+                    <p>
+                        Prendas visibles en la tienda.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =========================================
+                ANUNCIOS
+            ========================================== -->
+
+            <section class="announcement" id="anuncios">
+
+                <div class="announcement-heading">
+
+                    <div class="announcement-title">
+
+                        <div class="announcement-icon">
+                            <i class="bi bi-megaphone"></i>
+                        </div>
+
+                        <div>
+                            <h2>Actualizar Anuncio de la Tienda</h2>
+
+                            <p>
+                                Administra los mensajes destacados
+                                que se muestran en la página pública.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <span class="published-status" id="announcement-status">
+                        <i class="bi bi-circle-fill"></i>
+                        Estado: Sin actualizar
+                    </span>
+
                 </div>
-            </div>
 
-            <!-- TABLA -->
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>PRENDA / DETALLE</th>
-                            <th>CÓDIGO SKU</th>
-                            <th>CATEGORÍA</th>
-                            <th>TALLA</th>
-                            <th>ESTADO FÍSICO</th>
-                            <th>APORTE (€)</th>
-                            <th>STOCK</th>
-                            <th>ESTADO WEB</th>
-                            <th>ACCIONES</th>
-                        </tr>
-                    </thead>
 
-                    <tbody id="product-table">
+                <div class="announcement-form">
 
-                        <tr>
-                            <td class="product-name">
-                                <div class="product-image">🧥</div>
-                                <div>
-                                    <strong>Abrigo Melton Lana</strong>
-                                    <span>Donado por Familia G.</span>
-                                </div>
-                            </td>
-                            <td>SKU-8941</td>
-                            <td>Abrigos</td>
-                            <td>M / 40</td>
-                            <td><span class="badge green">Impecable</span></td>
-                            <td><strong>42.00 €</strong></td>
-                            <td>1u.</td>
-                            <td><span class="badge green">Publicado</span></td>
-                            <td>
-                                <button class="table-action" aria-label="Acciones">
-                                    <i class="bi bi-sliders"></i>
-                                </button>
-                            </td>
-                        </tr>
+                    <div class="form-group">
 
-                        <tr>
-                            <td class="product-name">
-                                <div class="product-image">🧶</div>
-                                <div>
-                                    <strong>Jersey Punto Ocre</strong>
-                                    <span>Reparado en taller vecinal</span>
-                                </div>
-                            </td>
-                            <td>SKU-7720</td>
-                            <td>Punto</td>
-                            <td>L</td>
-                            <td><span class="badge orange">Restaurado</span></td>
-                            <td><strong>28.50 €</strong></td>
-                            <td>2u.</td>
-                            <td><span class="badge green">Publicado</span></td>
-                            <td>
-                                <button class="table-action" aria-label="Acciones">
-                                    <i class="bi bi-sliders"></i>
-                                </button>
-                            </td>
-                        </tr>
+                        <label for="announcement-text">
+                            Texto del Anuncio
+                        </label>
 
-                        <tr>
-                            <td class="product-name">
-                                <div class="product-image">👖</div>
-                                <div>
-                                    <strong>Vaquero Selvedge</strong>
-                                    <span>Donación Colección Retro</span>
-                                </div>
-                            </td>
-                            <td>SKU-6512</td>
-                            <td>Denim</td>
-                            <td>32 / 30</td>
-                            <td><span class="badge green">Como Nuevo</span></td>
-                            <td><strong>34.00 €</strong></td>
-                            <td>1u.</td>
-                            <td><span class="badge orange">Reservado</span></td>
-                            <td>
-                                <button class="table-action" aria-label="Acciones">
-                                    <i class="bi bi-sliders"></i>
-                                </button>
-                            </td>
-                        </tr>
+                        <input
+                            type="text"
+                            id="announcement-text"
+                            placeholder="Escribe el anuncio..."
+                            maxlength="150"
+                        >
 
-                        <tr>
-                            <td class="product-name">
-                                <div class="product-image">🧥</div>
-                                <div>
-                                    <strong>Chaqueta Encerada</strong>
-                                    <span>Reimpermeabilizada cera natural</span>
-                                </div>
-                            </td>
-                            <td>SKU-9022</td>
-                            <td>Abrigos</td>
-                            <td>XL</td>
-                            <td><span class="badge neutral">Pátina Natural</span></td>
-                            <td><strong>55.00 €</strong></td>
-                            <td>1u.</td>
-                            <td><span class="badge green">Publicado</span></td>
-                            <td>
-                                <button class="table-action" aria-label="Acciones">
-                                    <i class="bi bi-sliders"></i>
-                                </button>
-                            </td>
-                        </tr>
+                    </div>
 
-                        <tr>
-                            <td class="product-name">
-                                <div class="product-image">👜</div>
-                                <div>
-                                    <strong>Bolso Patchwork</strong>
-                                    <span>Confección cooperativa</span>
-                                </div>
-                            </td>
-                            <td>SKU-4418</td>
-                            <td>Accesorios</td>
-                            <td>Única</td>
-                            <td><span class="badge green">Upcycling Nuevo</span></td>
-                            <td><strong>18.00 €</strong></td>
-                            <td>4u.</td>
-                            <td><span class="badge neutral">Oculto</span></td>
-                            <td>
-                                <button class="table-action" aria-label="Acciones">
-                                    <i class="bi bi-sliders"></i>
-                                </button>
-                            </td>
-                        </tr>
 
-                        <tr>
-                            <td class="product-name">
-                                <div class="product-image">👢</div>
-                                <div>
-                                    <strong>Botines Cuero Artesanal</strong>
-                                    <span>Suela cosida y renovada</span>
-                                </div>
-                            </td>
-                            <td>SKU-3109</td>
-                            <td>Calzado</td>
-                            <td>39 EU</td>
-                            <td><span class="badge orange">Re-ensolado</span></td>
-                            <td><strong>48.00 €</strong></td>
-                            <td>1u.</td>
-                            <td><span class="badge green">Publicado</span></td>
-                            <td>
-                                <button class="table-action" aria-label="Acciones">
-                                    <i class="bi bi-sliders"></i>
-                                </button>
-                            </td>
-                        </tr>
+                    <div class="form-group">
 
-                    </tbody>
-                </table>
+                        <label for="announcement-type">
+                            Tipo de Anuncio
+                        </label>
 
-                <p class="empty-message" id="empty-message">
-                    No se encontraron prendas.
+                        <select id="announcement-type">
+
+                            <option value="solidario">
+                                Solidario / Campaña
+                            </option>
+
+                            <option value="informativo">
+                                Informativo
+                            </option>
+
+                            <option value="promocional">
+                                Promocional
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button class="btn btn-primary" id="update-announcement">
+                        <i class="bi bi-check-circle"></i>
+                        Actualizar
+                    </button>
+
+                </div>
+
+                <p class="announcement-preview" id="announcement-preview"></p>
+
+            </section>
+
+
+            <!-- =========================================
+                CATÁLOGO DE PRENDAS
+            ========================================== -->
+
+            <section class="catalog" id="catalogo">
+
+                <div class="catalog-header">
+
+                    <div class="catalog-info">
+
+                        <h2>Catálogo Circular Activo</h2>
+
+                        <p>
+                            Administra las prendas, precios, cantidades,
+                            estados y visibilidad de la tienda.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BÚSQUEDA Y FILTROS -->
+                    <div class="catalog-filters">
+
+                        <div class="search-box">
+
+                            <i class="bi bi-search"></i>
+
+                            <input
+                                type="search"
+                                id="search-product"
+                                placeholder="Buscar por nombre o descripción..."
+                            >
+
+                        </div>
+
+
+                        <select id="filter-category">
+
+                            <option value="">Todas las categorías</option>
+
+                            <option value="Blusas">Blusas</option>
+
+                            <option value="Vestidos">Vestidos</option>
+
+                            <option value="Pantalones">Pantalones</option>
+
+                            <option value="Camisas">Camisas</option>
+
+                            <option value="Faldas">Faldas</option>
+
+                        </select>
+
+
+                        <select id="filter-status">
+
+                            <option value="">Todos los estados</option>
+
+                            <option value="Publicado">Publicado</option>
+
+                            <option value="Oculto">Oculto</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLA -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>PRENDA / DETALLE</th>
+                                <th>ID</th>
+                                <th>CATEGORÍA</th>
+                                <th>TALLA</th>
+                                <th>ESTADO FÍSICO</th>
+                                <th>PRECIO (COP)</th>
+                                <th>STOCK</th>
+                                <th>ESTADO WEB</th>
+                                <th>ACCIONES</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="product-table">
+                            <!-- LAS PRENDAS SE CARGAN DESDE LA API -->
+                        </tbody>
+
+                    </table>
+
+
+                    <p class="empty-message" id="empty-message">
+                        No se encontraron prendas.
+                    </p>
+
+                </div>
+
+
+                <!-- PIE DEL CATÁLOGO -->
+                <div class="catalog-footer">
+
+                    <span id="product-count">
+                        Cargando prendas...
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                FORMULARIO DE REGISTRO Y EDICIÓN
+            ========================================== -->
+
+            <section
+                id="product-modal"
+                class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 p-4"
+            >
+
+                <div class="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
+
+                    <div class="mb-6 flex items-center justify-between">
+
+                        <h2 id="modal-title" class="text-2xl font-bold">
+                            Registrar Nueva Prenda
+                        </h2>
+
+                        <button
+                            type="button"
+                            id="close-modal"
+                            class="text-2xl text-gray-500"
+                            aria-label="Cerrar formulario"
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+
+                    <form id="product-form">
+
+                        <input type="hidden" id="product-id">
+
+
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+                            <!-- NOMBRE -->
+                            <div class="form-group">
+
+                                <label for="product-name">
+                                    Nombre de la prenda
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="product-name"
+                                    name="nombre"
+                                    required
+                                    minlength="3"
+                                    maxlength="80"
+                                >
+
+                            </div>
+
+
+                            <!-- CATEGORÍA -->
+                            <div class="form-group">
+
+                                <label for="product-category">
+                                    Categoría
+                                </label>
+
+                                <select
+                                    id="product-category"
+                                    name="categoria"
+                                    required
+                                >
+
+                                    <option value="">Seleccionar categoría</option>
+
+                                    <option value="Blusas">Blusas</option>
+
+                                    <option value="Vestidos">Vestidos</option>
+
+                                    <option value="Pantalones">Pantalones</option>
+
+                                    <option value="Camisas">Camisas</option>
+
+                                    <option value="Faldas">Faldas</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- DESCRIPCIÓN -->
+                            <div class="form-group md:col-span-2">
+
+                                <label for="product-description">
+                                    Descripción
+                                </label>
+
+                                <textarea
+                                    id="product-description"
+                                    name="descripcion"
+                                    rows="3"
+                                    required
+                                    maxlength="300"
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- TALLA -->
+                            <div class="form-group">
+
+                                <label for="product-size">
+                                    Talla
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="product-size"
+                                    name="talla"
+                                    required
+                                    maxlength="15"
+                                    placeholder="Ejemplo: M"
+                                >
+
+                            </div>
+
+
+                            <!-- ESTADO FÍSICO -->
+                            <div class="form-group">
+
+                                <label for="product-condition">
+                                    Estado físico
+                                </label>
+
+                                <select
+                                    id="product-condition"
+                                    name="estado"
+                                    required
+                                >
+
+                                    <option value="">Seleccionar estado</option>
+
+                                    <option value="Nuevo">Nuevo</option>
+
+                                    <option value="Como nueva">Como nueva</option>
+
+                                    <option value="Buen estado">Buen estado</option>
+
+                                    <option value="Usado">Usado</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- PRECIO -->
+                            <div class="form-group">
+
+                                <label for="product-price">
+                                    Precio (COP)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="product-price"
+                                    name="precio"
+                                    min="0"
+                                    step="1000"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- CANTIDAD -->
+                            <div class="form-group">
+
+                                <label for="product-quantity">
+                                    Cantidad disponible
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="product-quantity"
+                                    name="cantidad"
+                                    min="0"
+                                    step="1"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- IMAGEN -->
+                            <div class="form-group md:col-span-2">
+
+                                <label for="product-image">
+                                    Ruta o URL de la imagen
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="product-image"
+                                    name="imagen"
+                                    placeholder="../img/nombre-imagen.jpg"
+                                >
+
+                            </div>
+
+                            <!-- VISIBILIDAD -->
+                            <div class="form-group md:col-span-2">
+
+                                <label for="product-visible" class="flex items-center gap-2">
+
+                                    <input
+                                        type="checkbox"
+                                        id="product-visible"
+                                        name="visible"
+                                        checked
+                                    >
+
+                                    <span>Mostrar esta prenda en la tienda pública</span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTONES -->
+                        <div class="mt-6 flex justify-end gap-3">
+
+                            <button
+                                type="button"
+                                id="cancel-product"
+                                class="btn btn-light"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="save-product"
+                                class="btn btn-primary"
+                            >
+                                Guardar Prenda
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                VOLUNTARIADO
+            ========================================== -->
+
+            <section id="voluntariado" class="future-section">
+
+                <h2>Gestión de Voluntariado</h2>
+
+                <p>
+                    Sección pendiente de desarrollo.
                 </p>
-            </div>
 
-            <!-- PIE DEL CATÁLOGO -->
-            <div class="catalog-footer">
-                <span id="product-count">Mostrando 6 prendas</span>
+            </section>
 
-                <div class="pagination">
-                    <button disabled>Anterior</button>
-                    <span>Página 1</span>
-                    <button disabled>Siguiente</button>
-                </div>
-            </div>
+        </main>
 
-        </section>
+    </div>
 
-        <!-- SECCIÓN FUTURA -->
-        <section id="voluntariado" class="future-section">
-            <h2>Gestión de Voluntariado</h2>
-            <p>Sección pendiente de desarrollo.</p>
-        </section>
-
-    </main>
-</div>
+    </body>
+</html>

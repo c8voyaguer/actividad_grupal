@@ -12,28 +12,28 @@ export async function getPrendas() {
     const response = await fetch(API_URL);
 
     if (!response.ok) {
-        throw new Error("No se pudieron consultar las prendas.");
+        throw new Error("No se pudieron consultar las prendas");
     }
 
     return await response.json();
 }
 
 // =====================================================
-// CONSULTAR UNA PRENDA
+// CONSULTAR UNA PRENDA POR SU ID
 // =====================================================
 
 export async function getPrenda(id) {
     const response = await fetch(`${API_URL}/${id}`);
 
     if (!response.ok) {
-        throw new Error("No se encontró la prenda.");
+        throw new Error("No se pudo encontrar la prenda");
     }
 
     return await response.json();
 }
 
 // =====================================================
-// REGISTRAR UNA PRENDA
+// REGISTRAR UNA NUEVA PRENDA
 // =====================================================
 
 export async function createPrenda(prenda) {
@@ -46,14 +46,14 @@ export async function createPrenda(prenda) {
     });
 
     if (!response.ok) {
-        throw new Error("No se pudo registrar la prenda.");
+        throw new Error("No se pudo registrar la prenda");
     }
 
     return await response.json();
 }
 
 // =====================================================
-// EDITAR UNA PRENDA
+// ACTUALIZAR UNA PRENDA
 // =====================================================
 
 export async function updatePrenda(id, prenda) {
@@ -66,7 +66,7 @@ export async function updatePrenda(id, prenda) {
     });
 
     if (!response.ok) {
-        throw new Error("No se pudo actualizar la prenda.");
+        throw new Error("No se pudo actualizar la prenda");
     }
 
     return await response.json();
@@ -82,20 +82,20 @@ export async function deletePrenda(id) {
     });
 
     if (!response.ok) {
-        throw new Error("No se pudo eliminar la prenda.");
+        throw new Error("No se pudo eliminar la prenda");
     }
 
     return true;
 }
 
 // =====================================================
-// FORMATO DE PRECIOS COLOMBIANOS
+// FORMATEAR PRECIOS EN PESOS COLOMBIANOS
 // =====================================================
 
-export function formatCOP(value) {
+export function formatCOP(price) {
     return new Intl.NumberFormat("es-CO", {
         style: "currency",
         currency: "COP",
         maximumFractionDigits: 0
-    }).format(value);
+    }).format(price);
 }
