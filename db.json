@@ -1,0 +1,64 @@
+{
+  "prendas": [
+    {
+      "id": 1,
+      "nombre": "Blusa floral",
+      "descripcion": "Blusa ligera con estampado floral y mangas cortas.",
+      "categoria": "Blusas",
+      "talla": "M",
+      "estado": "Como nueva",
+      "precio": 65000,
+      "cantidad": 5,
+      "imagen": "../img/blusa-floral.jpg",
+      "visible": true
+    },
+    {
+      "id": 2,
+      "nombre": "Vestido elegante",
+      "descripcion": "Vestido elegante ideal para ocasiones especiales.",
+      "categoria": "Vestidos",
+      "talla": "S",
+      "estado": "Nuevo",
+      "precio": 120000,
+      "cantidad": 3,
+      "imagen": "../img/vestido-elegante.jpg",
+      "visible": true
+    },
+    {
+      "id": 3,
+      "nombre": "Jean clásico",
+      "descripcion": "Jean de corte clásico, cómodo y versátil.",
+      "categoria": "Pantalones",
+      "talla": "M",
+      "estado": "Buen estado",
+      "precio": 85000,
+      "cantidad": 4,
+      "imagen": "../img/jean-clasico.jpg",
+      "visible": true
+    },
+    {
+      "id": 4,
+      "nombre": "Camisa blanca",
+      "descripcion": "Camisa blanca básica para diferentes combinaciones.",
+      "categoria": "Camisas",
+      "talla": "L",
+      "estado": "Como nueva",
+      "precio": 70000,
+      "cantidad": 6,
+      "imagen": "../img/camisa-blanca.jpg",
+      "visible": true
+    },
+    {
+      "id": 5,
+      "nombre": "Falda plisada",
+      "descripcion": "Falda plisada de estilo casual.",
+      "categoria": "Faldas",
+      "talla": "S",
+      "estado": "Buen estado",
+      "precio": 55000,
+      "cantidad": 2,
+      "imagen": "../img/falda-plisada.jpg",
+      "visible": true
+    }
+  ]
+}
