@@ -499,12 +499,9 @@ select:focus-visible {
 
 .announcement {
     background: var(--white);
-
     border: 1px solid var(--border);
     border-radius: 13px;
-
-    padding: 20px;
-
+    padding: 17px 20px;
     margin-bottom: 20px;
 }
 
@@ -513,8 +510,6 @@ select:focus-visible {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-
-    margin-bottom: 20px;
 }
 
 .announcement-title {
@@ -527,119 +522,204 @@ select:focus-visible {
     display: flex;
     justify-content: center;
     align-items: center;
-
     width: 40px;
     height: 40px;
     min-width: 40px;
-
     background: #FCEFFA;
     color: var(--primary);
-
     border-radius: 10px;
     font-size: 19px;
 }
 
 .announcement-title h2 {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
 }
 
 .announcement-title p {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-light);
-
-    margin-top: 5px;
-    line-height: 1.5;
+    margin-top: 4px;
 }
 
-.published-status {
-    display: inline-flex;
+.announcement-heading .btn {
+    padding: 10px 15px;
+}
+
+
+/* FORMULARIO DESPLEGABLE */
+
+.announcement-editor {
+    margin-top: 20px;
+    padding: 20px;
+    background: #F9FCFD;
+    border: 1px solid #E2F2F6;
+    border-radius: 12px;
+}
+
+.announcement-editor[hidden] {
+    display: none !important;
+}
+
+.announcement-editor-heading {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 6px;
+    margin-bottom: 18px;
+}
 
-    padding: 7px 11px;
+.announcement-editor-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
 
+.announcement-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
     background: #FCEFFA;
     color: var(--tertiary);
-
-    border-radius: 20px;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    white-space: nowrap;
+    font-size: 15px;
 }
 
-.published-status i {
-    font-size: 7px;
+.announcement-close:hover {
+    background: #F5D9EF;
 }
 
 
-/* FORMULARIO DE ANUNCIOS */
+/* CAMPOS */
 
 .announcement-form {
-    display: flex;
-    align-items: end;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
-.form-group {
+.announcement-form .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
-
-    flex: 1;
     min-width: 0;
 }
 
-.form-group label {
+.announcement-form .form-group label {
     font-size: 13px;
     font-weight: 600;
 }
 
-.form-group input,
-.form-group select {
+.announcement-form .form-group input,
+.announcement-form .form-group select,
+.announcement-form .form-group textarea {
     width: 100%;
-    min-width: 0;
-
-    padding: 12px;
-
-    background: #FAF9F8;
-
-    border: 1px solid #EDE4EB;
+    padding: 11px 13px;
+    background: var(--white);
+    border: 1px solid #DCE8EB;
     border-radius: 8px;
-
-    font-size: 13px;
     color: var(--text);
-
+    font-family: inherit;
+    font-size: 13px;
     outline: none;
 }
 
-.form-group input:focus,
-.form-group select:focus {
-    border-color: var(--secondary);
+.announcement-form .form-group textarea {
+    resize: vertical;
+    min-height: 90px;
 }
 
-.announcement-form .btn {
-    min-width: 125px;
+.announcement-form .form-group input:focus,
+.announcement-form .form-group select:focus,
+.announcement-form .form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(225, 62, 215, 0.10);
+}
+
+
+/* BOTONES */
+
+.announcement-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #E9E4E9;
+}
+
+.announcement-actions .btn {
+    min-width: 130px;
+}
+
+#cancel-announcement {
+    background: #F1EFEC;
+    color: var(--text);
+}
+
+
+/* VISTA PREVIA */
+
+.announcement-preview-container {
+    margin-top: 20px;
+}
+
+.announcement-preview-container h3,
+.announcement-list-container h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
 }
 
 .announcement-preview {
-    display: none;
-
-    margin-top: 14px;
-    padding: 13px;
-
-    background: #FCEFFA;
-    color: var(--tertiary);
-
-    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+    padding: 18px;
+    background: linear-gradient(135deg, #FCEFFA, #E1F8FC);
+    border: 1px dashed var(--secondary);
+    border-radius: 10px;
+    color: var(--text-light);
     font-size: 13px;
+    text-align: center;
+}
+
+
+/* LISTADO */
+
+.announcement-list-container {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+#announcement-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.announcement-card {
+    padding: 14px;
+    background: #FAF9FC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.announcement-card h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.announcement-card p {
+    color: var(--text-light);
+    font-size: 12px;
     line-height: 1.5;
 }
 
-.announcement-preview.show {
-    display: block;
+.announcement-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
 }
 
 
@@ -989,6 +1069,235 @@ tbody tr:hover {
     padding: 0 !important;
 }
 
+/* FORMULARIO DE REGISTRO Y EDICIÓN DE PRENDAS */
+
+#product-modal {
+    background: rgba(51, 37, 54, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+#product-modal > div {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(51, 37, 54, 0.12);
+}
+
+#modal-title {
+    color: var(--tertiary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+#close-modal {
+    color: var(--text-light);
+    transition: color 0.2s;
+}
+
+#close-modal:hover {
+    color: var(--primary);
+}
+
+/* CAMPOS */
+
+#product-form .form-group label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#product-form input:not([type="checkbox"]),
+#product-form select,
+#product-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+#product-form input:focus,
+#product-form select:focus,
+#product-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(225, 62, 215, 0.10);
+}
+
+#product-form textarea {
+    resize: vertical;
+}
+
+#product-visible {
+    accent-color: var(--primary);
+}
+
+/* BOTONES */
+
+#product-form #save-product {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+#product-form #save-product:hover {
+    background: var(--tertiary);
+}
+
+#product-form #cancel-product {
+    background: #F9EAF6;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#product-form #cancel-product:hover {
+    background: #F3D9ED;
+}
+
+
+/* =========================================
+   MENÚ DESPLEGABLE DEL PERFIL
+========================================= */
+
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    border-radius: 25px;
+}
+
+.profile-toggle:hover .user-avatar {
+    background: var(--tertiary);
+}
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1000;
+
+    width: 220px;
+    padding: 8px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(51, 37, 54, 0.13);
+}
+
+.profile-menu[hidden] {
+    display: none !important;
+}
+
+.profile-menu-header {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+}
+
+.profile-menu-header strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.profile-menu-header span {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--text-light);
+    overflow-wrap: anywhere;
+}
+
+.profile-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 11px 10px;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.profile-menu button:hover {
+    background: #FCEFFA;
+    color: var(--tertiary);
+}
+
+.profile-menu button i {
+    font-size: 16px;
+}
+
+.profile-menu .logout-option {
+    margin-top: 5px;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    color: var(--tertiary);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .announcement {
+        padding: 14px;
+    }
+
+    .announcement-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .announcement-heading .btn {
+        width: 100%;
+    }
+
+    .announcement-editor {
+        padding: 14px;
+    }
+
+    .announcement-form {
+        grid-template-columns: 1fr;
+    }
+
+    .announcement-actions {
+        flex-direction: column;
+    }
+
+    .announcement-actions .btn {
+        width: 100%;
+    }
+
+    #announcement-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
 /* =========================================
    RESPONSIVE - TABLETS
 ========================================= */
@@ -1217,3 +1526,4 @@ tbody tr:hover {
     }
 
 }
+

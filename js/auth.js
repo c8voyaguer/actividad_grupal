@@ -61,6 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
             const email = document.getElementById('e').value.trim();
             const pass = document.getElementById('p').value;
 
+            const savedPassword =
+                localStorage.getItem('bk_password') || 'Admin123';
+
             let mensaje = '';
             let tipo = '';
 
@@ -78,8 +81,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Verificar credenciales
             else if (
-            email !== 'admin@amatista.test' ||
-            pass !== 'Admin123'
+                email !== 'admin@amatista.test' ||
+                pass !== savedPassword
             ) {
                 mensaje = 'Usuario o contraseña incorrectos.';
                 tipo = 'alert-warning';
@@ -136,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 BK.logout();
 
-                location.replace('index.html');
+                location.replace('login.html');
 
             });
         }

@@ -7,7 +7,11 @@ import {
     createPrenda,
     updatePrenda,
     deletePrenda,
-    formatCOP
+    formatCOP,
+    getAnuncios,
+    createAnuncio,
+    updateAnuncio,
+    deleteAnuncio
 } from "./api.js";
 
 
@@ -74,6 +78,8 @@ async function loadProducts() {
         renderProducts();
         updateStatistics();
 
+        return true;
+
     } catch (error) {
 
         console.error("Error al cargar las prendas:", error);
@@ -89,7 +95,7 @@ async function loadProducts() {
 
         productCount.textContent = "Error al cargar el catálogo.";
 
-        alert("No se pudo conectar con la API.");
+        return false;
 
     }
 
@@ -140,25 +146,38 @@ function renderProducts() {
         const row = document.createElement("tr");
 
         const image = product.imagen
-            ? `<img src="${escapeHTML(product.imagen)}"
+            ? `
+                <img
+                    src="${escapeHTML(product.imagen)}"
                     alt="${escapeHTML(product.nombre)}"
-                    class="w-12 h-12 rounded-lg object-cover">`
-            : `<i class="bi bi-image text-2xl"></i>`;
+                    class="w-full h-full object-cover rounded-lg"
+                >
+            `
+            : `<i class="bi bi-image"></i>`;
 
         const statusClass = product.visible
+            ? "green"
+            : "orange";
+
+        const statusText = product.visible
             ? "Publicado"
             : "Oculto";
+
 
         row.innerHTML = `
 
             <td>
-                <div class="flex items-center gap-3">
-                    ${image}
+                <div class="product-name">
+
+                    <div class="product-image">
+                        ${image}
+                    </div>
 
                     <div>
                         <strong>${escapeHTML(product.nombre)}</strong>
-                        <p>${escapeHTML(product.descripcion)}</p>
+                        <span>${escapeHTML(product.descripcion)}</span>
                     </div>
+
                 </div>
             </td>
 
@@ -174,13 +193,18 @@ function renderProducts() {
 
             <td>${product.cantidad}</td>
 
-            <td>${statusClass}</td>
+            <td>
+                <span class="badge ${statusClass}">
+                    ${statusText}
+                </span>
+            </td>
 
             <td>
                 <div class="flex gap-2">
 
                     <button
                         type="button"
+                        class="table-action"
                         data-action="edit"
                         data-id="${product.id}"
                         aria-label="Editar prenda"
@@ -191,6 +215,7 @@ function renderProducts() {
 
                     <button
                         type="button"
+                        class="table-action"
                         data-action="delete"
                         data-id="${product.id}"
                         aria-label="Eliminar prenda"
@@ -496,50 +521,549 @@ const publishChanges = document.querySelector("#publish-changes");
 
 publishChanges.addEventListener("click", async () => {
 
-    await loadProducts();
+    const loaded = await loadProducts();
 
-    alert("Catálogo actualizado correctamente.");
+    if (loaded) {
+        alert("Catálogo actualizado correctamente.");
+    }
 
 });
 
 
 // =========================================
-// ACTUALIZAR ANUNCIO
+// ADMINISTRAR ANUNCIOS
 // =========================================
 
+const announcementEditor = document.querySelector("#announcement-editor");
+const announcementForm = document.querySelector("#announcement-form");
+
+const addAnnouncement = document.querySelector("#add-announcement");
+const closeAnnouncement = document.querySelector("#close-announcement");
+const cancelAnnouncement = document.querySelector("#cancel-announcement");
+
+const announcementFormTitle = document.querySelector("#announcement-form-title");
+
+const announcementId = document.querySelector("#announcement-id");
+const announcementTitle = document.querySelector("#announcement-title");
 const announcementInput = document.querySelector("#announcement-text");
 const announcementType = document.querySelector("#announcement-type");
-
-const updateAnnouncement = document.querySelector("#update-announcement");
+const announcementImage = document.querySelector("#announcement-image");
+const announcementButton = document.querySelector("#announcement-button");
+const announcementLink = document.querySelector("#announcement-link");
+const announcementActive = document.querySelector("#announcement-active");
 
 const announcementPreview = document.querySelector("#announcement-preview");
+const announcementList = document.querySelector("#announcement-list");
 
-const announcementStatus = document.querySelector("#announcement-status");
+let announcements = [];
 
 
-updateAnnouncement.addEventListener("click", () => {
+// =========================================
+// ABRIR FORMULARIO DE ANUNCIOS
+// =========================================
 
+function openAnnouncementForm() {
+
+    announcementEditor.hidden = false;
+
+    announcementEditor.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+// =========================================
+// CERRAR Y LIMPIAR FORMULARIO
+// =========================================
+
+function closeAnnouncementForm() {
+
+    announcementEditor.hidden = true;
+
+    announcementForm.reset();
+
+    announcementId.value = "";
+
+    announcementFormTitle.textContent = "Crear nuevo anuncio";
+
+    announcementPreview.textContent =
+        "Completa el formulario para visualizar tu anuncio.";
+
+}
+
+
+// =========================================
+// BOTÓN AÑADIR ANUNCIO
+// =========================================
+
+addAnnouncement.addEventListener("click", () => {
+
+    announcementForm.reset();
+
+    announcementId.value = "";
+
+    announcementFormTitle.textContent = "Crear nuevo anuncio";
+
+    announcementActive.value = "true";
+
+    announcementPreview.textContent =
+        "Completa el formulario para visualizar tu anuncio.";
+
+    openAnnouncementForm();
+
+});
+
+
+closeAnnouncement.addEventListener("click", closeAnnouncementForm);
+
+cancelAnnouncement.addEventListener("click", closeAnnouncementForm);
+
+
+// =========================================
+// VISTA PREVIA DEL ANUNCIO
+// =========================================
+
+function renderAnnouncementPreview() {
+
+    const title = announcementTitle.value.trim();
     const message = announcementInput.value.trim();
+    const type = announcementType.value;
+    const image = announcementImage.value.trim();
+    const buttonText = announcementButton.value.trim();
 
-    if (message === "") {
+    announcementPreview.innerHTML = `
 
-        alert("Escribe un anuncio antes de actualizar.");
+        <div>
+
+            <h3>${escapeHTML(title || "Título del anuncio")}</h3>
+
+            <p>${escapeHTML(message || "Descripción del anuncio")}</p>
+
+            <span>${escapeHTML(type)}</span>
+
+            ${
+                image
+                    ? `<p>${escapeHTML(image)}</p>`
+                    : ""
+            }
+
+            ${
+                buttonText
+                    ? `<p>${escapeHTML(buttonText)}</p>`
+                    : ""
+            }
+
+        </div>
+
+    `;
+
+}
+
+
+announcementForm.addEventListener("input", renderAnnouncementPreview);
+
+announcementForm.addEventListener("change", renderAnnouncementPreview);
+
+
+// =========================================
+// CARGAR ANUNCIOS DESDE LA API
+// =========================================
+
+async function loadAnnouncements() {
+
+    try {
+
+        announcements = await getAnuncios();
+
+        renderAnnouncements();
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Error al cargar anuncios:", error);
+
+        announcementList.innerHTML =
+            "<p>No se pudieron cargar los anuncios.</p>";
+
+        return false;
+
+    }
+
+}
+
+// =========================================
+// GESTIÓN DEL PERFIL
+// =========================================
+
+const profileToggle = document.querySelector("#profile-toggle");
+const profileMenu = document.querySelector("#profile-menu");
+
+const changeName = document.querySelector("#change-name");
+const changePassword = document.querySelector("#change-password");
+
+const profileName = document.querySelector("#profile-name");
+const profileEmail = document.querySelector("#profile-email");
+
+const userAvatar = document.querySelector(".profile-toggle .user-avatar");
+const adminAvatar = document.querySelector(".admin-profile .admin-avatar");
+const adminName = document.querySelector(".admin-info strong");
+
+
+// =========================================
+// CARGAR DATOS DEL PERFIL
+// =========================================
+
+const savedName = localStorage.getItem("bk_name") || "Administrador";
+
+const savedEmail = "admin@amatista.test";
+
+function updateProfile(name) {
+
+    const initial = name.charAt(0).toUpperCase();
+
+    profileName.textContent = name;
+    adminName.textContent = name;
+
+    userAvatar.textContent = initial;
+    adminAvatar.textContent = initial;
+
+    profileEmail.textContent = savedEmail;
+
+}
+
+updateProfile(savedName);
+
+
+// =========================================
+// ABRIR Y CERRAR MENÚ
+// =========================================
+
+profileToggle.addEventListener("click", () => {
+
+    profileMenu.hidden = !profileMenu.hidden;
+
+});
+
+
+// CERRAR AL HACER CLIC FUERA DEL MENÚ
+
+document.addEventListener("click", event => {
+
+    if (!event.target.closest(".profile-dropdown")) {
+        profileMenu.hidden = true;
+    }
+
+});
+
+
+// CERRAR CON ESCAPE
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        profileMenu.hidden = true;
+    }
+
+});
+
+
+// =========================================
+// CAMBIAR NOMBRE
+// =========================================
+
+changeName.addEventListener("click", () => {
+
+    const newName = prompt("Escribe el nuevo nombre:");
+
+    if (newName === null) return;
+
+    const name = newName.trim();
+
+    if (name.length < 3) {
+
+        alert("El nombre debe tener al menos 3 caracteres.");
 
         return;
 
     }
 
-    announcementPreview.textContent =
-        `Vista previa: ${message} | Tipo: ${announcementType.value}`;
+    localStorage.setItem("bk_name", name);
 
-    announcementPreview.classList.add("show");
+    updateProfile(name);
 
-    announcementStatus.innerHTML =
-        '<i class="bi bi-circle-fill"></i> Estado: Vista previa actualizada';
+    profileMenu.hidden = true;
 
-    alert(
-        "Vista previa actualizada. Este anuncio todavía no se guarda en la API."
+    alert("Nombre actualizado correctamente.");
+
+});
+
+
+// =========================================
+// CAMBIAR CONTRASEÑA
+// =========================================
+
+changePassword.addEventListener("click", () => {
+
+    const currentPassword = prompt("Escribe tu contraseña actual:");
+
+    if (currentPassword === null) return;
+
+    const savedPassword = localStorage.getItem("bk_password") || "Admin123";
+
+    if (currentPassword !== savedPassword) {
+
+        alert("La contraseña actual es incorrecta.");
+
+        return;
+
+    }
+
+
+    const newPassword = prompt("Escribe tu nueva contraseña:");
+
+    if (newPassword === null) return;
+
+    if (newPassword.length < 8) {
+
+        alert("La nueva contraseña debe tener al menos 8 caracteres.");
+
+        return;
+
+    }
+
+
+    const confirmPassword = prompt("Confirma tu nueva contraseña:");
+
+    if (confirmPassword === null) return;
+
+    if (newPassword !== confirmPassword) {
+
+        alert("Las contraseñas no coinciden.");
+
+        return;
+
+    }
+
+
+    localStorage.setItem("bk_password", newPassword);
+
+    profileMenu.hidden = true;
+
+    alert("Contraseña actualizada correctamente.");
+
+});
+
+
+// =========================================
+// MOSTRAR ANUNCIOS REGISTRADOS
+// =========================================
+
+function renderAnnouncements() {
+
+    announcementList.innerHTML = "";
+
+    if (announcements.length === 0) {
+
+        announcementList.innerHTML = `
+            <p>Todavía no tienes anuncios registrados.</p>
+        `;
+
+        return;
+
+    }
+
+
+    announcements.forEach(anuncio => {
+
+        const card = document.createElement("div");
+
+        card.classList.add("announcement-card");
+
+        card.innerHTML = `
+
+            <h4>${escapeHTML(anuncio.titulo)}</h4>
+
+            <p>${escapeHTML(anuncio.texto)}</p>
+
+            <p>
+                Estado:
+                ${anuncio.activo ? "Activo" : "Inactivo"}
+            </p>
+
+            <div class="announcement-card-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-action="edit-announcement"
+                    data-id="${anuncio.id}"
+                >
+                    <i class="bi bi-pencil"></i>
+                    Editar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-action="delete-announcement"
+                    data-id="${anuncio.id}"
+                >
+                    <i class="bi bi-trash"></i>
+                    Eliminar
+                </button>
+
+            </div>
+
+        `;
+
+        announcementList.appendChild(card);
+
+    });
+
+}
+
+
+// =========================================
+// GUARDAR O ACTUALIZAR ANUNCIO
+// =========================================
+
+announcementForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const id = announcementId.value;
+
+    const anuncio = {
+
+        titulo: announcementTitle.value.trim(),
+
+        texto: announcementInput.value.trim(),
+
+        tipo: announcementType.value,
+
+        imagen: announcementImage.value.trim(),
+
+        textoBoton: announcementButton.value.trim(),
+
+        enlace: announcementLink.value.trim(),
+
+        activo: announcementActive.value === "true"
+
+    };
+
+
+    try {
+
+        if (id) {
+
+            await updateAnuncio(id, anuncio);
+
+            alert("Anuncio actualizado correctamente.");
+
+        } else {
+
+            await createAnuncio(anuncio);
+
+            alert("Anuncio creado correctamente.");
+
+        }
+
+        closeAnnouncementForm();
+
+        await loadAnnouncements();
+
+    } catch (error) {
+
+        console.error("Error al guardar anuncio:", error);
+
+        alert("No se pudo guardar el anuncio.");
+
+    }
+
+});
+
+
+// =========================================
+// EDITAR Y ELIMINAR ANUNCIOS
+// =========================================
+
+announcementList.addEventListener("click", async event => {
+
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+
+    const action = button.dataset.action;
+
+    const anuncio = announcements.find(
+        item => String(item.id) === String(id)
     );
+
+    if (!anuncio) return;
+
+
+    // EDITAR ANUNCIO
+
+    if (action === "edit-announcement") {
+
+        announcementId.value = anuncio.id;
+
+        announcementTitle.value = anuncio.titulo;
+
+        announcementInput.value = anuncio.texto;
+
+        announcementType.value = anuncio.tipo;
+
+        announcementImage.value = anuncio.imagen || "";
+
+        announcementButton.value = anuncio.textoBoton || "";
+
+        announcementLink.value = anuncio.enlace || "";
+
+        announcementActive.value = String(anuncio.activo);
+
+        announcementFormTitle.textContent = "Editar anuncio";
+
+        renderAnnouncementPreview();
+
+        openAnnouncementForm();
+
+    }
+
+
+    // ELIMINAR ANUNCIO
+
+    if (action === "delete-announcement") {
+
+        const confirmation = confirm(
+            "¿Estás seguro de que deseas eliminar este anuncio?"
+        );
+
+        if (!confirmation) return;
+
+
+        try {
+
+            await deleteAnuncio(id);
+
+            await loadAnnouncements();
+
+            alert("Anuncio eliminado correctamente.");
+
+        } catch (error) {
+
+            console.error("Error al eliminar anuncio:", error);
+
+            alert("No se pudo eliminar el anuncio.");
+
+        }
+
+    }
 
 });
 
@@ -550,7 +1074,20 @@ updateAnnouncement.addEventListener("click", () => {
 
 const downloadReport = document.querySelector("#download-report");
 
-downloadReport.addEventListener("click", () => {
+downloadReport.addEventListener("click", async () => {
+
+    // CONSULTAR LOS DATOS ACTUALIZADOS ANTES DE DESCARGAR
+
+    const loaded = await loadProducts();
+
+    if (!loaded) {
+
+        alert("No se pudo generar el reporte. Verifica la conexión con la API.");
+
+        return;
+
+    }
+
 
     const headers = [
         "ID",
@@ -642,3 +1179,5 @@ navigationLinks.forEach(link => {
 // =========================================
 
 loadProducts();
+
+loadAnnouncements();

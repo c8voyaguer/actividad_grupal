@@ -118,7 +118,37 @@
                         <i class="bi bi-bell"></i>
                     </button>
 
-                    <div class="user-avatar">A</div>
+                    <div class="profile-dropdown">
+
+                    <button class="profile-toggle" id="profile-toggle" type="button" aria-label="Abrir menú de perfil">
+                        <div class="user-avatar">A</div>
+                    </button>
+
+                    <div class="profile-menu" id="profile-menu" hidden>
+
+                        <div class="profile-menu-header">
+                            <strong id="profile-name">Administrador</strong>
+                            <span id="profile-email">admin@amatista.test</span>
+                        </div>
+
+                        <button type="button" id="change-name">
+                            <i class="bi bi-person"></i>
+                            Cambiar nombre
+                        </button>
+
+                        <button type="button" id="change-password">
+                            <i class="bi bi-lock"></i>
+                            Cambiar contraseña
+                        </button>
+
+                        <button type="button" id="logout" class="logout-option">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Cerrar sesión
+                        </button>
+
+                    </div>
+
+                </div>
                 </div>
 
             </header>
@@ -246,6 +276,7 @@
 
             <section class="announcement" id="anuncios">
 
+                <!-- ENCABEZADO -->
                 <div class="announcement-heading">
 
                     <div class="announcement-title">
@@ -255,75 +286,142 @@
                         </div>
 
                         <div>
-                            <h2>Actualizar Anuncio de la Tienda</h2>
-
-                            <p>
-                                Administra los mensajes destacados
-                                que se muestran en la página pública.
-                            </p>
+                            <h2>Anuncios de la tienda</h2>
+                            <p>Administra las campañas y mensajes destacados.</p>
                         </div>
 
                     </div>
 
-                    <span class="published-status" id="announcement-status">
-                        <i class="bi bi-circle-fill"></i>
-                        Estado: Sin actualizar
-                    </span>
-
-                </div>
-
-
-                <div class="announcement-form">
-
-                    <div class="form-group">
-
-                        <label for="announcement-text">
-                            Texto del Anuncio
-                        </label>
-
-                        <input
-                            type="text"
-                            id="announcement-text"
-                            placeholder="Escribe el anuncio..."
-                            maxlength="150"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="announcement-type">
-                            Tipo de Anuncio
-                        </label>
-
-                        <select id="announcement-type">
-
-                            <option value="solidario">
-                                Solidario / Campaña
-                            </option>
-
-                            <option value="informativo">
-                                Informativo
-                            </option>
-
-                            <option value="promocional">
-                                Promocional
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <button class="btn btn-primary" id="update-announcement">
-                        <i class="bi bi-check-circle"></i>
-                        Actualizar
+                    <button type="button" class="btn btn-primary" id="add-announcement">
+                        <i class="bi bi-plus-circle"></i>
+                        Añadir anuncio
                     </button>
 
                 </div>
 
-                <p class="announcement-preview" id="announcement-preview"></p>
+
+                <!-- FORMULARIO DESPLEGABLE -->
+                <div class="announcement-editor" id="announcement-editor" hidden>
+
+                    <div class="announcement-editor-heading">
+                        <h3 id="announcement-form-title">Crear nuevo anuncio</h3>
+
+                        <button type="button" id="close-announcement" class="announcement-close">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    <form class="announcement-form" id="announcement-form">
+
+                        <input type="hidden" id="announcement-id">
+
+                        <div class="form-group">
+                            <label for="announcement-title">Título del anuncio</label>
+                            <input
+                                type="text"
+                                id="announcement-title"
+                                placeholder="Ej: ¡Renueva tu armario!"
+                                maxlength="80"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-type">Tipo de presentación</label>
+                            <select id="announcement-type" required>
+                                <option value="banner">Banner</option>
+                                <option value="tarjeta">Tarjeta</option>
+                                <option value="franja">Franja</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-text">Descripción</label>
+                            <textarea
+                                id="announcement-text"
+                                placeholder="Escribe el mensaje del anuncio..."
+                                maxlength="300"
+                                rows="3"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-image">Imagen del anuncio</label>
+                            <input
+                                type="text"
+                                id="announcement-image"
+                                placeholder="Ej: ../img/anuncio.jpg"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-button">Texto del botón</label>
+                            <input
+                                type="text"
+                                id="announcement-button"
+                                placeholder="Ej: Ver colección"
+                                maxlength="30"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-link">Enlace del botón</label>
+                            <input
+                                type="text"
+                                id="announcement-link"
+                                placeholder="Ej: #catalogo"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="announcement-active">Estado</label>
+                            <select id="announcement-active">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <div class="announcement-actions">
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i>
+                                Guardar anuncio
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn"
+                                id="cancel-announcement"
+                            >
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div class="announcement-preview-container">
+                        <h3>Vista previa</h3>
+
+                        <div class="announcement-preview" id="announcement-preview">
+                            Completa el formulario para visualizar tu anuncio.
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- LISTADO -->
+                <div class="announcement-list-container">
+
+                    <h3>Anuncios registrados</h3>
+
+                    <div id="announcement-list">
+                        <!-- Los anuncios se cargarán desde la API -->
+                    </div>
+
+                </div>
 
             </section>
 
@@ -605,7 +703,8 @@
                                     type="number"
                                     id="product-price"
                                     name="precio"
-                                    min="0"
+                                    min="1000"
+                                    max="20000"
                                     step="1000"
                                     required
                                 >
