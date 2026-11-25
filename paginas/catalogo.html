@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Catálogo | Flor de Amatista</title>
+
+        <!-- ICONOS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+        <!-- ESTILOS DEL CATÁLOGO -->
+        <link rel="stylesheet" href="../css/styles_catalogo.css">
+    </head>
+
+    <body>
+
+        <!-- =========================================
+            ENCABEZADO
+        ========================================== -->
+
+        <header class="header">
+
+            <div class="header-content">
+
+                <a href="catalogo.html" class="brand">
+                    <img src="../img/logo.jpeg" alt="Flor de Amatista">
+                    <div>
+                        <strong>Flor de Amatista</strong>
+                        <span>Moda circular con propósito</span>
+                    </div>
+                </a>
+
+                <nav class="navigation">
+                    <a href="#catalogo" class="active">Catálogo completo</a>
+                    <a href="#donaciones">Donar ropa</a>
+                    <a href="#sobre-nosotros">Sobre nosotros</a>
+                </nav>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+            CONTENIDO PRINCIPAL
+        ========================================== -->
+
+        <main>
+
+            <!-- PRESENTACIÓN -->
+
+            <section class="hero" id="catalogo">
+
+                <div class="hero-content">
+
+                    <span class="section-label">
+                        <i class="bi bi-flower1"></i>
+                        MODA CIRCULAR Y CON PROPÓSITO
+                    </span>
+
+                    <h1>Catálogo Circular Completo</h1>
+
+                    <p>
+                        Prendas lindas, inspiradas en cariño y listas para una nueva historia.
+                        Encuentra tu talla o apoya a la comunidad.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                BUSCADOR Y CATEGORÍAS
+            ========================================== -->
+
+            <section class="catalog-tools">
+
+                <div class="search-row">
+
+                    <div class="search-box">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Buscar por tipo de prenda, color, material..."
+                        >
+
+                    </div>
+
+                    <div class="sort-box">
+
+                        <label for="sort-products">
+                            <i class="bi bi-sort-down"></i>
+                            Orden:
+                        </label>
+
+                        <select id="sort-products">
+                            <option value="default">Recomendados</option>
+                            <option value="price-asc">Menor precio</option>
+                            <option value="price-desc">Mayor precio</option>
+                            <option value="name-asc">Nombre A-Z</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CATEGORÍAS -->
+
+                <div class="categories" id="categories">
+
+                    <button class="category-btn active" data-category="Todas">
+                        Todas
+                    </button>
+
+                    <button class="category-btn" data-category="Blusas">
+                        Blusas
+                    </button>
+
+                    <button class="category-btn" data-category="Vestidos">
+                        Vestidos
+                    </button>
+
+                    <button class="category-btn" data-category="Pantalones">
+                        Pantalones
+                    </button>
+
+                    <button class="category-btn" data-category="Camisas">
+                        Camisas
+                    </button>
+
+                    <button class="category-btn" data-category="Faldas">
+                        Faldas
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                CATÁLOGO Y FILTROS
+            ========================================== -->
+
+            <section class="catalog-layout">
+
+
+                <!-- FILTROS LATERALES -->
+
+                <aside class="filters">
+
+                    <div class="filters-header">
+
+                        <h2>
+                            <i class="bi bi-sliders"></i>
+                            Filtros
+                        </h2>
+
+                        <button id="clear-filters" type="button">
+                            Limpiar todo
+                        </button>
+
+                    </div>
+
+
+                    <!-- FILTRO POR TALLA -->
+
+                    <div class="filter-group">
+
+                        <h3>TALLAS</h3>
+
+                        <div class="size-options">
+
+                            <button data-size="XS">XS</button>
+                            <button data-size="S">S</button>
+                            <button data-size="M">M</button>
+                            <button data-size="L">L</button>
+                            <button data-size="XL">XL</button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FILTRO POR ESTADO -->
+
+                    <div class="filter-group">
+
+                        <h3>ESTADO</h3>
+
+                        <label class="filter-option">
+                            <input type="checkbox" value="Nuevo" name="condition">
+                            Nuevo
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="checkbox" value="Como nueva" name="condition">
+                            Como nuevo
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="checkbox" value="Buen estado" name="condition">
+                            Buen estado
+                        </label>
+
+                    </div>
+
+
+                    <!-- FILTRO POR PRECIO -->
+
+                    <div class="filter-group">
+
+                        <div class="price-heading">
+                            <h3>PRECIO</h3>
+                            <span id="price-value">Máximo: $50.000</span>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="price-filter"
+                            min="0"
+                            max="50000"
+                            step="1000"
+                            value="50000"
+                        >
+
+                        <div class="price-range">
+                            <span>$0</span>
+                            <span>$50.000</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMACIÓN -->
+
+                    <div class="filter-message">
+
+                        <i class="bi bi-heart"></i>
+
+                        <strong>Moda con propósito</strong>
+
+                        <p>
+                            Cada prenda merece una segunda oportunidad.
+                            Gracias por apoyar esta iniciativa.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- PRODUCTOS -->
+
+                <div class="products-container">
+
+                    <div class="products-header">
+
+                        <p id="products-count">
+                            Cargando prendas...
+                        </p>
+
+                        <span class="availability">
+                            <i class="bi bi-circle-fill"></i>
+                            Tienda comunitaria activa
+                        </span>
+
+                    </div>
+
+
+                    <!-- AQUÍ SE CARGARÁN LAS PRENDAS DESDE LA API -->
+
+                    <div class="products-grid" id="products-grid">
+
+                        <p class="loading-message">
+                            Cargando catálogo...
+                        </p>
+
+                    </div>
+
+
+                    <!-- PAGINACIÓN -->
+
+                    <div class="pagination" id="pagination">
+
+                        <button id="previous-page" type="button" disabled>
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+
+                        <span id="current-page">1</span>
+
+                        <button id="next-page" type="button">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                DONACIONES
+            ========================================== -->
+
+            <section class="donation-section" id="donaciones">
+
+                <div class="donation-content">
+
+                    <span class="section-label">
+                        <i class="bi bi-heart-fill"></i>
+                        MODA SOLIDARIA
+                    </span>
+
+                    <h2>
+                        ¿Tienes ropa que ya no usas?
+                        ¡Dale una segunda oportunidad!
+                    </h2>
+
+                    <p>
+                        Recibimos prendas en buen estado para darles una segunda
+                        oportunidad. Tu donación ayuda a fortalecer nuestra
+                        comunidad y a promover el consumo responsable.
+                    </p>
+
+                </div>
+
+                <div class="donation-actions">
+
+                    <button type="button" class="donation-btn" id="open-delivery-modal">
+                        <i class="bi bi-calendar-heart"></i>
+                        Programar entrega
+                    </button>
+
+                    <a href="#sobre-nosotros" class="donation-secondary">
+                        <i class="bi bi-info-circle"></i>
+                        Más información
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                SOBRE NOSOTROS
+            ========================================== -->
+
+            <section class="about-section" id="sobre-nosotros">
+
+                <div class="about-content">
+
+                    <span class="section-label">
+                        <i class="bi bi-flower1"></i>
+                        CONOCE NUESTRA HISTORIA
+                    </span>
+
+                    <h2>Sobre Flor de Amatista</h2>
+
+                    <p>
+                        Flor de Amatista nace como una iniciativa que busca
+                        transformar la manera en que vemos y consumimos la moda.
+                        Creemos que cada prenda tiene una historia y merece
+                        una nueva oportunidad.
+                    </p>
+
+                    <p>
+                        Somos un espacio de moda circular dedicado a recibir,
+                        recuperar y ofrecer prendas en buen estado, promoviendo
+                        la reutilización y el consumo responsable.
+                    </p>
+
+                </div>
+
+                <div class="about-values">
+
+                    <article class="about-card">
+                        <i class="bi bi-heart"></i>
+                        <h3>Nuestra misión</h3>
+                        <p>
+                            Promover la moda circular mediante la reutilización
+                            de prendas y el apoyo a nuestra comunidad.
+                        </p>
+                    </article>
+
+                    <article class="about-card">
+                        <i class="bi bi-recycle"></i>
+                        <h3>Nuestro compromiso</h3>
+                        <p>
+                            Reducir el desperdicio textil y fomentar hábitos
+                            de consumo más conscientes y responsables.
+                        </p>
+                    </article>
+
+                    <article class="about-card">
+                        <i class="bi bi-people"></i>
+                        <h3>Nuestra comunidad</h3>
+                        <p>
+                            Construir un espacio donde donar, compartir y
+                            encontrar prendas sea una oportunidad para ayudar.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                FORMULARIO PARA PROGRAMAR ENTREGA
+            ========================================== -->
+
+            <div class="delivery-modal" id="delivery-modal">
+
+                <div class="delivery-form-container">
+
+                    <button type="button" class="close-modal" id="close-delivery-modal">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+
+                    <div class="delivery-heading">
+
+                        <span class="section-label">
+                            <i class="bi bi-calendar-heart"></i>
+                            AGENDA TU DONACIÓN
+                        </span>
+
+                        <h2>Programa tu entrega</h2>
+
+                        <p>
+                            Completa los siguientes datos para coordinar
+                            la entrega de tus prendas.
+                        </p>
+
+                    </div>
+
+                    <form id="delivery-form">
+
+                        <div class="form-group">
+
+                            <label for="delivery-name">Nombre completo</label>
+
+                            <input
+                                type="text"
+                                id="delivery-name"
+                                name="nombre"
+                                placeholder="Tu nombre completo"
+                                minlength="3"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="delivery-phone">Celular</label>
+
+                                <input
+                                    type="tel"
+                                    id="delivery-phone"
+                                    name="telefono"
+                                    placeholder="3001234567"
+                                    pattern="3[0-9]{9}"
+                                    title="Ingresa un celular colombiano de 10 dígitos que comience por 3."
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="delivery-email">Correo electrónico</label>
+
+                                <input
+                                    type="email"
+                                    id="delivery-email"
+                                    name="correo"
+                                    placeholder="correo@ejemplo.com"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="delivery-date">Fecha de entrega</label>
+
+                                <input
+                                    type="date"
+                                    id="delivery-date"
+                                    name="fecha"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="delivery-time">Hora de entrega</label>
+
+                                <select id="delivery-time" name="hora" required>
+
+                                    <option value="">Selecciona una hora</option>
+                                    <option value="08:00">8:00 a. m.</option>
+                                    <option value="09:00">9:00 a. m.</option>
+                                    <option value="10:00">10:00 a. m.</option>
+                                    <option value="11:00">11:00 a. m.</option>
+                                    <option value="12:00">12:00 p. m.</option>
+                                    <option value="13:00">1:00 p. m.</option>
+                                    <option value="14:00">2:00 p. m.</option>
+                                    <option value="15:00">3:00 p. m.</option>
+                                    <option value="16:00">4:00 p. m.</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="delivery-address">Dirección de recogida o entrega</label>
+
+                            <input
+                                type="text"
+                                id="delivery-address"
+                                name="direccion"
+                                placeholder="Escribe tu dirección"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="delivery-quantity">Cantidad aproximada de prendas</label>
+
+                            <input
+                                type="number"
+                                id="delivery-quantity"
+                                name="cantidad"
+                                min="1"
+                                max="200"
+                                placeholder="Ej. 10"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="delivery-comments">Observaciones</label>
+
+                            <textarea
+                                id="delivery-comments"
+                                name="observaciones"
+                                rows="3"
+                                maxlength="300"
+                                placeholder="Cuéntanos algo más sobre tu donación..."
+                            ></textarea>
+
+                        </div>
+
+                        <button type="submit" class="delivery-submit">
+                            <i class="bi bi-calendar-check"></i>
+                            Confirmar solicitud
+                        </button>
+
+                        <p class="form-notice" id="delivery-message"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- =========================================
+            PIE DE PÁGINA
+        ========================================== -->
+
+        <footer class="footer" id="footer">
+
+            <div class="footer-content">
+
+                <!-- MARCA -->
+
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+
+                        <img src="../img/logo.jpeg" alt="Flor de Amatista">
+
+                        <strong>Flor de Amatista</strong>
+
+                    </div>
+
+                    <p>
+                        Espacio de moda circular que promueve la reutilización
+                        de prendas y el consumo responsable. Dale una segunda
+                        oportunidad a la moda y sé parte del cambio.
+                    </p>
+
+                    <span>
+                        <i class="bi bi-heart-fill"></i>
+                        Comunidad que transforma vidas.
+                    </span>
+
+                </div>
+
+
+                <!-- SEDE Y HORARIOS -->
+
+                <div class="footer-column">
+
+                    <h3>SEDE Y HORARIOS</h3>
+
+                    <p>
+                        <i class="bi bi-geo-alt"></i>
+                        Carrera 45 # 10-25, El Poblado.
+                    </p>
+
+                    <p>
+                        Medellín, Antioquia, Colombia.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-clock"></i>
+                        Lunes a viernes: 8:00 a. m. – 5:00 p. m.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-calendar"></i>
+                        Sábados: 9:00 a. m. – 2:00 p. m.
+                    </p>
+
+                    <p>
+                        Domingos y festivos: cerrado.
+                    </p>
+
+                </div>
+
+
+                <!-- INFORMACIÓN -->
+
+                <div class="footer-column">
+
+                    <h3>COMUNIDAD Y ENLACES</h3>
+
+                    <a href="#catalogo">Catálogo de prendas</a>
+
+                    <a href="#donaciones">Donaciones</a>
+
+                    <a href="#sobre-nosotros">Sobre nosotros</a>
+
+                </div>
+
+
+                <!-- CONTACTO -->
+
+                <div class="footer-column">
+
+                    <h3>CONTACTO</h3>
+
+                    <a href="mailto:contacto@flordeamatista.example">
+                        <i class="bi bi-envelope"></i>
+                        contacto@flordeamatista.example
+                    </a>
+
+                    <a href="tel:+576040000000">
+                        <i class="bi bi-telephone"></i>
+                        (604) 000 0000
+                    </a>
+
+                    <p>
+                        <i class="bi bi-chat-heart"></i>
+                        ¡Estamos para ayudarte!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    Flor de Amatista | Moda circular con propósito.
+                </span>
+
+                <span>
+                    © 2026 Todos los derechos reservados.
+                </span>
+
+            </div>
+
+        </footer>
+
+        <script type="module" src="../js/catalogo.js"></script>
+    </body>
+
+</html>
