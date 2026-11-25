@@ -247,6 +247,20 @@
       "estado": "Pendiente",
       "fechaSolicitud": "2026-11-25T12:49:43.205Z",
       "id": 1
+    },
+    {
+      "nombre": "caro",
+      "telefono": "3016262456",
+      "correo": "correo@correo",
+      "fecha": "2026-11-25",
+      "hora": "14:03",
+      "modalidad": "Recogida a domicilio",
+      "direccion": "medellin",
+      "cantidad": 2,
+      "observaciones": ".....",
+      "estado": "Pendiente",
+      "fechaSolicitud": "2026-11-25T17:01:12.999Z",
+      "id": 2
     }
   ]
 }

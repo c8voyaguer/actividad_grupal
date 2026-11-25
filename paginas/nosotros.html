@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Nosotros | Flor de Amatista</title>
+
+        <!-- TAILWIND CSS -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+        <!-- ANIMACIONES -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+        <!-- FUENTE POPPINS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <!-- ICONOS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+        <!-- SWEETALERT2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <!-- ESTILOS -->
+        <link rel="stylesheet" href="../css/styles_catalogo.css">
+        <link rel="stylesheet" href="../css/styles_nosotros.css">
+    </head>
+
+    <body>
+
+        <!-- =========================================
+            ENCABEZADO
+        ========================================== -->
+
+        <header class="header">
+
+            <div class="header-content">
+
+                <a href="catalogo.html" class="brand">
+                    <img src="../img/logo.jpeg" alt="Flor de Amatista">
+
+                    <div>
+                        <strong>Flor de Amatista</strong>
+                        <span>Moda circular con propósito</span>
+                    </div>
+                </a>
+
+                <nav class="navigation">
+
+                    <a href="../index.html">
+                        <i class="bi bi-house"></i>
+                        Inicio
+                    </a>
+
+                    <a href="catalogo.html">
+                        <i class="bi bi-grid"></i>
+                        Catálogo
+                    </a>
+
+                    <a href="donar.html" >
+                        <i class="bi bi-heart"></i>
+                        Donar ropa
+                    </a>
+
+                    <a href="nosotros.html" class="active">
+                        <i class="bi bi-info-circle"></i>
+                        Sobre nosotros
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+            CONTENIDO PRINCIPAL
+        ========================================== -->
+
+        <main>
+
+            <!-- PRESENTACIÓN -->
+
+            <section class="about-hero">
+
+                <div class="about-hero-content animate__animated animate__fadeInUp">
+
+                    <span class="section-label">
+                        <i class="bi bi-flower1"></i>
+                        CONOCE NUESTRA ESENCIA
+                    </span>
+
+                    <h1>Somos Flor de Amatista</h1>
+
+                    <p>
+                        Creemos que la moda puede tener una segunda oportunidad.
+                        Cada prenda cuenta una historia y juntos podemos crear
+                        muchas más.
+                    </p>
+
+                    <a href="catalogo.html" class="hero-about-btn">
+                        Conoce nuestro catálogo
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                NUESTRA HISTORIA
+            ========================================== -->
+
+            <section class="about-story">
+
+                <div class="story-content animate__animated animate__fadeInLeft">
+
+                    <span class="section-label">
+                        <i class="bi bi-book-heart"></i>
+                        NUESTRA HISTORIA
+                    </span>
+
+                    <h2>Una nueva oportunidad para cada prenda</h2>
+
+                    <p>
+                        Flor de Amatista nace como una iniciativa que busca
+                        transformar la manera en que vemos y consumimos la moda.
+                        Creemos que cada prenda tiene una historia y merece
+                        una nueva oportunidad.
+                    </p>
+
+                    <p>
+                        Somos un espacio de moda circular dedicado a recibir,
+                        recuperar y ofrecer prendas en buen estado, promoviendo
+                        la reutilización y el consumo responsable.
+                    </p>
+
+                    <p>
+                        Queremos demostrar que renovar nuestro armario también
+                        puede ser una forma de cuidar el planeta, compartir
+                        con los demás y construir una comunidad más consciente.
+                    </p>
+
+                </div>
+
+                <div class="story-decoration animate__animated animate__fadeInRight">
+
+                    <div class="story-icon">
+                        <i class="bi bi-recycle"></i>
+                    </div>
+
+                    <h3>La moda merece otra oportunidad</h3>
+
+                    <p>
+                        Reutilizar, compartir y transformar.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                NUESTROS VALORES
+            ========================================== -->
+
+            <section class="about-values-section">
+
+                <div class="about-section-heading animate__animated animate__fadeInUp">
+
+                    <span class="section-label">
+                        <i class="bi bi-stars"></i>
+                        LO QUE NOS REPRESENTA
+                    </span>
+
+                    <h2>Nuestros valores</h2>
+
+                    <p>
+                        Estos son los principios que dan vida a nuestra
+                        comunidad y orientan cada una de nuestras acciones.
+                    </p>
+
+                </div>
+
+                <div class="about-values">
+
+                    <article class="about-card animate__animated animate__fadeInUp">
+
+                        <i class="bi bi-heart"></i>
+
+                        <h3>Nuestra misión</h3>
+
+                        <p>
+                            Promover la moda circular mediante la reutilización
+                            de prendas y el apoyo a nuestra comunidad.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-card animate__animated animate__fadeInUp">
+
+                        <i class="bi bi-recycle"></i>
+
+                        <h3>Nuestro compromiso</h3>
+
+                        <p>
+                            Reducir el desperdicio textil y fomentar hábitos
+                            de consumo más conscientes y responsables.
+                        </p>
+
+                    </article>
+
+
+                    <article class="about-card animate__animated animate__fadeInUp">
+
+                        <i class="bi bi-people"></i>
+
+                        <h3>Nuestra comunidad</h3>
+
+                        <p>
+                            Construir un espacio donde donar, compartir y
+                            encontrar prendas sea una oportunidad para ayudar.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                COMUNIDAD
+            ========================================== -->
+
+            <section class="about-invitation">
+
+                <div class="invitation-content animate__animated animate__fadeInUp">
+
+                    <span class="section-label">
+                        <i class="bi bi-flower2"></i>
+                        SÉ PARTE DEL CAMBIO
+                    </span>
+
+                    <h2>La moda circular comienza contigo</h2>
+
+                    <p>
+                        Cada compra y cada donación contribuyen a construir
+                        una forma de consumir más responsable.
+                        Juntos podemos darle una nueva historia a cada prenda.
+                    </p>
+
+                    <div class="invitation-actions">
+
+                        <a href="catalogo.html" class="invitation-btn">
+                            <i class="bi bi-grid"></i>
+                            Explorar catálogo
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =========================================
+            PIE DE PÁGINA
+        ========================================== -->
+
+        <footer class="footer" id="footer">
+
+            <div class="footer-content">
+
+                <!-- MARCA -->
+
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+
+                        <img src="../img/logo.jpeg" alt="Flor de Amatista">
+
+                        <strong>Flor de Amatista</strong>
+
+                    </div>
+
+                    <p>
+                        Espacio de moda circular que promueve la reutilización
+                        de prendas y el consumo responsable. Dale una segunda
+                        oportunidad a la moda y sé parte del cambio.
+                    </p>
+
+                    <span>
+                        <i class="bi bi-heart-fill"></i>
+                        Comunidad que transforma vidas.
+                    </span>
+
+                </div>
+
+
+                <!-- SEDE Y HORARIOS -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        <i class="bi bi-geo-alt"></i>
+                        SEDE Y HORARIOS
+                    </h3>
+
+                    <p>
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Carrera 45 # 10-25, El Poblado.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-pin-map"></i>
+                        Medellín, Antioquia, Colombia.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-clock"></i>
+                        Lunes a viernes: 8:00 a. m. – 5:00 p. m.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-calendar"></i>
+                        Sábados: 9:00 a. m. – 2:00 p. m.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-moon"></i>
+                        Domingos y festivos: cerrado.
+                    </p>
+
+                </div>
+
+
+                <!-- COMUNIDAD Y ENLACES -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        <i class="bi bi-link-45deg"></i>
+                        COMUNIDAD Y ENLACES
+                    </h3>
+
+                    <a href="../index.html">
+                        <i class="bi bi-house"></i>
+                        Inicio
+                    </a>
+
+                    <a href="catalogo.html">
+                        <i class="bi bi-grid"></i>
+                        Catálogo
+                    </a>
+
+                    <a href="donar.html">
+                        <i class="bi bi-heart"></i>
+                        Donaciones
+                    </a>
+
+                    <a href="nosotros.html">
+                        <i class="bi bi-info-circle"></i>
+                        Sobre nosotros
+                    </a>
+
+                </div>
+
+
+                <!-- CONTACTO -->
+
+                <div class="footer-column">
+
+                    <h3>
+                        <i class="bi bi-chat-heart"></i>
+                        CONTACTO
+                    </h3>
+
+                    <a href="mailto:contacto@flordeamatista.example">
+                        <i class="bi bi-envelope"></i>
+                        contacto@flordeamatista.example
+                    </a>
+
+                    <a href="tel:+576040000000">
+                        <i class="bi bi-telephone"></i>
+                        (604) 000 0000
+                    </a>
+
+                    <p>
+                        <i class="bi bi-chat-dots"></i>
+                        ¡Estamos para ayudarte!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    Flor de Amatista | Moda circular con propósito.
+                </span>
+
+                <span>
+                    © 2026 Todos los derechos reservados.
+                </span>
+
+            </div>
+
+        </footer>
+
+    </body>
+
+</html>
+

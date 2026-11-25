@@ -70,6 +70,7 @@ function escapeHTML(value) {
     });
 }
 
+
 // ==========================================
 // CARRUSEL DE ANUNCIOS
 // ==========================================
@@ -122,7 +123,7 @@ async function loadAnnouncements() {
                 : "";
 
             return `
-                <article class="announcement-card announcement-card--${type}">
+                <article class="announcement-card announcement-card--${type} animate__animated animate__fadeIn">
 
                     ${image}
 
@@ -232,7 +233,7 @@ async function loadProducts() {
 
         const data = await response.json();
 
-        // Mostrar únicamente prendas visibles
+        // MOSTRAR ÚNICAMENTE PRENDAS VISIBLES
         products = data.filter(function (product) {
             return product.visible === true;
         });
@@ -242,6 +243,7 @@ async function loadProducts() {
         applyFilters();
 
     } catch (error) {
+
         productsGrid.innerHTML = `
             <p class="catalog-message">
                 No fue posible cargar el catálogo.
@@ -252,6 +254,7 @@ async function loadProducts() {
         console.error("Error al cargar el catálogo:", error);
     }
 }
+
 
 // ==========================================
 // FORMULARIO PARA PROGRAMAR ENTREGAS
@@ -266,6 +269,19 @@ const deliveryMessage = document.getElementById("delivery-message");
 const deliveryMethod = document.getElementById("delivery-method");
 const deliveryAddress = document.getElementById("delivery-address");
 const deliveryAddressGroup = document.getElementById("delivery-address-group");
+
+
+// ==========================================
+// FECHA MÍNIMA: DÍA ACTUAL
+// ==========================================
+
+const today = new Date();
+
+const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+deliveryDate.min = localDate;
 
 
 // ==========================================
@@ -285,6 +301,7 @@ deliveryMethod.addEventListener("change", function () {
 
 });
 
+
 // ==========================================
 // REGISTRAR SOLICITUD DE DONACIÓN
 // ==========================================
@@ -292,6 +309,11 @@ deliveryMethod.addEventListener("change", function () {
 deliveryForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
+
+    if (!deliveryForm.checkValidity()) {
+        deliveryForm.reportValidity();
+        return;
+    }
 
     const formData = new FormData(deliveryForm);
 
@@ -311,8 +333,21 @@ deliveryForm.addEventListener("submit", async function (event) {
 
     // COMPROBAR QUE LA FECHA NO HAYA PASADO
     if (appointment.fecha < localDate) {
-        deliveryMessage.textContent = "Selecciona una fecha válida.";
+
+        Swal.fire({
+            icon: "warning",
+            title: "Fecha no válida",
+            text: "Selecciona una fecha válida para tu donación.",
+            confirmButtonColor: "#E13ED7"
+        });
+
         return;
+    }
+
+    const submitButton = deliveryForm.querySelector('[type="submit"]');
+
+    if (submitButton) {
+        submitButton.disabled = true;
     }
 
     try {
@@ -333,8 +368,13 @@ deliveryForm.addEventListener("submit", async function (event) {
             throw new Error("No se pudo registrar la donación.");
         }
 
-        deliveryMessage.textContent =
-            "¡Solicitud registrada! Gracias por apoyar a Flor de Amatista.";
+        // CONFIRMAR REGISTRO
+        await Swal.fire({
+            icon: "success",
+            title: "¡Donación programada!",
+            text: "Tu solicitud fue registrada correctamente. Gracias por apoyar a Flor de Amatista.",
+            confirmButtonColor: "#E13ED7"
+        });
 
         deliveryForm.reset();
 
@@ -343,33 +383,30 @@ deliveryForm.addEventListener("submit", async function (event) {
 
         deliveryDate.min = localDate;
 
-        setTimeout(function () {
-            closeDeliveryModal();
-            deliveryMessage.textContent = "";
-        }, 2500);
+        deliveryMessage.textContent = "";
+
+        closeDeliveryModal();
 
     } catch (error) {
 
-        deliveryMessage.textContent =
-            "No fue posible registrar tu solicitud. Intenta nuevamente.";
-
         console.error("Error al registrar donación:", error);
+
+        Swal.fire({
+            icon: "error",
+            title: "No se pudo registrar",
+            text: "Ocurrió un problema al enviar tu solicitud. Intenta nuevamente.",
+            confirmButtonColor: "#E13ED7"
+        });
+
+    } finally {
+
+        if (submitButton) {
+            submitButton.disabled = false;
+        }
 
     }
 
 });
-
-
-// ==========================================
-// FECHA MÍNIMA: DÍA ACTUAL
-// ==========================================
-
-const today = new Date();
-const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
-
-deliveryDate.min = localDate;
 
 
 // ==========================================
@@ -391,7 +428,7 @@ openDeliveryButton.addEventListener("click", openDeliveryModal);
 closeDeliveryButton.addEventListener("click", closeDeliveryModal);
 
 
-// Cerrar al hacer clic fuera del formulario
+// CERRAR AL HACER CLIC FUERA DEL FORMULARIO
 deliveryModal.addEventListener("click", function (event) {
     if (event.target === deliveryModal) {
         closeDeliveryModal();
@@ -399,66 +436,11 @@ deliveryModal.addEventListener("click", function (event) {
 });
 
 
-// Cerrar con la tecla Escape
+// CERRAR CON LA TECLA ESCAPE
 document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && deliveryModal.classList.contains("show")) {
         closeDeliveryModal();
     }
-});
-
-
-// ==========================================
-// VALIDAR HORARIOS DE ATENCIÓN
-// ==========================================
-
-deliveryForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const formData = new FormData(deliveryForm);
-
-    const appointment = {
-        id: Date.now(),
-        nombre: formData.get("nombre").trim(),
-        telefono: formData.get("telefono").trim(),
-        correo: formData.get("correo").trim(),
-        fecha: formData.get("fecha"),
-        hora: formData.get("hora"),
-        direccion: formData.get("direccion").trim(),
-        cantidad: Number(formData.get("cantidad")),
-        observaciones: formData.get("observaciones").trim()
-    };
-
-    // Comprobar que la fecha no haya pasado
-    if (appointment.fecha < localDate) {
-        deliveryMessage.textContent = "Selecciona una fecha válida.";
-        return;
-    }
-
-    // Guardar las solicitudes en el navegador
-    const appointments = JSON.parse(
-        localStorage.getItem("bk_deliveries") || "[]"
-    );
-
-    appointments.push(appointment);
-
-    localStorage.setItem(
-        "bk_deliveries",
-        JSON.stringify(appointments)
-    );
-
-    deliveryMessage.textContent =
-        "¡Solicitud registrada! Gracias por apoyar a Flor de Amatista.";
-
-    deliveryForm.reset();
-
-    deliveryDate.min = localDate;
-
-    setTimeout(function () {
-        closeDeliveryModal();
-        deliveryMessage.textContent = "";
-    }, 2500);
-
 });
 
 
@@ -496,7 +478,7 @@ function applyFilters() {
 
     const maxPrice = Number(priceFilter.value);
 
-    // Filtrar productos
+    // FILTRAR PRODUCTOS
     filteredProducts = products.filter(function (product) {
 
         const matchesSearch =
@@ -584,6 +566,7 @@ function renderProducts() {
         `${filteredProducts.length} prendas encontradas`;
 
     if (filteredProducts.length === 0) {
+
         productsGrid.innerHTML = `
             <p class="catalog-message">
                 No encontramos prendas con esos filtros.
@@ -597,7 +580,7 @@ function renderProducts() {
     productsGrid.innerHTML = visibleProducts.map(function (product) {
 
         return `
-            <article class="product-card">
+            <article class="product-card animate__animated animate__fadeInUp">
 
                 <div class="product-image">
                     <img

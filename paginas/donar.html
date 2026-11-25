@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Donar prendas | Flor de Amatista</title>
+
+        <!-- FUENTE -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <!-- ICONOS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+        <!-- TAILWIND -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- ANIMACIONES -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+        <!-- SWEETALERT -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <!-- ESTILOS -->
+        <link rel="stylesheet" href="../css/styles_donar.css">
+    </head>
+
+    <body>
+
+        <!-- =========================================
+            ENCABEZADO
+        ========================================== -->
+
+        <header class="header">
+
+            <div class="header-content">
+
+                <a href="../index.html" class="brand">
+                    <img src="../img/logo.jpeg" alt="Flor de Amatista">
+
+                    <div>
+                        <strong>Flor de Amatista</strong>
+                        <span>Moda circular con propósito</span>
+                    </div>
+                </a>
+
+                <nav class="navigation">
+                    <a href="../index.html">
+                        <i class="bi bi-house"></i>
+                        Inicio
+                    </a>
+
+                    <a href="../paginas/nosotros.html">
+                        <i class="bi bi-info-circle"></i>
+                        ¿Quienes somos?
+                    </a>
+
+                    <a href="catalogo.html">
+                        <i class="bi bi-grid"></i>
+                        Catálogo
+                    </a>
+
+                    <a href="#how-it-works">
+                        ¿Cómo funciona?
+                    </a>
+
+                    <a href="#donation-form" class="active">
+                        Donar prendas
+                    </a>
+                </nav>
+
+            </div>
+
+        </header>
+
+
+        <main>
+
+            <!-- =========================================
+                PRESENTACIÓN
+            ========================================== -->
+
+            <section class="donation-hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-text animate__animated animate__fadeInLeft">
+
+                        <span class="section-label">
+                            <i class="bi bi-heart-fill"></i>
+                            MODA SOLIDARIA
+                        </span>
+
+                        <h1>
+                            Una prenda puede
+                            <span>transformar</span>
+                            una historia.
+                        </h1>
+
+                        <p>
+                            Dale una segunda oportunidad a la ropa que ya no usas.
+                            Con tu donación ayudamos a promover la moda circular,
+                            reutilizar prendas y construir una comunidad más consciente.
+                        </p>
+
+                        <a href="#donation-form" class="primary-button">
+                            Quiero donar
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="hero-decoration animate__animated animate__fadeInRight">
+
+                        <div class="hero-icon">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+
+                        <span class="hero-decoration-text">
+                            Dona, reutiliza y transforma.
+                        </span>
+
+                        <div class="hero-small-icon">
+                            <i class="bi bi-recycle"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                INFORMACIÓN SOBRE LAS DONACIONES
+            ========================================== -->
+
+            <section class="donation-info" id="about-donation">
+
+                <div class="section-heading animate__animated animate__fadeInUp">
+
+                    <span class="section-label">
+                        <i class="bi bi-flower1"></i>
+                        TU APORTE IMPORTA
+                    </span>
+
+                    <h2>¿Qué prendas puedes donar?</h2>
+
+                    <p>
+                        Recibimos prendas limpias y en buen estado que puedan
+                        tener una nueva oportunidad.
+                    </p>
+
+                </div>
+
+                <div class="donation-cards">
+
+                    <article class="info-card animate__animated animate__fadeInUp">
+
+                        <div class="card-icon">
+                            <i class="bi bi-person-standing"></i>
+                        </div>
+
+                        <h3>Ropa para adultos</h3>
+
+                        <p>
+                            Camisas, blusas, pantalones, vestidos, faldas
+                            y otras prendas en buen estado.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card animate__animated animate__fadeInUp">
+
+                        <div class="card-icon">
+                            <i class="bi bi-person-hearts"></i>
+                        </div>
+
+                        <h3>Ropa infantil</h3>
+
+                        <p>
+                            Prendas para niños y niñas que estén limpias,
+                            completas y listas para reutilizar.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card animate__animated animate__fadeInUp">
+
+                        <div class="card-icon">
+                            <i class="bi bi-bag-heart"></i>
+                        </div>
+
+                        <h3>Accesorios</h3>
+
+                        <p>
+                            Bolsos, cinturones y accesorios que puedan
+                            seguir siendo utilizados.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="donation-notice">
+                    <i class="bi bi-info-circle-fill"></i>
+
+                    <p>
+                        Recuerda entregar las prendas limpias, sin daños importantes
+                        y en condiciones adecuadas para su reutilización.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                PROCESO DE DONACIÓN
+            ========================================== -->
+
+            <section class="donation-process" id="how-it-works">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        <i class="bi bi-stars"></i>
+                        ES MUY SENCILLO
+                    </span>
+
+                    <h2>¿Cómo funciona?</h2>
+
+                    <p>
+                        Donar es fácil. Sigue estos tres pasos y forma parte
+                        de nuestra iniciativa.
+                    </p>
+
+                </div>
+
+                <div class="process-cards">
+
+                    <article class="process-card animate__animated animate__fadeInUp">
+
+                        <span class="process-number">01</span>
+
+                        <i class="bi bi-ui-checks"></i>
+
+                        <h3>Completa el formulario</h3>
+
+                        <p>
+                            Registra tus datos y cuéntanos cuántas prendas
+                            deseas donar.
+                        </p>
+
+                    </article>
+
+                    <article class="process-card animate__animated animate__fadeInUp">
+
+                        <span class="process-number">02</span>
+
+                        <i class="bi bi-calendar-heart"></i>
+
+                        <h3>Programa tu entrega</h3>
+
+                        <p>
+                            Selecciona la fecha, hora y modalidad para
+                            entregar tu donación.
+                        </p>
+
+                    </article>
+
+                    <article class="process-card animate__animated animate__fadeInUp">
+
+                        <span class="process-number">03</span>
+
+                        <i class="bi bi-heart-fill"></i>
+
+                        <h3>Haz parte del cambio</h3>
+
+                        <p>
+                            Tu aporte ayuda a darle una nueva vida a las prendas
+                            y fortalece la moda circular.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                FORMULARIO DE DONACIÓN
+            ========================================== -->
+
+            <section class="donation-form-section" id="donation-form">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        <i class="bi bi-gift-fill"></i>
+                        COMIENZA AQUÍ
+                    </span>
+
+                    <h2>Registra tu donación</h2>
+
+                    <p>
+                        Completa la información para coordinar la entrega
+                        de tus prendas.
+                    </p>
+
+                </div>
+
+                <div class="form-container">
+
+                    <form id="donation-form-element">
+
+                        <div class="form-title">
+                            <i class="bi bi-clipboard-heart"></i>
+
+                            <div>
+                                <h3>Información del donante</h3>
+                                <p>Los campos marcados son obligatorios.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="donor-name">Nombre completo</label>
+
+                                <input
+                                    type="text"
+                                    id="donor-name"
+                                    name="nombre"
+                                    placeholder="Escribe tu nombre completo"
+                                    minlength="3"
+                                    maxlength="80"
+                                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{3,80}"
+                                    title="Ingresa un nombre válido, sin números."
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donor-phone">Número de celular</label>
+
+                                <input
+                                    type="tel"
+                                    id="donor-phone"
+                                    name="telefono"
+                                    placeholder="3001234567"
+                                    pattern="3[0-9]{9}"
+                                    maxlength="10"
+                                    title="Ingresa un celular de 10 dígitos que comience por 3."
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donor-email">Correo electrónico</label>
+
+                                <input
+                                    type="email"
+                                    id="donor-email"
+                                    name="correo"
+                                    placeholder="correo@ejemplo.com"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donation-quantity">Cantidad de prendas</label>
+
+                                <input
+                                    type="number"
+                                    id="donation-quantity"
+                                    name="cantidad"
+                                    min="1"
+                                    max="100"
+                                    placeholder="Ej. 10"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donation-mode">Modalidad de entrega</label>
+
+                                <select id="donation-mode" name="modalidad" required>
+                                    <option value="">Selecciona una modalidad</option>
+                                    <option value="Entrega en tienda">Entrega en tienda</option>
+                                    <option value="Recogida a domicilio">Recogida a domicilio</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donation-date">Fecha de entrega</label>
+
+                                <input
+                                    type="date"
+                                    id="donation-date"
+                                    name="fecha"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donation-time">Hora de entrega</label>
+
+                                <input
+                                    type="time"
+                                    id="donation-time"
+                                    name="hora"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donor-address">Dirección</label>
+
+                                <input
+                                    type="text"
+                                    id="donor-address"
+                                    name="direccion"
+                                    maxlength="150"
+                                    placeholder="Dirección de recogida"
+                                >
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="donation-comments">Observaciones</label>
+
+                                <textarea
+                                    id="donation-comments"
+                                    name="observaciones"
+                                    rows="4"
+                                    maxlength="300"
+                                    placeholder="Cuéntanos si deseas agregar alguna información..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="form-terms">
+
+                            <input
+                                type="checkbox"
+                                id="donation-terms"
+                                name="acepta"
+                                required
+                            >
+
+                            <label for="donation-terms">
+                                Confirmo que las prendas que voy a donar están
+                                en condiciones adecuadas para su reutilización.
+                            </label>
+
+                        </div>
+
+                        <button type="submit" class="submit-donation">
+                            <i class="bi bi-heart-fill"></i>
+                            Registrar mi donación
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =========================================
+            PIE DE PÁGINA
+        ========================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+
+                        <img src="../img/logo.jpeg" alt="Flor de Amatista">
+
+                        <strong>Flor de Amatista</strong>
+
+                    </div>
+
+                    <p>
+                        Espacio de moda circular que promueve la reutilización
+                        de prendas y el consumo responsable. Dale una segunda
+                        oportunidad a la moda y sé parte del cambio.
+                    </p>
+
+                    <span>
+                        <i class="bi bi-heart-fill"></i>
+                        Comunidad que transforma vidas.
+                    </span>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>SEDE Y HORARIOS</h3>
+
+                    <p>
+                        <i class="bi bi-geo-alt"></i>
+                        Carrera 45 # 10-25, El Poblado.
+                    </p>
+
+                    <p>Medellín, Antioquia, Colombia.</p>
+
+                    <p>
+                        <i class="bi bi-clock"></i>
+                        Lunes a viernes: 8:00 a. m. – 5:00 p. m.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-calendar"></i>
+                        Sábados: 9:00 a. m. – 2:00 p. m.
+                    </p>
+
+                    <p>Domingos y festivos: cerrado.</p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>COMUNIDAD Y ENLACES</h3>
+
+                    <a href="../index.html">
+                        <i class="bi bi-house"></i>
+                        Inicio
+                    </a>
+
+                    <a href="catalogo.html">
+                        <i class="bi bi-grid"></i>
+                        Catálogo de prendas
+                    </a>
+
+                    <a href="#donation-form">
+                        <i class="bi bi-heart"></i>
+                        Donaciones
+                    </a>
+
+                    <a href="../paginas/nosotros.html">
+                        <i class="bi bi-info-circle"></i>
+                        Sobre nosotros
+                    </a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>CONTACTO</h3>
+
+                    <a href="mailto:contacto@flordeamatista.example">
+                        <i class="bi bi-envelope"></i>
+                        contacto@flordeamatista.example
+                    </a>
+
+                    <a href="tel:+576040000000">
+                        <i class="bi bi-telephone"></i>
+                        (604) 000 0000
+                    </a>
+
+                    <p>
+                        <i class="bi bi-chat-heart"></i>
+                        ¡Estamos para ayudarte!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    Flor de Amatista | Moda circular con propósito.
+                </span>
+
+                <span>
+                    © 2026 Todos los derechos reservados.
+                </span>
+
+            </div>
+
+        </footer>
+
+
+        <script type="module" src="../js/donar.js"></script>
+
+    </body>
+
+</html>
