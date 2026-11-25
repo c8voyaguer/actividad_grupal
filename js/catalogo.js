@@ -10,6 +10,8 @@ const PRODUCTS_PER_PAGE = 6;
 let products = [];
 let filteredProducts = [];
 let currentPage = 1;
+let announcementIndex = 0;
+let announcementTimer = null;
 
 
 // ==========================================
@@ -68,7 +70,7 @@ function escapeHTML(value) {
 }
 
 // ==========================================
-// CARGAR ANUNCIOS
+// CARRUSEL DE ANUNCIOS
 // ==========================================
 
 async function loadAnnouncements() {
@@ -92,10 +94,12 @@ async function loadAnnouncements() {
 
         if (activeAnnouncements.length === 0) {
             section.hidden = true;
+            clearInterval(announcementTimer);
             return;
         }
 
         section.hidden = false;
+        announcementIndex = 0;
 
         grid.innerHTML = activeAnnouncements.map(anuncio => {
 
@@ -122,19 +126,86 @@ async function loadAnnouncements() {
                     ${image}
 
                     <div class="announcement-content">
-
                         <h3>${escapeHTML(anuncio.titulo)}</h3>
-
                         <p>${escapeHTML(anuncio.texto)}</p>
-
                         ${button}
-
                     </div>
 
                 </article>
             `;
 
         }).join("");
+
+        // CREAR CONTROLES
+        let controls = section.querySelector(".announcements-controls");
+
+        if (!controls) {
+            controls = document.createElement("div");
+            controls.className = "announcements-controls";
+            section.appendChild(controls);
+        }
+
+        controls.innerHTML = `
+            <button class="announcement-arrow" id="announcement-prev" aria-label="Anuncio anterior">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="announcement-dots" id="announcement-dots">
+                ${activeAnnouncements.map((_, index) => `
+                    <button class="announcement-dot ${index === 0 ? "active" : ""}"
+                        data-index="${index}"
+                        aria-label="Ir al anuncio ${index + 1}">
+                    </button>
+                `).join("")}
+            </div>
+
+            <button class="announcement-arrow" id="announcement-next" aria-label="Siguiente anuncio">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        `;
+
+        const showAnnouncement = function (index) {
+
+            const cards = grid.querySelectorAll(".announcement-card");
+            const dots = controls.querySelectorAll(".announcement-dot");
+
+            announcementIndex = (index + cards.length) % cards.length;
+
+            cards.forEach((card, i) => {
+                card.classList.toggle("active", i === announcementIndex);
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === announcementIndex);
+            });
+
+        };
+
+        controls.querySelector("#announcement-prev").addEventListener("click", function () {
+            showAnnouncement(announcementIndex - 1);
+        });
+
+        controls.querySelector("#announcement-next").addEventListener("click", function () {
+            showAnnouncement(announcementIndex + 1);
+        });
+
+        controls.querySelectorAll(".announcement-dot").forEach(dot => {
+            dot.addEventListener("click", function () {
+                showAnnouncement(Number(dot.dataset.index));
+            });
+        });
+
+        showAnnouncement(0);
+
+        clearInterval(announcementTimer);
+
+        if (activeAnnouncements.length > 1) {
+            announcementTimer = setInterval(function () {
+                showAnnouncement(announcementIndex + 1);
+            }, 5000);
+        }
+
+        controls.hidden = activeAnnouncements.length <= 1;
 
     } catch (error) {
 
