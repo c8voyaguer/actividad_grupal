@@ -49,6 +49,7 @@ Colores principales:
 
 ## 📂 Organización del proyecto
 
+```text
 actividad_grupal/
 │
 ├── css/
@@ -72,6 +73,7 @@ actividad_grupal/
 ├── package-lock.json
 ├── package.json
 └── README.md
+```
 
 📁 Descripción de carpetas y archivos
 
