@@ -1,0 +1,196 @@
+/* =========================================
+   NOVEDADES Y PROMOCIONES
+========================================= */
+
+.announcements-section {
+    width: 90%;
+    max-width: 1250px;
+    margin: 55px auto;
+}
+
+.announcements-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.announcements-tag {
+    display: inline-block;
+    color: var(--tertiary);
+    background: #FCE4F7;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.announcements-heading h2 {
+    color: var(--text);
+    font-size: 32px;
+    font-weight: 800;
+    margin: 15px 0 8px;
+}
+
+.announcements-heading p {
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+.announcements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* TARJETAS */
+
+.announcement-card {
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #FCE4F7, #D2F3FC);
+    box-shadow: 0 8px 25px rgba(196, 0, 94, 0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.announcement-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(196, 0, 94, 0.17);
+}
+
+.announcement-image {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+.announcement-content {
+    padding: 22px;
+}
+
+.announcement-content h3 {
+    color: var(--tertiary);
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.announcement-content p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.announcement-button {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.3s ease;
+}
+
+.announcement-button:hover {
+    background: var(--tertiary);
+    color: white;
+}
+
+/* BANNER */
+
+.announcement-card--banner {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 300px;
+}
+
+.announcement-card--banner .announcement-image {
+    height: 100%;
+    min-height: 300px;
+}
+
+.announcement-card--banner .announcement-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+}
+
+/* FRANJA */
+
+.announcement-card--strip {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    min-height: 160px;
+    background: linear-gradient(110deg, #E13ED7, #C4005E);
+}
+
+.announcement-card--strip .announcement-image {
+    width: 30%;
+    height: 160px;
+}
+
+.announcement-card--strip .announcement-content {
+    flex: 1;
+    padding: 25px 35px;
+}
+
+.announcement-card--strip .announcement-content h3,
+.announcement-card--strip .announcement-content p {
+    color: white;
+}
+
+.announcement-card--strip .announcement-button {
+    background: white;
+    color: var(--tertiary);
+}
+
+.announcement-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-light);
+    padding: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .announcements-section {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .announcements-heading h2 {
+        font-size: 25px;
+    }
+
+    .announcement-card--banner {
+        display: block;
+    }
+
+    .announcement-card--banner .announcement-image {
+        height: 190px;
+        min-height: auto;
+    }
+
+    .announcement-card--strip {
+        display: block;
+    }
+
+    .announcement-card--strip .announcement-image {
+        width: 100%;
+        height: 170px;
+    }
+
+    .announcement-card--strip .announcement-content {
+        padding: 22px;
+    }
+}

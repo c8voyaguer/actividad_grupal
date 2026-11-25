@@ -4,6 +4,7 @@
 // ==========================================
 
 const API_URL = "http://localhost:3000/prendas";
+const ANNOUNCEMENTS_URL = "http://localhost:3000/anuncios";
 const PRODUCTS_PER_PAGE = 6;
 
 let products = [];
@@ -64,6 +65,84 @@ function escapeHTML(value) {
 
         return characters[character];
     });
+}
+
+// ==========================================
+// CARGAR ANUNCIOS
+// ==========================================
+
+async function loadAnnouncements() {
+
+    const section = document.getElementById("announcements-section");
+    const grid = document.getElementById("announcements-grid");
+
+    try {
+
+        const response = await fetch(ANNOUNCEMENTS_URL);
+
+        if (!response.ok) {
+            throw new Error("No se pudieron cargar los anuncios.");
+        }
+
+        const announcements = await response.json();
+
+        const activeAnnouncements = announcements.filter(
+            anuncio => anuncio.activo === true
+        );
+
+        if (activeAnnouncements.length === 0) {
+            section.hidden = true;
+            return;
+        }
+
+        section.hidden = false;
+
+        grid.innerHTML = activeAnnouncements.map(anuncio => {
+
+            let type = "card";
+
+            if (String(anuncio.tipo).toLowerCase().includes("banner")) {
+                type = "banner";
+            }
+            else if (String(anuncio.tipo).toLowerCase().includes("franja")) {
+                type = "strip";
+            }
+
+            const image = anuncio.imagen
+                ? `<img src="${escapeHTML(anuncio.imagen)}" alt="${escapeHTML(anuncio.titulo)}" class="announcement-image">`
+                : "";
+
+            const button = anuncio.textoBoton && anuncio.enlace
+                ? `<a href="${escapeHTML(anuncio.enlace)}" class="announcement-button">${escapeHTML(anuncio.textoBoton)}</a>`
+                : "";
+
+            return `
+                <article class="announcement-card announcement-card--${type}">
+
+                    ${image}
+
+                    <div class="announcement-content">
+
+                        <h3>${escapeHTML(anuncio.titulo)}</h3>
+
+                        <p>${escapeHTML(anuncio.texto)}</p>
+
+                        ${button}
+
+                    </div>
+
+                </article>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        console.error("Error al cargar anuncios:", error);
+        section.hidden = true;
+
+    }
+
 }
 
 
@@ -548,3 +627,6 @@ nextButton.addEventListener("click", function () {
 priceValue.textContent = formatCOP(priceFilter.value);
 
 loadProducts();
+loadAnnouncements();
+
+setInterval(loadAnnouncements, 60000);

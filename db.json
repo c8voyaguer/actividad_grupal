@@ -181,5 +181,26 @@
       "visible": true
     }
   ],
-  "anuncios": []
+  "anuncios": [
+    {
+      "titulo": "Promocion",
+      "texto": "jjj",
+      "tipo": "franja",
+      "imagen": "../img/logo.jpeg",
+      "textoBoton": "ver coleccion",
+      "enlace": "#coleccion",
+      "activo": true,
+      "id": 1
+    },
+    {
+      "titulo": "renueva tu armario",
+      "texto": "hhhhhhhhh",
+      "tipo": "tarjeta",
+      "imagen": "../img/blusa_blanca.jpeg",
+      "textoBoton": "ver",
+      "enlace": "#blusa",
+      "activo": true,
+      "id": 2
+    }
+  ]
 }
