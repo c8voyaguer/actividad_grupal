@@ -5,6 +5,7 @@
 
 const API_URL = "http://localhost:3000/prendas";
 const ANNOUNCEMENTS_URL = "http://localhost:3000/anuncios";
+const DONATIONS_URL = "http://localhost:3000/donaciones";
 const PRODUCTS_PER_PAGE = 6;
 
 let products = [];
@@ -262,6 +263,101 @@ const closeDeliveryButton = document.getElementById("close-delivery-modal");
 const deliveryForm = document.getElementById("delivery-form");
 const deliveryDate = document.getElementById("delivery-date");
 const deliveryMessage = document.getElementById("delivery-message");
+const deliveryMethod = document.getElementById("delivery-method");
+const deliveryAddress = document.getElementById("delivery-address");
+const deliveryAddressGroup = document.getElementById("delivery-address-group");
+
+
+// ==========================================
+// MODALIDAD DE DONACIÓN
+// ==========================================
+
+deliveryMethod.addEventListener("change", function () {
+
+    const requiresAddress = deliveryMethod.value === "Recogida a domicilio";
+
+    deliveryAddressGroup.hidden = !requiresAddress;
+    deliveryAddress.required = requiresAddress;
+
+    if (!requiresAddress) {
+        deliveryAddress.value = "";
+    }
+
+});
+
+// ==========================================
+// REGISTRAR SOLICITUD DE DONACIÓN
+// ==========================================
+
+deliveryForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const formData = new FormData(deliveryForm);
+
+    const appointment = {
+        nombre: formData.get("nombre").trim(),
+        telefono: formData.get("telefono").trim(),
+        correo: formData.get("correo").trim(),
+        fecha: formData.get("fecha"),
+        hora: formData.get("hora"),
+        modalidad: formData.get("modalidad"),
+        direccion: formData.get("direccion").trim(),
+        cantidad: Number(formData.get("cantidad")),
+        observaciones: formData.get("observaciones").trim(),
+        estado: "Pendiente",
+        fechaSolicitud: new Date().toISOString()
+    };
+
+    // COMPROBAR QUE LA FECHA NO HAYA PASADO
+    if (appointment.fecha < localDate) {
+        deliveryMessage.textContent = "Selecciona una fecha válida.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(DONATIONS_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(appointment)
+
+        });
+
+        if (!response.ok) {
+            throw new Error("No se pudo registrar la donación.");
+        }
+
+        deliveryMessage.textContent =
+            "¡Solicitud registrada! Gracias por apoyar a Flor de Amatista.";
+
+        deliveryForm.reset();
+
+        deliveryAddressGroup.hidden = true;
+        deliveryAddress.required = false;
+
+        deliveryDate.min = localDate;
+
+        setTimeout(function () {
+            closeDeliveryModal();
+            deliveryMessage.textContent = "";
+        }, 2500);
+
+    } catch (error) {
+
+        deliveryMessage.textContent =
+            "No fue posible registrar tu solicitud. Intenta nuevamente.";
+
+        console.error("Error al registrar donación:", error);
+
+    }
+
+});
 
 
 // ==========================================

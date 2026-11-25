@@ -1,3 +1,4 @@
+
 /* =========================================
    COLORES DE FLOR DE AMATISTA
 ========================================= */
@@ -656,31 +657,140 @@ select:focus-visible {
 }
 
 
-/* VISTA PREVIA */
+/* =========================================
+   VISTA PREVIA DEL ANUNCIO
+========================================= */
 
 .announcement-preview-container {
     margin-top: 20px;
 }
 
-.announcement-preview-container h3,
-.announcement-list-container h3 {
+.announcement-preview-container h3 {
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 12px;
 }
 
 .announcement-preview {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100px;
-    padding: 18px;
-    background: linear-gradient(135deg, #FCEFFA, #E1F8FC);
+    display: block;
+    width: 100%;
+    min-height: 200px;
+    padding: 20px;
+    background: #F3F8FA;
     border: 1px dashed var(--secondary);
-    border-radius: 10px;
-    color: var(--text-light);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+}
+
+/* ESTRUCTURA GENERAL */
+
+.announcement-preview .announcement-card {
+    display: block;
+    width: 100%;
+    min-height: 280px;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #FCE4F7, #D2F3FC);
+    box-shadow: 0 8px 25px rgba(196, 0, 94, 0.10);
+}
+
+/* IMAGEN */
+
+.announcement-preview .announcement-image {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    object-position: center;
+    background: #FCECF8;
+}
+
+/* CONTENIDO */
+
+.announcement-preview .announcement-content {
+    padding: 22px;
+}
+
+.announcement-preview .announcement-content h3 {
+    color: var(--tertiary);
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.announcement-preview .announcement-content p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+/* BOTÓN */
+
+.announcement-preview .announcement-button {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
     font-size: 13px;
-    text-align: center;
+    font-weight: 700;
+}
+
+/* BANNER */
+
+.announcement-preview .announcement-card--banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 300px;
+}
+
+.announcement-preview .announcement-card--banner .announcement-image {
+    height: 340px;
+    min-height: 340px;
+    padding: 12px;
+}
+
+.announcement-preview .announcement-card--banner .announcement-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+}
+
+/* FRANJA */
+
+.announcement-preview .announcement-card--strip {
+    display: flex;
+    align-items: center;
+    min-height: 160px;
+    background: linear-gradient(110deg, #E13ED7, #C4005E);
+}
+
+.announcement-preview .announcement-card--strip .announcement-image {
+    width: 30%;
+    height: 160px;
+    padding: 8px;
+    background: transparent;
+}
+
+.announcement-preview .announcement-card--strip .announcement-content {
+    flex: 1;
+    padding: 25px 35px;
+}
+
+.announcement-preview .announcement-card--strip .announcement-content h3,
+.announcement-preview .announcement-card--strip .announcement-content p {
+    color: white;
+}
+
+.announcement-preview .announcement-card--strip .announcement-button {
+    background: white;
+    color: var(--tertiary);
 }
 
 
@@ -729,10 +839,8 @@ select:focus-visible {
 
 .catalog {
     background: var(--white);
-
     border: 1px solid #D8F0F5;
     border-radius: 13px;
-
     overflow: hidden;
 }
 
@@ -741,7 +849,6 @@ select:focus-visible {
 
 .catalog-header {
     background: #E1F8FC;
-
     padding: 22px 18px;
 
     display: flex;
@@ -757,7 +864,6 @@ select:focus-visible {
 .catalog-info h2 {
     font-size: 19px;
     font-weight: 700;
-
     margin-bottom: 6px;
 }
 
@@ -781,12 +887,9 @@ select:focus-visible {
     display: flex;
     align-items: center;
     gap: 8px;
-
     padding: 0 12px;
-
     background: var(--white);
     border: 1px solid #E9E4E9;
-
     border-radius: 25px;
 }
 
@@ -797,27 +900,20 @@ select:focus-visible {
 
 .search-box input {
     width: 200px;
-
     border: none;
     outline: none;
-
     padding: 11px 0;
-
     font-size: 12px;
     color: var(--text);
 }
 
 .catalog-filters select {
     padding: 11px 12px;
-
     background: var(--white);
-
     border: 1px solid #E9E4E9;
     border-radius: 25px;
-
     font-size: 12px;
     color: var(--text);
-
     outline: none;
 }
 
@@ -834,7 +930,6 @@ select:focus-visible {
 table {
     width: 100%;
     min-width: 950px;
-
     border-collapse: collapse;
 }
 
@@ -844,21 +939,16 @@ thead {
 
 th {
     padding: 15px 12px;
-
     color: var(--tertiary);
-
     font-size: 11px;
     font-weight: 700;
-
     text-align: left;
     white-space: nowrap;
 }
 
 td {
     padding: 13px 12px;
-
     border-bottom: 1px solid #F0EAEF;
-
     font-size: 13px;
     white-space: nowrap;
 }
@@ -878,23 +968,19 @@ tbody tr:hover {
     display: flex;
     align-items: center;
     gap: 11px;
-
     min-width: 190px;
     white-space: normal;
 }
 
 .product-name strong {
     display: block;
-
     font-size: 13px;
     font-weight: 600;
-
     margin-bottom: 4px;
 }
 
 .product-name span {
     display: block;
-
     color: var(--text-light);
     font-size: 11px;
     line-height: 1.4;
@@ -904,15 +990,11 @@ tbody tr:hover {
     width: 42px;
     height: 42px;
     min-width: 42px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     background: #F8EAF5;
-
     border-radius: 9px;
-
     font-size: 21px;
 }
 
@@ -921,11 +1003,8 @@ tbody tr:hover {
 
 .badge {
     display: inline-block;
-
     padding: 6px 9px;
-
     border-radius: 20px;
-
     font-size: 11px;
     font-weight: 600;
 }
@@ -951,11 +1030,8 @@ tbody tr:hover {
 .table-action {
     background: transparent;
     border: none;
-
     color: var(--text-light);
-
     font-size: 17px;
-
     transition: color 0.2s;
 }
 
@@ -968,11 +1044,8 @@ tbody tr:hover {
 
 .empty-message {
     display: none;
-
     text-align: center;
-
     padding: 35px;
-
     color: var(--text-light);
     font-size: 14px;
 }
@@ -991,9 +1064,7 @@ tbody tr:hover {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-
     padding: 16px;
-
     color: var(--text-light);
     font-size: 13px;
 }
@@ -1006,11 +1077,9 @@ tbody tr:hover {
 
 .pagination button {
     padding: 9px 13px;
-
     background: #F1EFEC;
     border: none;
     border-radius: 7px;
-
     color: var(--text);
     font-size: 12px;
 }
@@ -1028,7 +1097,6 @@ tbody tr:hover {
 .future-section {
     margin-top: 22px;
     padding: 22px;
-
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -1046,7 +1114,225 @@ tbody tr:hover {
 }
 
 
-/* CHECKBOX DE VISIBILIDAD */
+/* =========================================
+   GESTIÓN DE DONACIONES
+========================================= */
+
+#voluntariado {
+    margin-top: 22px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(80, 30, 70, 0.04);
+}
+
+.donations-header {
+    margin-bottom: 24px;
+}
+
+.donations-header h2 {
+    color: var(--tertiary);
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.donations-header p {
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ESTADÍSTICAS DE DONACIONES */
+
+.donations-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.donations-statistics article {
+    min-width: 0;
+    padding: 18px;
+    background: #FDF7FC;
+    border: 1px solid #F3D9ED;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.donations-statistics article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(196, 0, 94, 0.08);
+}
+
+.donations-statistics article span {
+    display: block;
+    color: var(--text-light);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.donations-statistics article strong {
+    display: block;
+    color: var(--tertiary);
+    font-size: 28px;
+}
+
+
+/* BÚSQUEDA Y FILTROS DE DONACIONES */
+
+.donations-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.donations-filters input,
+.donations-filters select {
+    min-width: 0;
+    padding: 12px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+}
+
+.donations-filters input {
+    flex: 1;
+}
+
+.donations-filters select {
+    width: 210px;
+}
+
+.donations-filters input:focus,
+.donations-filters select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(225, 62, 215, 0.10);
+}
+
+
+/* TABLA DE DONACIONES */
+
+.donations-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #F1E4EF;
+    border-radius: 11px;
+}
+
+.donations-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+}
+
+.donations-table thead {
+    background: #FCE8F5;
+}
+
+.donations-table th {
+    padding: 15px 13px;
+    color: var(--tertiary);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.donations-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #F3EAF1;
+    color: var(--text);
+    font-size: 12px;
+    vertical-align: middle;
+    white-space: normal;
+    line-height: 1.5;
+}
+
+.donations-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.donations-table tbody tr:hover {
+    background: #FFFAFD;
+}
+
+
+/* DATOS DE CONTACTO */
+
+.donation-contact {
+    min-width: 150px;
+    max-width: 190px;
+    overflow-wrap: anywhere;
+}
+
+.donation-contact strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.donation-contact span {
+    display: block;
+    color: var(--text-light);
+    font-size: 11px;
+}
+
+
+/* ESTADO DE DONACIÓN */
+
+.donation-status {
+    min-width: 125px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.donation-status.orange {
+    background: var(--warning);
+    color: var(--warning-text);
+}
+
+.donation-status.blue {
+    background: #E1F2FC;
+    color: #2874A6;
+}
+
+.donation-status.green {
+    background: var(--success);
+    color: var(--success-text);
+}
+
+.donation-status.red {
+    background: #FCE4E4;
+    color: #B83232;
+}
+
+
+/* CONTADOR DE DONACIONES */
+
+#donations-count {
+    margin-top: 14px;
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CHECKBOX DE VISIBILIDAD
+========================================= */
 
 #product-visible {
     width: 16px !important;
@@ -1069,7 +1355,10 @@ tbody tr:hover {
     padding: 0 !important;
 }
 
-/* FORMULARIO DE REGISTRO Y EDICIÓN DE PRENDAS */
+
+/* =========================================
+   FORMULARIO DE REGISTRO Y EDICIÓN
+========================================= */
 
 #product-modal {
     background: rgba(51, 37, 54, 0.55);
@@ -1098,6 +1387,7 @@ tbody tr:hover {
 #close-modal:hover {
     color: var(--primary);
 }
+
 
 /* CAMPOS */
 
@@ -1135,6 +1425,7 @@ tbody tr:hover {
 #product-visible {
     accent-color: var(--primary);
 }
+
 
 /* BOTONES */
 
@@ -1259,45 +1550,6 @@ tbody tr:hover {
 }
 
 
-/* RESPONSIVE */
-
-@media (max-width: 650px) {
-
-    .announcement {
-        padding: 14px;
-    }
-
-    .announcement-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .announcement-heading .btn {
-        width: 100%;
-    }
-
-    .announcement-editor {
-        padding: 14px;
-    }
-
-    .announcement-form {
-        grid-template-columns: 1fr;
-    }
-
-    .announcement-actions {
-        flex-direction: column;
-    }
-
-    .announcement-actions .btn {
-        width: 100%;
-    }
-
-    #announcement-list {
-        grid-template-columns: 1fr;
-    }
-
-}
-
 /* =========================================
    RESPONSIVE - TABLETS
 ========================================= */
@@ -1314,7 +1566,8 @@ tbody tr:hover {
         padding-right: 18px;
     }
 
-    .statistics {
+    .statistics,
+    .donations-statistics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1341,6 +1594,8 @@ tbody tr:hover {
 
 @media (max-width: 650px) {
 
+    /* ESTRUCTURA */
+
     .dashboard {
         flex-direction: column;
     }
@@ -1348,7 +1603,6 @@ tbody tr:hover {
     .sidebar {
         width: 100%;
         min-width: 0;
-
         padding: 15px;
     }
 
@@ -1392,6 +1646,8 @@ tbody tr:hover {
         gap: 6px;
     }
 
+    /* BIENVENIDA */
+
     .welcome-panel {
         flex-direction: column;
         padding: 18px;
@@ -1414,7 +1670,10 @@ tbody tr:hover {
         width: 100%;
     }
 
-    .statistics {
+    /* ESTADÍSTICAS */
+
+    .statistics,
+    .donations-statistics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
     }
@@ -1443,27 +1702,74 @@ tbody tr:hover {
         font-size: 11px;
     }
 
+    /* ANUNCIOS */
+
     .announcement {
-        padding: 15px;
+        padding: 14px;
     }
 
     .announcement-heading {
-        flex-direction: column;
         align-items: flex-start;
+        flex-direction: column;
     }
 
-    .announcement-title h2 {
-        font-size: 15px;
+    .announcement-heading .btn {
+        width: 100%;
+    }
+
+    .announcement-editor {
+        padding: 14px;
     }
 
     .announcement-form {
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: 1fr;
     }
 
-    .announcement-form .btn {
+    .announcement-actions {
+        flex-direction: column;
+    }
+
+    .announcement-actions .btn {
         width: 100%;
     }
+
+    #announcement-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* VISTA PREVIA */
+
+    .announcement-preview {
+        padding: 10px;
+    }
+
+    .announcement-preview .announcement-card--banner {
+        display: block;
+    }
+
+    .announcement-preview .announcement-card--banner .announcement-image {
+        height: 190px;
+        min-height: auto;
+    }
+
+    .announcement-preview .announcement-card--banner .announcement-content {
+        padding: 22px;
+    }
+
+    .announcement-preview .announcement-card--strip {
+        display: block;
+    }
+
+    .announcement-preview .announcement-card--strip .announcement-image {
+        width: 100%;
+        height: 170px;
+    }
+
+    .announcement-preview .announcement-card--strip .announcement-content {
+        padding: 22px;
+    }
+
+    /* CATÁLOGO */
 
     .catalog-header {
         padding: 16px;
@@ -1500,16 +1806,53 @@ tbody tr:hover {
         justify-content: space-between;
     }
 
+    /* DONACIONES */
+
+    #voluntariado {
+        padding: 16px;
+    }
+
+    .donations-header h2 {
+        font-size: 19px;
+    }
+
+    .donations-statistics article {
+        padding: 13px;
+    }
+
+    .donations-statistics article span {
+        font-size: 10px;
+    }
+
+    .donations-statistics article strong {
+        font-size: 24px;
+    }
+
+    .donations-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .donations-filters input,
+    .donations-filters select {
+        width: 100%;
+    }
+
+    .donations-table {
+        min-width: 1050px;
+    }
+
 }
 
 
 /* =========================================
-   RESPONSIVE - PANTALLAS MUY PEQUEÑAS
+   RESPONSIVE - PANTALLAS PEQUEÑAS
 ========================================= */
 
 @media (max-width: 380px) {
 
-    .statistics {
+    .statistics,
+    .donations-statistics {
         grid-template-columns: 1fr;
     }
 
@@ -1526,4 +1869,3 @@ tbody tr:hover {
     }
 
 }
-

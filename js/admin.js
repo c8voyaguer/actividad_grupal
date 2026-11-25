@@ -1,3 +1,4 @@
+
 // =========================================
 // IMPORTAR FUNCIONES DE LA API
 // =========================================
@@ -13,6 +14,78 @@ import {
     updateAnuncio,
     deleteAnuncio
 } from "./api.js";
+
+
+// =========================================
+// URL DE LA API
+// =========================================
+
+const DONATIONS_URL = "http://localhost:3000/donaciones";
+
+
+// =========================================
+// FUNCIONES GENERALES DE SWEETALERT2
+// =========================================
+
+function showAlert(icon, title, text) {
+
+    return Swal.fire({
+        icon,
+        title,
+        text,
+        confirmButtonText: "Aceptar",
+        confirmButtonColor: "#E13ED7",
+        allowOutsideClick: false,
+        allowEscapeKey: false
+    });
+
+}
+
+
+function showConfirmation(title, text, confirmText = "Sí, continuar") {
+
+    return Swal.fire({
+
+        icon: "warning",
+        title,
+        text,
+
+        showCancelButton: true,
+
+        confirmButtonText: confirmText,
+        cancelButtonText: "Cancelar",
+
+        confirmButtonColor: "#E13ED7",
+        cancelButtonColor: "#806F82",
+
+        reverseButtons: true
+
+    });
+
+}
+
+
+// =========================================
+// PROTEGER TEXTO MOSTRADO EN HTML
+// =========================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => {
+
+        const characters = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return characters[character];
+
+    });
+
+}
 
 
 // =========================================
@@ -155,13 +228,8 @@ function renderProducts() {
             `
             : `<i class="bi bi-image"></i>`;
 
-        const statusClass = product.visible
-            ? "green"
-            : "orange";
-
-        const statusText = product.visible
-            ? "Publicado"
-            : "Oculto";
+        const statusClass = product.visible ? "green" : "orange";
+        const statusText = product.visible ? "Publicado" : "Oculto";
 
 
         row.innerHTML = `
@@ -182,15 +250,10 @@ function renderProducts() {
             </td>
 
             <td>${product.id}</td>
-
             <td>${escapeHTML(product.categoria)}</td>
-
             <td>${escapeHTML(product.talla)}</td>
-
             <td>${escapeHTML(product.estado)}</td>
-
             <td>${formatCOP(Number(product.precio))}</td>
-
             <td>${product.cantidad}</td>
 
             <td>
@@ -237,33 +300,7 @@ function renderProducts() {
     productCount.textContent =
         `Mostrando ${filteredProducts.length} de ${products.length} prendas`;
 
-    emptyMessage.classList.toggle(
-        "show",
-        filteredProducts.length === 0
-    );
-
-}
-
-
-// =========================================
-// PROTEGER TEXTO MOSTRADO EN HTML
-// =========================================
-
-function escapeHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, character => {
-
-        const characters = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return characters[character];
-
-    });
+    emptyMessage.classList.toggle("show", filteredProducts.length === 0);
 
 }
 
@@ -291,11 +328,8 @@ function updateStatistics() {
 
 
     totalProducts.textContent = products.length;
-
     totalStock.textContent = quantity;
-
     totalValue.textContent = formatCOP(value);
-
     publishedProducts.textContent = published;
 
 }
@@ -306,14 +340,12 @@ function updateStatistics() {
 // =========================================
 
 searchInput.addEventListener("input", renderProducts);
-
 categoryFilter.addEventListener("change", renderProducts);
-
 statusFilter.addEventListener("change", renderProducts);
 
 
 // =========================================
-// ABRIR FORMULARIO
+// ABRIR Y CERRAR FORMULARIO DE PRENDAS
 // =========================================
 
 function openModal() {
@@ -323,10 +355,6 @@ function openModal() {
 
 }
 
-
-// =========================================
-// CERRAR FORMULARIO
-// =========================================
 
 function closeProductModal() {
 
@@ -339,18 +367,12 @@ function closeProductModal() {
 }
 
 
-// =========================================
-// REGISTRAR NUEVA PRENDA
-// =========================================
-
 registerProduct.addEventListener("click", () => {
 
     productForm.reset();
-
     productId.value = "";
 
     modalTitle.textContent = "Registrar Nueva Prenda";
-
     productVisible.checked = true;
 
     openModal();
@@ -359,7 +381,6 @@ registerProduct.addEventListener("click", () => {
 
 
 closeModal.addEventListener("click", closeProductModal);
-
 cancelProduct.addEventListener("click", closeProductModal);
 
 
@@ -374,8 +395,15 @@ function editProduct(id) {
     );
 
     if (!product) {
-        alert("No se encontró la prenda.");
+
+        showAlert(
+            "error",
+            "Prenda no encontrada",
+            "No se encontró la prenda seleccionada."
+        );
+
         return;
+
     }
 
     productId.value = product.id;
@@ -410,21 +438,13 @@ productForm.addEventListener("submit", async event => {
     const prenda = {
 
         nombre: productName.value.trim(),
-
         descripcion: productDescription.value.trim(),
-
         categoria: productCategory.value,
-
         talla: productSize.value.trim(),
-
         estado: productCondition.value,
-
         precio: Number(productPrice.value),
-
         cantidad: Number(productQuantity.value),
-
         imagen: productImage.value.trim(),
-
         visible: productVisible.checked
 
     };
@@ -436,25 +456,36 @@ productForm.addEventListener("submit", async event => {
 
             await updatePrenda(id, prenda);
 
-            alert("Prenda actualizada correctamente.");
+            await showAlert(
+                "success",
+                "¡Prenda actualizada!",
+                "Los cambios se guardaron correctamente."
+            );
 
         } else {
 
             await createPrenda(prenda);
 
-            alert("Prenda registrada correctamente.");
+            await showAlert(
+                "success",
+                "¡Prenda registrada!",
+                "La prenda se guardó correctamente."
+            );
 
         }
 
         closeProductModal();
-
         await loadProducts();
 
     } catch (error) {
 
         console.error("Error al guardar la prenda:", error);
 
-        alert("No se pudo guardar la prenda.");
+        await showAlert(
+            "error",
+            "No se pudo guardar",
+            "Ocurrió un error al guardar la prenda. Inténtalo nuevamente."
+        );
 
     }
 
@@ -472,7 +503,6 @@ productTable.addEventListener("click", async event => {
     if (!button) return;
 
     const id = button.dataset.id;
-
     const action = button.dataset.action;
 
 
@@ -485,26 +515,36 @@ productTable.addEventListener("click", async event => {
 
     if (action === "delete") {
 
-        const confirmation = confirm(
-            "¿Estás seguro de que deseas eliminar esta prenda?"
+        const confirmation = await showConfirmation(
+            "¿Eliminar esta prenda?",
+            "Esta acción eliminará la prenda del inventario.",
+            "Sí, eliminar"
         );
 
-        if (!confirmation) return;
+        if (!confirmation.isConfirmed) return;
 
 
         try {
 
             await deletePrenda(id);
 
-            alert("Prenda eliminada correctamente.");
-
             await loadProducts();
+
+            await showAlert(
+                "success",
+                "¡Prenda eliminada!",
+                "La prenda se eliminó correctamente."
+            );
 
         } catch (error) {
 
             console.error("Error al eliminar la prenda:", error);
 
-            alert("No se pudo eliminar la prenda.");
+            showAlert(
+                "error",
+                "No se pudo eliminar",
+                "Ocurrió un error al eliminar la prenda."
+            );
 
         }
 
@@ -521,10 +561,38 @@ const publishChanges = document.querySelector("#publish-changes");
 
 publishChanges.addEventListener("click", async () => {
 
-    const loaded = await loadProducts();
+    publishChanges.disabled = true;
 
-    if (loaded) {
-        alert("Catálogo actualizado correctamente.");
+    try {
+
+        const results = await Promise.all([
+            loadProducts(),
+            loadAnnouncements(),
+            loadDonations()
+        ]);
+
+        if (results.every(result => result === true)) {
+
+            await showAlert(
+                "success",
+                "¡Información actualizada!",
+                "El catálogo, los anuncios y las donaciones se actualizaron correctamente."
+            );
+
+        } else {
+
+            await showAlert(
+                "warning",
+                "Actualización incompleta",
+                "Algunos datos no pudieron actualizarse. Verifica la conexión con la API."
+            );
+
+        }
+
+    } finally {
+
+        publishChanges.disabled = false;
+
     }
 
 });
@@ -583,7 +651,6 @@ function closeAnnouncementForm() {
     announcementEditor.hidden = true;
 
     announcementForm.reset();
-
     announcementId.value = "";
 
     announcementFormTitle.textContent = "Crear nuevo anuncio";
@@ -605,7 +672,6 @@ addAnnouncement.addEventListener("click", () => {
     announcementId.value = "";
 
     announcementFormTitle.textContent = "Crear nuevo anuncio";
-
     announcementActive.value = "true";
 
     announcementPreview.textContent =
@@ -617,7 +683,6 @@ addAnnouncement.addEventListener("click", () => {
 
 
 closeAnnouncement.addEventListener("click", closeAnnouncementForm);
-
 cancelAnnouncement.addEventListener("click", closeAnnouncementForm);
 
 
@@ -629,33 +694,63 @@ function renderAnnouncementPreview() {
 
     const title = announcementTitle.value.trim();
     const message = announcementInput.value.trim();
-    const type = announcementType.value;
+    const typeValue = announcementType.value.toLowerCase();
     const image = announcementImage.value.trim();
     const buttonText = announcementButton.value.trim();
+    const link = announcementLink.value.trim();
+
+    let type = "card";
+
+    if (typeValue.includes("banner")) {
+        type = "banner";
+    } else if (typeValue.includes("franja")) {
+        type = "strip";
+    }
+
+    const imageHTML = image
+        ? `
+            <img
+                src="${escapeHTML(image)}"
+                alt="${escapeHTML(title || "Imagen del anuncio")}"
+                class="announcement-image"
+            >
+        `
+        : "";
+
+    const buttonHTML = buttonText && link
+        ? `
+            <a
+                href="${escapeHTML(link)}"
+                class="announcement-button"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ${escapeHTML(buttonText)}
+            </a>
+        `
+        : "";
 
     announcementPreview.innerHTML = `
 
-        <div>
+        <article class="announcement-card announcement-card--${type}">
 
-            <h3>${escapeHTML(title || "Título del anuncio")}</h3>
+            ${imageHTML}
 
-            <p>${escapeHTML(message || "Descripción del anuncio")}</p>
+            <div class="announcement-content">
 
-            <span>${escapeHTML(type)}</span>
+                <h3>
+                    ${escapeHTML(title || "Título del anuncio")}
+                </h3>
 
-            ${
-                image
-                    ? `<p>${escapeHTML(image)}</p>`
-                    : ""
-            }
+                <p>
+                    ${escapeHTML(message || "Descripción del anuncio")}
+                </p>
 
-            ${
-                buttonText
-                    ? `<p>${escapeHTML(buttonText)}</p>`
-                    : ""
-            }
+                ${buttonHTML}
 
-        </div>
+            </div>
+
+        </article>
 
     `;
 
@@ -663,7 +758,6 @@ function renderAnnouncementPreview() {
 
 
 announcementForm.addEventListener("input", renderAnnouncementPreview);
-
 announcementForm.addEventListener("change", renderAnnouncementPreview);
 
 
@@ -694,171 +788,9 @@ async function loadAnnouncements() {
 
 }
 
-// =========================================
-// GESTIÓN DEL PERFIL
-// =========================================
-
-const profileToggle = document.querySelector("#profile-toggle");
-const profileMenu = document.querySelector("#profile-menu");
-
-const changeName = document.querySelector("#change-name");
-const changePassword = document.querySelector("#change-password");
-
-const profileName = document.querySelector("#profile-name");
-const profileEmail = document.querySelector("#profile-email");
-
-const userAvatar = document.querySelector(".profile-toggle .user-avatar");
-const adminAvatar = document.querySelector(".admin-profile .admin-avatar");
-const adminName = document.querySelector(".admin-info strong");
-
 
 // =========================================
-// CARGAR DATOS DEL PERFIL
-// =========================================
-
-const savedName = localStorage.getItem("bk_name") || "Administrador";
-
-const savedEmail = "admin@amatista.test";
-
-function updateProfile(name) {
-
-    const initial = name.charAt(0).toUpperCase();
-
-    profileName.textContent = name;
-    adminName.textContent = name;
-
-    userAvatar.textContent = initial;
-    adminAvatar.textContent = initial;
-
-    profileEmail.textContent = savedEmail;
-
-}
-
-updateProfile(savedName);
-
-
-// =========================================
-// ABRIR Y CERRAR MENÚ
-// =========================================
-
-profileToggle.addEventListener("click", () => {
-
-    profileMenu.hidden = !profileMenu.hidden;
-
-});
-
-
-// CERRAR AL HACER CLIC FUERA DEL MENÚ
-
-document.addEventListener("click", event => {
-
-    if (!event.target.closest(".profile-dropdown")) {
-        profileMenu.hidden = true;
-    }
-
-});
-
-
-// CERRAR CON ESCAPE
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-        profileMenu.hidden = true;
-    }
-
-});
-
-
-// =========================================
-// CAMBIAR NOMBRE
-// =========================================
-
-changeName.addEventListener("click", () => {
-
-    const newName = prompt("Escribe el nuevo nombre:");
-
-    if (newName === null) return;
-
-    const name = newName.trim();
-
-    if (name.length < 3) {
-
-        alert("El nombre debe tener al menos 3 caracteres.");
-
-        return;
-
-    }
-
-    localStorage.setItem("bk_name", name);
-
-    updateProfile(name);
-
-    profileMenu.hidden = true;
-
-    alert("Nombre actualizado correctamente.");
-
-});
-
-
-// =========================================
-// CAMBIAR CONTRASEÑA
-// =========================================
-
-changePassword.addEventListener("click", () => {
-
-    const currentPassword = prompt("Escribe tu contraseña actual:");
-
-    if (currentPassword === null) return;
-
-    const savedPassword = localStorage.getItem("bk_password") || "Admin123";
-
-    if (currentPassword !== savedPassword) {
-
-        alert("La contraseña actual es incorrecta.");
-
-        return;
-
-    }
-
-
-    const newPassword = prompt("Escribe tu nueva contraseña:");
-
-    if (newPassword === null) return;
-
-    if (newPassword.length < 8) {
-
-        alert("La nueva contraseña debe tener al menos 8 caracteres.");
-
-        return;
-
-    }
-
-
-    const confirmPassword = prompt("Confirma tu nueva contraseña:");
-
-    if (confirmPassword === null) return;
-
-    if (newPassword !== confirmPassword) {
-
-        alert("Las contraseñas no coinciden.");
-
-        return;
-
-    }
-
-
-    localStorage.setItem("bk_password", newPassword);
-
-    profileMenu.hidden = true;
-
-    alert("Contraseña actualizada correctamente.");
-
-});
-
-
-// =========================================
-// MOSTRAR ANUNCIOS REGISTRADOS
+// MOSTRAR ANUNCIOS
 // =========================================
 
 function renderAnnouncements() {
@@ -939,17 +871,11 @@ announcementForm.addEventListener("submit", async event => {
     const anuncio = {
 
         titulo: announcementTitle.value.trim(),
-
         texto: announcementInput.value.trim(),
-
         tipo: announcementType.value,
-
         imagen: announcementImage.value.trim(),
-
         textoBoton: announcementButton.value.trim(),
-
         enlace: announcementLink.value.trim(),
-
         activo: announcementActive.value === "true"
 
     };
@@ -961,25 +887,41 @@ announcementForm.addEventListener("submit", async event => {
 
             await updateAnuncio(id, anuncio);
 
-            alert("Anuncio actualizado correctamente.");
+            closeAnnouncementForm();
+
+            await loadAnnouncements();
+
+            await showAlert(
+                "success",
+                "¡Anuncio actualizado!",
+                "Los cambios del anuncio se guardaron correctamente."
+            );
 
         } else {
 
             await createAnuncio(anuncio);
 
-            alert("Anuncio creado correctamente.");
+            closeAnnouncementForm();
+
+            await loadAnnouncements();
+
+            await showAlert(
+                "success",
+                "¡Anuncio creado!",
+                "El anuncio se registró correctamente."
+            );
 
         }
-
-        closeAnnouncementForm();
-
-        await loadAnnouncements();
 
     } catch (error) {
 
         console.error("Error al guardar anuncio:", error);
 
-        alert("No se pudo guardar el anuncio.");
+        showAlert(
+            "error",
+            "No se pudo guardar",
+            "Ocurrió un error al guardar el anuncio."
+        );
 
     }
 
@@ -997,54 +939,53 @@ announcementList.addEventListener("click", async event => {
     if (!button) return;
 
     const id = button.dataset.id;
-
     const action = button.dataset.action;
 
     const anuncio = announcements.find(
         item => String(item.id) === String(id)
     );
 
-    if (!anuncio) return;
+    if (!anuncio) {
 
+        showAlert(
+            "error",
+            "Anuncio no encontrado",
+            "No se encontró el anuncio seleccionado."
+        );
 
-    // EDITAR ANUNCIO
+        return;
+
+    }
+
 
     if (action === "edit-announcement") {
 
         announcementId.value = anuncio.id;
-
         announcementTitle.value = anuncio.titulo;
-
         announcementInput.value = anuncio.texto;
-
         announcementType.value = anuncio.tipo;
-
         announcementImage.value = anuncio.imagen || "";
-
         announcementButton.value = anuncio.textoBoton || "";
-
         announcementLink.value = anuncio.enlace || "";
-
         announcementActive.value = String(anuncio.activo);
 
         announcementFormTitle.textContent = "Editar anuncio";
 
         renderAnnouncementPreview();
-
         openAnnouncementForm();
 
     }
 
 
-    // ELIMINAR ANUNCIO
-
     if (action === "delete-announcement") {
 
-        const confirmation = confirm(
-            "¿Estás seguro de que deseas eliminar este anuncio?"
+        const confirmation = await showConfirmation(
+            "¿Eliminar este anuncio?",
+            "El anuncio dejará de estar disponible en la tienda.",
+            "Sí, eliminar"
         );
 
-        if (!confirmation) return;
+        if (!confirmation.isConfirmed) return;
 
 
         try {
@@ -1053,17 +994,277 @@ announcementList.addEventListener("click", async event => {
 
             await loadAnnouncements();
 
-            alert("Anuncio eliminado correctamente.");
+            await showAlert(
+                "success",
+                "¡Anuncio eliminado!",
+                "El anuncio se eliminó correctamente."
+            );
 
         } catch (error) {
 
             console.error("Error al eliminar anuncio:", error);
 
-            alert("No se pudo eliminar el anuncio.");
+            showAlert(
+                "error",
+                "No se pudo eliminar",
+                "Ocurrió un error al eliminar el anuncio."
+            );
 
         }
 
     }
+
+});
+
+
+// =========================================
+// GESTIÓN DEL PERFIL
+// =========================================
+
+const profileToggle = document.querySelector("#profile-toggle");
+const profileMenu = document.querySelector("#profile-menu");
+
+const changeName = document.querySelector("#change-name");
+const changePassword = document.querySelector("#change-password");
+
+const profileName = document.querySelector("#profile-name");
+const profileEmail = document.querySelector("#profile-email");
+
+const userAvatar = document.querySelector(".profile-toggle .user-avatar");
+const adminAvatar = document.querySelector(".admin-profile .admin-avatar");
+const adminName = document.querySelector(".admin-info strong");
+
+
+// =========================================
+// CARGAR DATOS DEL PERFIL
+// =========================================
+
+const savedName = localStorage.getItem("bk_name") || "Administrador";
+const savedEmail = "admin@amatista.test";
+
+
+function updateProfile(name) {
+
+    const initial = name.charAt(0).toUpperCase();
+
+    profileName.textContent = name;
+    adminName.textContent = name;
+
+    userAvatar.textContent = initial;
+    adminAvatar.textContent = initial;
+
+    profileEmail.textContent = savedEmail;
+
+}
+
+
+updateProfile(savedName);
+
+
+// =========================================
+// ABRIR Y CERRAR MENÚ
+// =========================================
+
+profileToggle.addEventListener("click", () => {
+
+    profileMenu.hidden = !profileMenu.hidden;
+
+});
+
+
+document.addEventListener("click", event => {
+
+    if (!event.target.closest(".profile-dropdown")) {
+        profileMenu.hidden = true;
+    }
+
+});
+
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        profileMenu.hidden = true;
+    }
+
+});
+
+
+// =========================================
+// CAMBIAR NOMBRE
+// =========================================
+
+changeName.addEventListener("click", async () => {
+
+    profileMenu.hidden = true;
+
+    const result = await Swal.fire({
+
+        icon: "question",
+        title: "Cambiar nombre",
+
+        input: "text",
+        inputLabel: "Escribe el nuevo nombre",
+        inputPlaceholder: "Nuevo nombre",
+
+        inputValue: profileName.textContent,
+
+        showCancelButton: true,
+
+        confirmButtonText: "Guardar",
+        cancelButtonText: "Cancelar",
+
+        confirmButtonColor: "#E13ED7",
+        cancelButtonColor: "#806F82",
+
+        inputValidator: value => {
+
+            if (!value || value.trim().length < 3) {
+                return "El nombre debe tener al menos 3 caracteres.";
+            }
+
+        }
+
+    });
+
+
+    if (!result.isConfirmed) return;
+
+    const name = result.value.trim();
+
+    localStorage.setItem("bk_name", name);
+
+    updateProfile(name);
+
+    showAlert(
+        "success",
+        "¡Nombre actualizado!",
+        "El nombre del administrador se actualizó correctamente."
+    );
+
+});
+
+
+// =========================================
+// CAMBIAR CONTRASEÑA
+// =========================================
+
+changePassword.addEventListener("click", async () => {
+
+    profileMenu.hidden = true;
+
+    const savedPassword = localStorage.getItem("bk_password") || "Admin123";
+
+
+    const currentResult = await Swal.fire({
+
+        icon: "question",
+        title: "Contraseña actual",
+
+        input: "password",
+        inputLabel: "Escribe tu contraseña actual",
+        inputPlaceholder: "Contraseña actual",
+
+        showCancelButton: true,
+
+        confirmButtonText: "Continuar",
+        cancelButtonText: "Cancelar",
+
+        confirmButtonColor: "#E13ED7",
+        cancelButtonColor: "#806F82"
+
+    });
+
+
+    if (!currentResult.isConfirmed) return;
+
+
+    if (currentResult.value !== savedPassword) {
+
+        await showAlert(
+            "error",
+            "Contraseña incorrecta",
+            "La contraseña actual que ingresaste no es correcta."
+        );
+
+        return;
+
+    }
+
+
+    const newResult = await Swal.fire({
+
+        icon: "question",
+        title: "Nueva contraseña",
+
+        input: "password",
+        inputLabel: "Escribe tu nueva contraseña",
+        inputPlaceholder: "Mínimo 8 caracteres",
+
+        showCancelButton: true,
+
+        confirmButtonText: "Continuar",
+        cancelButtonText: "Cancelar",
+
+        confirmButtonColor: "#E13ED7",
+        cancelButtonColor: "#806F82",
+
+        inputValidator: value => {
+
+            if (!value || value.length < 8) {
+                return "La contraseña debe tener al menos 8 caracteres.";
+            }
+
+        }
+
+    });
+
+
+    if (!newResult.isConfirmed) return;
+
+
+    const confirmResult = await Swal.fire({
+
+        icon: "question",
+        title: "Confirmar contraseña",
+
+        input: "password",
+        inputLabel: "Vuelve a escribir tu nueva contraseña",
+
+        showCancelButton: true,
+
+        confirmButtonText: "Guardar contraseña",
+        cancelButtonText: "Cancelar",
+
+        confirmButtonColor: "#E13ED7",
+        cancelButtonColor: "#806F82"
+
+    });
+
+
+    if (!confirmResult.isConfirmed) return;
+
+
+    if (newResult.value !== confirmResult.value) {
+
+        await showAlert(
+            "error",
+            "Las contraseñas no coinciden",
+            "Debes escribir la misma contraseña en ambos campos."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem("bk_password", newResult.value);
+
+    showAlert(
+        "success",
+        "¡Contraseña actualizada!",
+        "Tu contraseña se cambió correctamente."
+    );
 
 });
 
@@ -1076,13 +1277,15 @@ const downloadReport = document.querySelector("#download-report");
 
 downloadReport.addEventListener("click", async () => {
 
-    // CONSULTAR LOS DATOS ACTUALIZADOS ANTES DE DESCARGAR
-
     const loaded = await loadProducts();
 
     if (!loaded) {
 
-        alert("No se pudo generar el reporte. Verifica la conexión con la API.");
+        showAlert(
+            "error",
+            "No se pudo generar el reporte",
+            "Verifica la conexión con la API e inténtalo nuevamente."
+        );
 
         return;
 
@@ -1120,9 +1323,7 @@ downloadReport.addEventListener("click", async () => {
     const csv = [headers, ...rows].map(row =>
 
         row.map(value =>
-
             `"${String(value ?? "").replace(/"/g, '""')}"`
-
         ).join(",")
 
     ).join("\n");
@@ -1139,7 +1340,6 @@ downloadReport.addEventListener("click", async () => {
     const link = document.createElement("a");
 
     link.href = url;
-
     link.download = "catalogo_flor_de_amatista.csv";
 
     document.body.appendChild(link);
@@ -1149,6 +1349,13 @@ downloadReport.addEventListener("click", async () => {
     link.remove();
 
     URL.revokeObjectURL(url);
+
+
+    showAlert(
+        "success",
+        "¡Reporte descargado!",
+        "El reporte del catálogo se generó correctamente."
+    );
 
 });
 
@@ -1175,9 +1382,302 @@ navigationLinks.forEach(link => {
 
 
 // =========================================
+// GESTIÓN DE DONACIONES
+// =========================================
+
+const donationsTable = document.querySelector("#donations-table");
+const donationsTotal = document.querySelector("#donations-total");
+const donationsPending = document.querySelector("#donations-pending");
+const donationsConfirmed = document.querySelector("#donations-confirmed");
+const donationsCompleted = document.querySelector("#donations-completed");
+
+const searchDonations = document.querySelector("#search-donations");
+const filterDonations = document.querySelector("#filter-donations");
+const donationsCount = document.querySelector("#donations-count");
+
+let donations = [];
+
+
+// =========================================
+// CONSULTAR DONACIONES
+// =========================================
+
+async function loadDonations() {
+
+    try {
+
+        const response = await fetch(DONATIONS_URL);
+
+        if (!response.ok) {
+            throw new Error("No se pudieron consultar las donaciones.");
+        }
+
+        donations = await response.json();
+
+        renderDonations();
+        updateDonationStatistics();
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Error al cargar donaciones:", error);
+
+        donationsTable.innerHTML = `
+            <tr>
+                <td colspan="10">
+                    No se pudieron cargar las solicitudes.
+                    Verifica que JSON Server esté funcionando.
+                </td>
+            </tr>
+        `;
+
+        donationsCount.textContent = "Error al cargar las solicitudes.";
+
+        return false;
+
+    }
+
+}
+
+
+// =========================================
+// MOSTRAR DONACIONES
+// =========================================
+
+function renderDonations() {
+
+    const search = searchDonations.value.toLowerCase().trim();
+    const status = filterDonations.value;
+
+    const filteredDonations = donations.filter(donation => {
+
+        const donorInfo = `
+            ${donation.nombre}
+            ${donation.telefono}
+            ${donation.correo}
+        `.toLowerCase();
+
+        const matchesSearch = donorInfo.includes(search);
+
+        const matchesStatus =
+            status === "" || donation.estado === status;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+
+    donationsTable.innerHTML = "";
+
+
+    if (filteredDonations.length === 0) {
+
+        donationsTable.innerHTML = `
+            <tr>
+                <td colspan="10">
+                    No hay solicitudes para mostrar.
+                </td>
+            </tr>
+        `;
+
+    }
+
+
+    filteredDonations.forEach(donation => {
+
+        const row = document.createElement("tr");
+
+        const address = donation.direccion || "No aplica";
+
+        const date = donation.fecha
+            ? new Date(`${donation.fecha}T00:00:00`).toLocaleDateString("es-CO")
+            : "Sin fecha";
+
+        const statusClass = {
+            "Pendiente": "orange",
+            "Confirmada": "blue",
+            "Completada": "green",
+            "Cancelada": "red"
+        };
+
+
+        row.innerHTML = `
+
+            <td>
+                <div class="donation-contact">
+                    <strong>${escapeHTML(donation.nombre)}</strong>
+                </div>
+            </td>
+
+            <td>
+                <div class="donation-contact">
+                    <span>${escapeHTML(donation.telefono)}</span>
+                </div>
+            </td>
+
+            <td>
+                <div class="donation-contact">
+                    <span>${escapeHTML(donation.correo)}</span>
+                </div>
+            </td>
+
+            <td>${date}</td>
+
+            <td>${escapeHTML(donation.hora || "Sin hora")}</td>
+
+            <td>${escapeHTML(donation.modalidad || "No especificada")}</td>
+
+            <td>
+                <div class="donation-contact">
+                    <span>${escapeHTML(address)}</span>
+                </div>
+            </td>
+
+            <td>${donation.cantidad ?? 0}</td>
+
+            <td>
+                <div class="donation-contact">
+                    <span>${escapeHTML(donation.observaciones || "Sin observaciones")}</span>
+                </div>
+            </td>
+
+            <td>
+                <select
+                    class="donation-status ${statusClass[donation.estado] || ""}"
+                    data-id="${donation.id}"
+                    aria-label="Cambiar estado de la donación"
+                >
+                    <option value="Pendiente"
+                        ${donation.estado === "Pendiente" ? "selected" : ""}>
+                        Pendiente
+                    </option>
+
+                    <option value="Confirmada"
+                        ${donation.estado === "Confirmada" ? "selected" : ""}>
+                        Confirmada
+                    </option>
+
+                    <option value="Completada"
+                        ${donation.estado === "Completada" ? "selected" : ""}>
+                        Completada
+                    </option>
+
+                    <option value="Cancelada"
+                        ${donation.estado === "Cancelada" ? "selected" : ""}>
+                        Cancelada
+                    </option>
+                </select>
+            </td>
+
+        `;
+
+        donationsTable.appendChild(row);
+
+    });
+
+
+    donationsCount.textContent =
+        `Mostrando ${filteredDonations.length} de ${donations.length} solicitudes`;
+
+}
+
+
+// =========================================
+// ACTUALIZAR ESTADÍSTICAS DE DONACIONES
+// =========================================
+
+function updateDonationStatistics() {
+
+    donationsTotal.textContent = donations.length;
+
+    donationsPending.textContent = donations.filter(
+        donation => donation.estado === "Pendiente"
+    ).length;
+
+    donationsConfirmed.textContent = donations.filter(
+        donation => donation.estado === "Confirmada"
+    ).length;
+
+    donationsCompleted.textContent = donations.filter(
+        donation => donation.estado === "Completada"
+    ).length;
+
+}
+
+
+// =========================================
+// CAMBIAR ESTADO DE UNA DONACIÓN
+// =========================================
+
+donationsTable.addEventListener("change", async event => {
+
+    const select = event.target.closest(".donation-status");
+
+    if (!select) return;
+
+    const id = select.dataset.id;
+    const newStatus = select.value;
+
+    try {
+
+        const response = await fetch(`${DONATIONS_URL}/${id}`, {
+
+            method: "PATCH",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                estado: newStatus
+            })
+
+        });
+
+
+        if (!response.ok) {
+            throw new Error("No se pudo actualizar el estado.");
+        }
+
+
+        await loadDonations();
+
+        await showAlert(
+            "success",
+            "¡Estado actualizado!",
+            `La solicitud ahora está ${newStatus.toLowerCase()}.`
+        );
+
+    } catch (error) {
+
+        console.error("Error al actualizar donación:", error);
+
+        await loadDonations();
+
+        showAlert(
+            "error",
+            "No se pudo actualizar",
+            "Ocurrió un error al cambiar el estado de la donación."
+        );
+
+    }
+
+});
+
+
+// =========================================
+// BÚSQUEDA Y FILTROS DE DONACIONES
+// =========================================
+
+searchDonations.addEventListener("input", renderDonations);
+filterDonations.addEventListener("change", renderDonations);
+
+
+// =========================================
 // INICIAR ADMINISTRACIÓN
 // =========================================
 
 loadProducts();
-
 loadAnnouncements();
+loadDonations();

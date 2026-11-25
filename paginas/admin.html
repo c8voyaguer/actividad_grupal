@@ -24,6 +24,9 @@
 
         <!-- ESTILOS PROPIOS -->
         <link rel="stylesheet" href="../css/styles_admin.css">
+
+        <!-- SWEETALERT2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
 
     <body data-page="admin">
@@ -75,7 +78,7 @@
 
                 <a href="#voluntariado" class="nav-link">
                     <i class="bi bi-people"></i>
-                    <span>Voluntariado</span>
+                    <span>Donaciones</span>
                 </a>
 
                 <a href="#estadisticas" class="nav-link">
@@ -411,8 +414,6 @@
 
                 <!-- LISTADO -->
                 <div class="announcement-list-container">
-
-                    <h3>Anuncios registrados</h3>
 
                     <div id="announcement-list">
                         <!-- Los anuncios se cargarán desde la API -->
@@ -794,16 +795,88 @@
 
 
             <!-- =========================================
-                VOLUNTARIADO
+                GESTIÓN DE DONACIONES
             ========================================== -->
 
-            <section id="voluntariado" class="future-section">
+           <section id="voluntariado" class="future-section">
 
-                <h2>Gestión de Voluntariado</h2>
+                <div class="donations-header">
+                    <h2>Gestión de Donaciones</h2>
+                    <p>Administra las solicitudes de donación y organiza las entregas de nuestra comunidad.</p>
+                </div>
 
-                <p>
-                    Sección pendiente de desarrollo.
-                </p>
+                <div class="donations-statistics">
+
+                    <article>
+                        <span>Total de solicitudes</span>
+                        <strong id="donations-total">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Pendientes</span>
+                        <strong id="donations-pending">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Confirmadas</span>
+                        <strong id="donations-confirmed">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Completadas</span>
+                        <strong id="donations-completed">0</strong>
+                    </article>
+
+                </div>
+
+                <div class="donations-filters">
+
+                    <input
+                        type="search"
+                        id="search-donations"
+                        placeholder="Buscar por nombre, celular o correo..."
+                    >
+
+                    <select id="filter-donations">
+                        <option value="">Todos los estados</option>
+                        <option value="Pendiente">Pendientes</option>
+                        <option value="Confirmada">Confirmadas</option>
+                        <option value="Completada">Completadas</option>
+                        <option value="Cancelada">Canceladas</option>
+                    </select>
+
+                </div>
+
+                <div class="donations-table-container">
+
+                    <table class="donations-table">
+
+                        <thead>
+                            <tr>
+                                <th>Donante</th>
+                                <th>Celular</th>
+                                <th>Correo</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Modalidad</th>
+                                <th>Dirección</th>
+                                <th>Prendas</th>
+                                <th>Observaciones</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="donations-table">
+                            <tr>
+                                <td colspan="10">Cargando solicitudes...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="donations-count">Cargando solicitudes...</p>
 
             </section>
 

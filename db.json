@@ -183,24 +183,70 @@
   ],
   "anuncios": [
     {
-      "titulo": "Promocion",
-      "texto": "jjj",
-      "tipo": "franja",
-      "imagen": "../img/logo.jpeg",
-      "textoBoton": "ver coleccion",
-      "enlace": "#coleccion",
+      "titulo": "Nueva colección: Esencia Floral",
+      "texto": "Descubre nuestra nueva colección, prendas llenas de color, delicadeza y estilo para acompañarte en cada momento.",
+      "tipo": "banner",
+      "imagen": "../img/anuncio_coleccion.jpg",
+      "textoBoton": "Descubrir colección",
+      "enlace": "#products-grid",
       "activo": true,
       "id": 1
     },
     {
-      "titulo": "renueva tu armario",
-      "texto": "hhhhhhhhh",
+      "titulo": "¡Renueva tu estilo!",
+      "texto": "Aprovecha nuestra promoción especial del 20% de descuento en prendas seleccionadas. ¡No dejes pasar esta oportunidad!",
       "tipo": "tarjeta",
-      "imagen": "../img/blusa_blanca.jpeg",
-      "textoBoton": "ver",
-      "enlace": "#blusa",
+      "imagen": "../img/anuncio_promocion.jpg",
+      "textoBoton": "Ver promociones",
+      "enlace": "#products-grid",
       "activo": true,
       "id": 2
+    },
+    {
+      "titulo": "¡Llegaron nuevas prendas!",
+      "texto": "Tenemos nuevos estilos disponibles para ti. Explora las últimas incorporaciones y encuentra tus favoritos.",
+      "tipo": "franja",
+      "imagen": "../img/anuncio_novedad.jpg",
+      "textoBoton": "Explorar novedades",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 3
+    },
+    {
+      "titulo": "Celebra tu esencia",
+      "texto": "Esta semana celebramos tu autenticidad, tu fuerza y tu estilo. Encuentra prendas especiales para expresar quién eres.",
+      "tipo": "tarjeta",
+      "imagen": "../img/anuncio_evento.jpg",
+      "textoBoton": "Encuentra tu estilo",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 4
+    },
+    {
+      "titulo": "Tu próximo look favorito",
+      "texto": "Combina tus prendas favoritas y crea un estilo único. Tenemos opciones para cada ocasión y personalidad.",
+      "tipo": "franja",
+      "imagen": "../img/anuncio_campaña.jpg",
+      "textoBoton": "Ver catálogo",
+      "enlace": "#products-grid",
+      "activo": true,
+      "id": 5
+    }
+  ],
+  "donaciones": [
+    {
+      "nombre": "caro",
+      "telefono": "3016262456",
+      "correo": "correo@correo",
+      "fecha": "2026-11-26",
+      "hora": "15:00",
+      "modalidad": "Entrega en tienda",
+      "direccion": "",
+      "cantidad": 5,
+      "observaciones": "ffffffffffffffff",
+      "estado": "Pendiente",
+      "fechaSolicitud": "2026-11-25T12:49:43.205Z",
+      "id": 1
     }
   ]
 }

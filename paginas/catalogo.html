@@ -563,17 +563,27 @@
                             </div>
 
                         </div>
-
                         <div class="form-group">
 
-                            <label for="delivery-address">Dirección de recogida o entrega</label>
+                            <label for="delivery-method">¿Cómo deseas realizar la donación?</label>
+
+                            <select id="delivery-method" name="modalidad" required>
+                                <option value="">Selecciona una modalidad</option>
+                                <option value="Entrega en tienda">Llevaré las prendas a la tienda</option>
+                                <option value="Recogida a domicilio">Solicito recogida en mi domicilio</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group" id="delivery-address-group" hidden>
+
+                            <label for="delivery-address">Dirección de recogida</label>
 
                             <input
                                 type="text"
                                 id="delivery-address"
                                 name="direccion"
                                 placeholder="Escribe tu dirección"
-                                required
                             >
 
                         </div>
