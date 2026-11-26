@@ -21,7 +21,32 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 
     <!-- TAILWIND -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-neutral': '#effbff',
+                        'brand-neutral-dark': '#def8ff',
+                        'brand-neutral-border': '#c8f0fb',
+                        'brand-pink-light': '#fdf2f8',
+                        'brand-pink-subtle': '#fce7f3',
+                        'brand-pink-border': '#fbcfe8',
+                        'brand-fuchsia': '#be185d',
+                        'brand-amethyst': '#e13ed7',
+                        'brand-berry': '#831843',
+                        'brand-berry-dark': '#500724',
+                        'brand-dusk': '#4a5899',
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
     <!-- ANIMATE.CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
@@ -97,7 +122,7 @@
 
             <div class="container py-md-4">
 
-                <div class="row align-items-center gap-2 gy-5">
+                <div class="row align-items-start gy-5">
 
                     <!-- TEXTO PRINCIPAL -->
 
@@ -239,6 +264,11 @@
         </section>
 
         <section class="py-4 bg-brand-pink-light border-y border-brand-pink-border">
+            <style>
+                .bg-brand-pink-light {
+                    background-color: #fdf2f8;
+                }
+            </style>
             <div class="container">
                 <div class="row g-4 text-center">
                     <div class="col-6 col-md-3">
@@ -275,32 +305,325 @@
 
         <!--CARRUSEL DE CATALOGO-->
         <section class="py-5" id="catalogo">
-            <div class="container py-lg-3">
-                div class="d-flex flex-column flex-md-row md:items-end justify-content-between mb-4 gap-3">
-                <div>
-                    <span
-                        class="text-xs fw-bold tracking-wider text-uppercase text-brand-fuchsia d-block mb-1">Selección
-                        Comunitaria</span>
-                    <span
-                        class="text-xs fw-bold tracking-wider text-uppercase text-brand-fuchsia d-block mb-1">Selección
-                        Comunitaria</span>
-                    <p class="text-slate-600 mb-0">Prendas únicas lavadas, revisadas por costureras del barrio y
-                        preparadas para su nuevo hogar.</p>
+            <div class="container py-md-3">
+
+                <div class="d-flex flex-column flex-md-row md:items-end justify-content-between mb-4 gap-3">
+                    <div>
+                        <span
+                            class="text-xs fw-bold tracking-wider text-uppercase text-brand-fuchsia d-block mb-1">Selección
+                            Comunitaria</span>
+                        <h2 class="fs-2 fw-bold text-slate-900 mb-1">Catálogo Destacado de Temporada</h2>
+                        <p class="text-slate-600 mb-0">Prendas únicas lavadas, revisadas por costureras del barrio y
+                            preparadas para su nuevo hogar.</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button aria-label="Prenda anterior"
+                            class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center justify-content-center shadow-sm"
+                            id="prevCatalogBtn" title="Anterior"><i class="bi bi-arrow-left"></i></button>
+                        <button aria-label="Siguiente prenda"
+                            class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center justify-content-center shadow-sm"
+                            id="nextCatalogBtn" title="Siguiente"><i class="bi bi-arrow-right"></i></button>
+                        <a class="btn btn-berry rounded-pill px-4 py-2 text-sm ms-2 d-inline-flex align-items-center gap-2 shadow-sm"
+                            href="#catalogo-completo"><span>Ver más en el Catálogo Completo</span><i
+                                class="bi bi-arrow-right"></i></a>
+                    </div>
                 </div>
-                <div class="d-flex align-items-center gap-2">
-                    <button
-                        class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center justify-content-center shadow-sm"
-                        title="Anterior">
-                        <i class="bi bi-arrow-left"></i>
-                    </button>
-                    button class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center
-                    justify-content-center shadow-sm" title="Siguiente">
-                    <i class="bi bi-arrow-right"></i>
-                    </button>
-                    <a class="btn btn-berry rounded-pill px-4 py-2 text-sm ms-2 d-inline-flex align-items-center gap-2 shadow-sm" href="#catalogo-completo">
-                        
-                    </a>
+                <!--carrusel-->
+                </a>
+            </div>
+            </div>
+            <div class="carousel-infinite-container" id="catalogCarouselSection">
+                <div class="carousel-infinite-wrapper" id="carouselWrapper">
+                    <div class="carousel-infinite-track" id="catalogTrack">
+                        <!--tarjeta 1-->
+
+                        <div class="carousel-slide-item">
+                            <div class="catalog-card h-100 d-flex flex-column p-3">
+                                <div
+                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                                    <img alt="Chaqueta de Pana Vintage" class="w-full h-full object-cover" src="#">
+                                    <div class="position-absolute top-2 left-2">
+                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Circular</span>
+                                    </div>
+                                    <div class="position-absolute bottom-2 right-2">
+                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla M</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Excelente
+                                    </span>
+
+                                </div>
+                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Chaqueta de Pana Vintage
+                                    Olivácea</h3>
+                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Pana gruesa 100% algodón, forro
+                                    térmico recuperado y botones de madera artesanal.</p>
+                                <div
+                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                                            sugerido</span>
+                                        <span class="fs-5 fw-bold text-brand-fuchsia">18.500$cop</span>
+                                    </div>
+                                    <button
+                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                                        <span>Apartar / Reservar</span>
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--tarjeta 2-->
+                        <div class="carousel-slide-item">
+                            <div class="catalog-card h-100 d-flex flex-column p-3">
+                                <div
+                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                                    <div class="position-absolute top-2 left-2">
+                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                                    </div>
+                                    <div class="position-absolute bottom-2 right-2">
+                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                                    </span>
+                                    <span
+                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                                </div>
+                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                                    Crudo</h3>
+                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                                <div
+                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                                            sugerido</span>
+                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                                    </div>
+                                    <button
+                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                                        <span>Apartar / Reservar</span>
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--tarjeta 3-->
+                        <div class="carousel-slide-item">
+                            <div class="catalog-card h-100 d-flex flex-column p-3">
+                                <div
+                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                                    <div class="position-absolute top-2 left-2">
+                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                                    </div>
+                                    <div class="position-absolute bottom-2 right-2">
+                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                                    </span>
+                                    <span
+                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                                </div>
+                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                                    Crudo</h3>
+                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                                <div
+                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                                            sugerido</span>
+                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                                    </div>
+                                    <button
+                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                                        <span>Apartar / Reservar</span>
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--tarjeta 4-->
+                        <div class="carousel-slide-item">
+                            <div class="catalog-card h-100 d-flex flex-column p-3">
+                                <div
+                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                                    <div class="position-absolute top-2 left-2">
+                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                                    </div>
+                                    <div class="position-absolute bottom-2 right-2">
+                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                                    </span>
+                                    <span
+                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                                </div>
+                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                                    Crudo</h3>
+                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                                <div
+                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                                            sugerido</span>
+                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                                    </div>
+                                    <button
+                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                                        <span>Apartar / Reservar</span>
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--tarjeta 5-->
+                        <div class="carousel-slide-item">
+                            <div class="catalog-card h-100 d-flex flex-column p-3">
+                                <div
+                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                                    <div class="position-absolute top-2 left-2">
+                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                                    </div>
+                                    <div class="position-absolute bottom-2 right-2">
+                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                                    </span>
+                                    <span
+                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                                </div>
+                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                                    Crudo</h3>
+                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                                <div
+                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                                            sugerido</span>
+                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                                    </div>
+                                    <button
+                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                                        <span>Apartar / Reservar</span>
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--tarjeta 6-->
+                        <div class="carousel-slide-item">
+                            <div class="catalog-card h-100 d-flex flex-column p-3">
+                                <div
+                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                                    <div class="position-absolute top-2 left-2">
+                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                                    </div>
+                                    <div class="position-absolute bottom-2 right-2">
+                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                                    </span>
+                                    <span
+                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                                </div>
+                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                                    Crudo</h3>
+                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                                <div
+                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                                            sugerido</span>
+                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                                    </div>
+                                    <button
+                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                                        <span>Apartar / Reservar</span>
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--tarjeta 7-->
+                        <div class="carousel-slide-item">
+                            <div class="catalog-card h-100 d-flex flex-column p-3">
+                                <div
+                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                                    <div class="position-absolute top-2 left-2">
+                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                                    </div>
+                                    <div class="position-absolute bottom-2 right-2">
+                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                                    </span>
+                                    <span
+                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                                </div>
+                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                                    Crudo</h3>
+                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                                <div
+                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                                            sugerido</span>
+                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                                    </div>
+                                    <button
+                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                                        <span>Apartar / Reservar</span>
+                                        <i class="bi bi-bag-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- indicadores de carrusel y loop-->
+                        <div class="d-flex align-items-center justify-center gap-2 mt-4 pt-1">
+                            <div
+                                class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-neutral-border text-xs text-slate-500 shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-brand-amethyst animate-ping"></span>
+                                
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+            </div>
+        </section>
+
+
         </section>
 
 
@@ -429,6 +752,164 @@
         </div>
 
     </footer>
+    <script>
+            (function initInfiniteCarousel() {
+                const track = document.getElementById('catalogTrack');
+                const prevBtn = document.getElementById('prevCatalogBtn');
+                const nextBtn = document.getElementById('nextCatalogBtn');
+                const container = document.getElementById('catalogCarouselSection');
+                const wrapper = document.getElementById('carouselWrapper');
+                if (!track || !prevBtn || !nextBtn || !wrapper) return;
+
+                // Preserve original children and prepare clones for continuous circular buffer
+                const originalItems = Array.from(track.children);
+                const count = originalItems.length;
+                if (count === 0) return;
+
+                // Clone before and after to create a seamless infinite circular ring
+                originalItems.forEach(item => {
+                    const cloneBefore = item.cloneNode(true);
+                    cloneBefore.classList.add('clone-before');
+                    cloneBefore.setAttribute('aria-hidden', 'true');
+                    track.insertBefore(cloneBefore, track.firstChild);
+                });
+
+                originalItems.forEach(item => {
+                    const cloneAfter = item.cloneNode(true);
+                    cloneAfter.classList.add('clone-after');
+                    cloneAfter.setAttribute('aria-hidden', 'true');
+                    track.appendChild(cloneAfter);
+                });
+
+                let currentIndex = count; // Start right at the first original slide
+                let isTransitioning = false;
+                let autoplayTimer = null;
+                const AUTOPLAY_INTERVAL = 3800;
+                const ANIMATION_DURATION = 450; // ms
+
+                function getSlideWidth() {
+                    const slide = track.querySelector('.carousel-slide-item');
+                    return slide ? slide.getBoundingClientRect().width : 300;
+                }
+
+                function updateTrackPosition(withTransition = true) {
+                    const slideWidth = getSlideWidth();
+                    if (withTransition) {
+                        track.style.transition = `transform ${ANIMATION_DURATION}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+                    } else {
+                        track.style.transition = 'none';
+                    }
+                    track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+                }
+
+                // Set initial position without animation
+                requestAnimationFrame(() => {
+                    updateTrackPosition(false);
+                });
+
+                function nextSlide() {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    currentIndex++;
+                    updateTrackPosition(true);
+                }
+
+                function prevSlide() {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    currentIndex--;
+                    updateTrackPosition(true);
+                }
+
+                track.addEventListener('transitionend', () => {
+                    isTransitioning = false;
+                    // If we walked into the cloned sets, jump instantaneously without transition to original range
+                    if (currentIndex >= count * 2) {
+                        currentIndex = count;
+                        updateTrackPosition(false);
+                    } else if (currentIndex < count) {
+                        currentIndex = count * 2 - 1;
+                        updateTrackPosition(false);
+                    }
+                });
+
+                nextBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    stopAutoplay();
+                    nextSlide();
+                    startAutoplay();
+                });
+
+                prevBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    stopAutoplay();
+                    prevSlide();
+                    startAutoplay();
+                });
+
+                // Handle touch & drag swipe gestures for mobile & desktop
+                let startX = 0;
+                let isDragging = false;
+                let currentTranslate = 0;
+
+                wrapper.addEventListener('touchstart', (e) => {
+                    stopAutoplay();
+                    startX = e.touches[0].clientX;
+                    isDragging = true;
+                }, { passive: true });
+
+                wrapper.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    currentTranslate = e.touches[0].clientX - startX;
+                }, { passive: true });
+
+                wrapper.addEventListener('touchend', () => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    if (currentTranslate < -40) {
+                        nextSlide();
+                    } else if (currentTranslate > 40) {
+                        prevSlide();
+                    }
+                    currentTranslate = 0;
+                    startAutoplay();
+                });
+
+                // Autoplay implementation with pause on hover
+                function startAutoplay() {
+                    stopAutoplay();
+                    autoplayTimer = setInterval(() => {
+                        nextSlide();
+                    }, AUTOPLAY_INTERVAL);
+                }
+
+                function stopAutoplay() {
+                    if (autoplayTimer) {
+                        clearInterval(autoplayTimer);
+                        autoplayTimer = null;
+                    }
+                }
+
+                if (container) {
+                    container.addEventListener('mouseenter', stopAutoplay);
+                    container.addEventListener('mouseleave', startAutoplay);
+                    container.addEventListener('focusin', stopAutoplay);
+                    container.addEventListener('focusout', startAutoplay);
+                }
+
+                // Adapt on resize
+                let resizeDebounce;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeDebounce);
+                    resizeDebounce = setTimeout(() => {
+                        updateTrackPosition(false);
+                    }, 100);
+                });
+
+                // Start running
+                startAutoplay();
+            })();
+    </script>
 
 </body>
 

@@ -180,6 +180,9 @@ body {
    TARJETAS
 ========================================= */
 
+
+
+
 .catalog-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -198,6 +201,43 @@ body {
     border-color: var(--ds-pink-border);
 }
 
+/* =========================================
+   CARRUSEL
+========================================= */
+
+.carousel-infinite-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .carousel-infinite-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .carousel-infinite-wrapper:active {
+      cursor: grabbing;
+    }
+    .carousel-infinite-track {
+      display: flex;
+      will-change: transform;
+    }
+    .carousel-slide-item {
+      flex: 0 0 85%;
+      box-sizing: border-box;
+      padding-right: 1.25rem;
+    }
+    @media (min-width: 576px) {
+      .carousel-slide-item {
+        flex: 0 0 50%;
+      }
+    }
+    @media (min-width: 992px) {
+      .carousel-slide-item {
+        flex: 0 0 25%;
+      }
+    }
 
 /* =========================================
    ETIQUETAS
