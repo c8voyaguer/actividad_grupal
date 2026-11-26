@@ -2,914 +2,906 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Flor de Amatista | Inicio</title>
+  <title>Flor de Amatista | Inicio</title>
 
-    <!-- FUENTE POPPINS: MISMA DEL CATÁLOGO -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+  <!-- FUENTE POPPINS: MISMA DEL CATÁLOGO -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- BOOTSTRAP -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 
-    <!-- BOOTSTRAP ICONS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <!-- BOOTSTRAP ICONS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 
-    <!-- TAILWIND -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        'brand-neutral': '#effbff',
-                        'brand-neutral-dark': '#def8ff',
-                        'brand-neutral-border': '#c8f0fb',
-                        'brand-pink-light': '#fdf2f8',
-                        'brand-pink-subtle': '#fce7f3',
-                        'brand-pink-border': '#fbcfe8',
-                        'brand-fuchsia': '#be185d',
-                        'brand-amethyst': '#e13ed7',
-                        'brand-berry': '#831843',
-                        'brand-berry-dark': '#500724',
-                        'brand-dusk': '#4a5899',
-                    },
-                    fontFamily: {
-                        sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
-            }
+  <!-- TAILWIND -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'brand-neutral': '#effbff',
+            'brand-neutral-dark': '#def8ff',
+            'brand-neutral-border': '#c8f0fb',
+            'brand-pink-light': '#fdf2f8',
+            'brand-pink-subtle': '#fce7f3',
+            'brand-pink-border': '#fbcfe8',
+            'brand-fuchsia': '#be185d',
+            'brand-amethyst': '#e13ed7',
+            'brand-berry': '#831843',
+            'brand-berry-dark': '#500724',
+            'brand-dusk': '#4a5899',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
+          }
         }
-    </script>
+      }
+    }
+  </script>
 
-    <!-- ANIMATE.CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <!-- ANIMATE.CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
-    <!-- SWEETALERT2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- SWEETALERT2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <!-- CSS PRINCIPAL -->
-    <link rel="stylesheet" href="./css/styles_index.css">
+  <!-- CSS PRINCIPAL -->
+  <link rel="stylesheet" href="./css/styles_index.css">
 </head>
 
 <body class="bg-mesh-glow">
 
-    <!-- =========================================
+  <!-- =========================================
              ENCABEZADO
         ========================================== -->
 
-    <header class="header">
+  <header class="header">
 
-        <div class="header-content">
+    <div class="header-content">
 
-            <a href="./index.html" class="brand">
-                <img src="./img/logo.jpeg" alt="Flor de Amatista">
+      <a href="./index.html" class="brand">
+        <img src="./img/logo.jpeg" alt="Flor de Amatista">
 
-                <div>
-                    <strong>Flor de Amatista</strong>
-                    <span>Moda circular con propósito</span>
-                </div>
-            </a>
-
-            <nav class="navigation">
-
-                <a href="./index.html" class="active">
-                    <i class="bi bi-house"></i>
-                    Inicio
-                </a>
-
-                <a href="./paginas/catalogo.html">
-                    <i class="bi bi-grid"></i>
-                    Catálogo
-                </a>
-
-                <a href="./paginas/nosotros.html">
-                    <i class="bi bi-info-circle"></i>
-                    ¿Quiénes somos?
-                </a>
-
-                <a href="./paginas/donar.html">
-                    <i class="bi bi-heart"></i>
-                    Donar prendas
-                </a>
-
-            </nav>
-
-            <a class="btn btn-sm btn-outline-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-2 text-sm shadow-sm"
-                href="./paginas/login.html">
-                <i class="bi bi-shield-lock-fill text-brand-fuchsia"></i>
-                <span>Acceso Administrativo</span>
-            </a>
-
+        <div>
+          <strong>Flor de Amatista</strong>
+          <span>Moda circular con propósito</span>
         </div>
+      </a>
 
-    </header>
+      <nav class="navigation">
+
+        <a href="./index.html" class="active">
+          <i class="bi bi-house"></i>
+          Inicio
+        </a>
+
+        <a href="./paginas/catalogo.html">
+          <i class="bi bi-grid"></i>
+          Catálogo
+        </a>
+
+        <a href="./paginas/nosotros.html">
+          <i class="bi bi-info-circle"></i>
+          ¿Quiénes somos?
+        </a>
+
+        <a href="./paginas/donar.html">
+          <i class="bi bi-heart"></i>
+          Donar prendas
+        </a>
+
+      </nav>
+
+      <a class="btn btn-sm btn-outline-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-2 text-sm shadow-sm"
+        href="./paginas/login.html">
+        <i class="bi bi-shield-lock-fill text-brand-fuchsia"></i>
+        <span>Acceso Administrativo</span>
+      </a>
+
+    </div>
+
+  </header>
 
 
-    <!-- =========================================
+  <!-- =========================================
              CONTENIDO PRINCIPAL
         ========================================== -->
 
-    <main>
+  <main>
 
-        <section class="py-5 position-relative" id="inicio">
+    <section class="py-5 position-relative" id="inicio">
 
-            <div class="container py-md-4">
+      <div class="container py-md-4">
 
-                <div class="row align-items-start gy-5">
+        <div class="row align-items-start gy-5">
 
-                    <!-- TEXTO PRINCIPAL -->
+          <!-- TEXTO PRINCIPAL -->
 
-                    <div class="col-md-7">
+          <div class="col-md-7">
 
-                        <div
-                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-pink-light border border-brand-pink-border mb-4">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-pink-light border border-brand-pink-border mb-4">
 
-                            <span class="w-2 h-2 rounded-full bg-brand-fuchsia animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-brand-fuchsia animate-pulse"></span>
 
-                            <span class="text-xs fw-semibold tracking-wide text-brand-berry uppercase">
-                                Espacio de compra-venta oficial registrado
-                            </span>
+              <span class="text-xs fw-semibold tracking-wide text-brand-berry uppercase">
+                Espacio de compra-venta oficial registrado
+              </span>
 
-                        </div>
+            </div>
 
-                        <h1 class="display-4 fw-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-                            Moda Que Nos Conecta, Prendas con
+            <h1 class="display-4 fw-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+              Moda Que Nos Conecta, Prendas con
 
-                            <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-brand-berry via-brand-fuchsia to-brand-amethyst italic">
-                                HISTORIA
-                            </span>
-                        </h1>
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-brand-berry via-brand-fuchsia to-brand-amethyst italic">
+                HISTORIA
+              </span>
+            </h1>
 
-                        <p class="fs-5 text-slate-600 fw-normal leading-relaxed mb-4 max-w-2xl italic">
-                            Somos una empresa cooperativa que se dedica a la fabricación de prendas y al intercambio
-                            textil consciente y ético. Recibimos y reparamos prendas, además de poner a tu alcance
-                            variadas piezas textiles.
-                        </p>
+            <p class="fs-5 text-slate-600 fw-normal leading-relaxed mb-4 max-w-2xl italic">
+              Somos una empresa cooperativa que se dedica a la fabricación de prendas y al intercambio
+              textil consciente y ético. Recibimos y reparamos prendas, además de poner a tu alcance
+              variadas piezas textiles.
+            </p>
 
-                        <!-- BOTÓN CATÁLOGO -->
+            <!-- BOTÓN CATÁLOGO -->
 
-                        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
 
-                            <a class="btn btn-berry btn-lg rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2 shadow-sm fs-6"
-                                href="./paginas/catalogo.html">
-                                <i class="bi bi-grid-fill"></i>
-                                <span>¡Explora nuestro catálogo!</span>
-                            </a>
+              <a class="btn btn-berry btn-lg rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2 shadow-sm fs-6"
+                href="./paginas/catalogo.html">
+                <i class="bi bi-grid-fill"></i>
+                <span>¡Explora nuestro catálogo!</span>
+              </a>
 
-                        </div>
+            </div>
 
-                        <!-- INFORMACIÓN ADICIONAL -->
+            <!-- INFORMACIÓN ADICIONAL -->
 
-                        <div
-                            class="d-flex flex-wrap align-items-center gap-4 text-xs fw-medium text-slate-500 pt-2 border-top border-brand-neutral-border">
+            <div
+              class="d-flex flex-wrap align-items-center gap-4 text-xs fw-medium text-slate-500 pt-2 border-top border-brand-neutral-border">
 
-                            <div class="d-flex align-items-center gap-1.5">
-                                <i class="bi bi-check-circle-fill text-brand-fuchsia"></i>
-                                <span>Precios solidarios desde $18.000 COP</span>
-                            </div>
+              <div class="d-flex align-items-center gap-1.5">
+                <i class="bi bi-check-circle-fill text-brand-fuchsia"></i>
+                <span>Precios solidarios desde $18.000 COP</span>
+              </div>
 
-                            <div class="d-flex align-items-center gap-1.5">
-                                <i class="bi bi-arrow-repeat text-brand-dusk"></i>
-                                <span>Trueques y donaciones</span>
-                            </div>
+              <div class="d-flex align-items-center gap-1.5">
+                <i class="bi bi-arrow-repeat text-brand-dusk"></i>
+                <span>Trueques y donaciones</span>
+              </div>
 
-                            <div class="d-flex align-items-center gap-1.5">
-                                <i class="bi bi-geo-alt-fill text-brand-berry"></i>
-                                <span>Taller y punto de venta abierto</span>
-                            </div>
+              <div class="d-flex align-items-center gap-1.5">
+                <i class="bi bi-geo-alt-fill text-brand-berry"></i>
+                <span>Taller y punto de venta abierto</span>
+              </div>
 
-                        </div>
+            </div>
 
-                    </div>
-
-
-                    <!-- IMAGEN PRINCIPAL -->
-
-                    <div class="col-md-5">
-
-                        <div class="position-relative mx-auto max-w-md">
-
-                            <div
-                                class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white position-relative bg-white">
-
-                                <img src="#" class="w-full h-80 object-cover" alt="Tienda Flor de Amatista">
-
-                                <div
-                                    class="position-absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent">
-                                </div>
-
-                                <div
-                                    class="position-absolute bottom-4 left-4 right-4 text-white p-3 rounded-2xl bg-slate-900/40 backdrop-blur-md border border-white/20">
-
-                                    <div class="d-flex align-items-center justify-content-between mb-1">
-
-                                        <span
-                                            class="text-xs fw-semibold text-brand-pink-border uppercase tracking-wider">
-                                            Taller activo actualmente
-                                        </span>
-
-                                        <span class="badge bg-brand-fuchsia rounded-pill px-2 py-1 text-xs">
-                                            Jornada abierta
-                                        </span>
-
-                                    </div>
-
-                                    <h3 class="fs-6 fw-bold mb-0">
-                                        Calle ##C Av##-## ####
-                                    </h3>
-
-                                </div>
-
-                            </div>
+          </div>
 
 
-                            <!-- TARJETA DECORATIVA -->
+          <!-- IMAGEN PRINCIPAL -->
 
-                            <div
-                                class="position-absolute -top-6 -right-4 p-3 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-brand-neutral-border d-flex align-items-center gap-3">
+          <div class="col-md-5">
 
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-brand-neutral-dark text-brand-dusk d-flex align-items-center justify-content-center fs-5">
-                                    <i class="bi bi-bag-heart"></i>
-                                </div>
+            <div class="position-relative mx-auto max-w-md">
 
-                                <div>
-                                    <p class="text-xs text-slate-500 mb-0 fw-medium">
-                                        Precios bajísimos y descuentos
-                                    </p>
+              <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white position-relative bg-white">
 
-                                    <p class="fs-6 fw-bold text-brand-berry mb-0">
-                                        ¡ESTE MES!
-                                    </p>
-                                </div>
+                <img src="#" class="w-full h-80 object-cover" alt="Tienda Flor de Amatista">
 
-                            </div>
+                <div
+                  class="position-absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent">
+                </div>
 
-                        </div>
+                <div
+                  class="position-absolute bottom-4 left-4 right-4 text-white p-3 rounded-2xl bg-slate-900/40 backdrop-blur-md border border-white/20">
 
-                    </div>
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+
+                    <span class="text-xs fw-semibold text-brand-pink-border uppercase tracking-wider">
+                      Taller activo actualmente
+                    </span>
+
+                    <span class="badge bg-brand-fuchsia rounded-pill px-2 py-1 text-xs">
+                      Jornada abierta
+                    </span>
+
+                  </div>
+
+                  <h3 class="fs-6 fw-bold mb-0">
+                    Calle ##C Av##-## ####
+                  </h3>
 
                 </div>
 
-            </div>
+              </div>
 
-        </section>
 
-        <section class="py-4 bg-brand-pink-light border-y border-brand-pink-border">
-            <style>
-                .bg-brand-pink-light {
-                    background-color: #fdf2f8;
-                }
-            </style>
-            <div class="container">
-                <div class="row g-4 text-center">
-                    <div class="col-6 col-md-3">
-                        <div class="p-2">
-                            <span class="display-6 fw-extrabold text-brand-berry tracking-tight d-block">12,450+</span>
-                            <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Prendas
-                                Recirculadas</span>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="p-2">
-                            <span class="display-6 fw-extrabold text-brand-berry tracking-tight d-block">3,800</span>
-                            <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Familias
-                                Beneficiadas</span>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="p-2">
-                            <span class="display-6 fw-extrabold text-brand-berry tracking-tight d-block">8.5 Tn</span>
-                            <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Salvadas de
-                                Vertederos</span>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="p-2">
-                            <span class="display-6 fw-extrabold text-brand-fuchsia tracking-tight d-block">100%</span>
-                            <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Sin Ánimo de
-                                Lucro</span>
-                        </div>
-                    </div>
+              <!-- TARJETA DECORATIVA -->
+
+              <div
+                class="position-absolute -top-6 -right-4 p-3 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-brand-neutral-border d-flex align-items-center gap-3">
+
+                <div
+                  class="w-10 h-10 rounded-xl bg-brand-neutral-dark text-brand-dusk d-flex align-items-center justify-content-center fs-5">
+                  <i class="bi bi-bag-heart"></i>
                 </div>
-            </div>
-        </section>
 
-        <!--CARRUSEL DE CATALOGO-->
-        <section class="py-5" id="catalogo">
-            <div class="container py-md-3">
+                <div>
+                  <p class="text-xs text-slate-500 mb-0 fw-medium">
+                    Precios bajísimos y descuentos
+                  </p>
 
-                <div class="d-flex flex-column flex-md-row md:items-end justify-content-between mb-4 gap-3">
-                    <div>
-                        <span
-                            class="text-xs fw-bold tracking-wider text-uppercase text-brand-fuchsia d-block mb-1">Selección
-                            Comunitaria</span>
-                        <h2 class="fs-2 fw-bold text-slate-900 mb-1">Catálogo Destacado de Temporada</h2>
-                        <p class="text-slate-600 mb-0">Prendas únicas lavadas, revisadas por costureras del barrio y
-                            preparadas para su nuevo hogar.</p>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <button aria-label="Prenda anterior"
-                            class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center justify-content-center shadow-sm"
-                            id="prevCatalogBtn" title="Anterior"><i class="bi bi-arrow-left"></i></button>
-                        <button aria-label="Siguiente prenda"
-                            class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center justify-content-center shadow-sm"
-                            id="nextCatalogBtn" title="Siguiente"><i class="bi bi-arrow-right"></i></button>
-                        <a class="btn btn-berry rounded-pill px-4 py-2 text-sm ms-2 d-inline-flex align-items-center gap-2 shadow-sm"
-                            href="#catalogo-completo"><span>Ver más en el Catálogo Completo</span><i
-                                class="bi bi-arrow-right"></i></a>
-                    </div>
+                  <p class="fs-6 fw-bold text-brand-berry mb-0">
+                    ¡ESTE MES!
+                  </p>
                 </div>
-                <!--carrusel-->
-                </a>
+
+              </div>
+
             </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="py-4 bg-brand-pink-light border-y border-brand-pink-border">
+      <style>
+        .bg-brand-pink-light {
+          background-color: #fdf2f8;
+        }
+      </style>
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-md-3">
+            <div class="p-2">
+              <span class="display-6 fw-extrabold text-brand-berry tracking-tight d-block">12,450+</span>
+              <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Prendas
+                Recirculadas</span>
             </div>
-            <div class="carousel-infinite-container" id="catalogCarouselSection">
-                <div class="carousel-infinite-wrapper" id="carouselWrapper">
-                    <div class="carousel-infinite-track" id="catalogTrack">
-                        <!--tarjeta 1-->
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2">
+              <span class="display-6 fw-extrabold text-brand-berry tracking-tight d-block">3,800</span>
+              <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Familias
+                Beneficiadas</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2">
+              <span class="display-6 fw-extrabold text-brand-berry tracking-tight d-block">8.5 Tn</span>
+              <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Salvadas de
+                Vertederos</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="p-2">
+              <span class="display-6 fw-extrabold text-brand-fuchsia tracking-tight d-block">100%</span>
+              <span class="text-xs fw-bold text-slate-600 uppercase tracking-wider">Sin Ánimo de
+                Lucro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                        <div class="carousel-slide-item">
-                            <div class="catalog-card h-100 d-flex flex-column p-3">
-                                <div
-                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
-                                    <img alt="Chaqueta de Pana Vintage" class="w-full h-full object-cover" src="#">
-                                    <div class="position-absolute top-2 left-2">
-                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Circular</span>
-                                    </div>
-                                    <div class="position-absolute bottom-2 right-2">
-                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla M</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
-                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Excelente
-                                    </span>
+    <!--CARRUSEL DE CATALOGO-->
+    <section class="py-5" id="catalogo">
+      <div class="container py-md-3">
 
-                                </div>
-                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Chaqueta de Pana Vintage
-                                    Olivácea</h3>
-                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Pana gruesa 100% algodón, forro
-                                    térmico recuperado y botones de madera artesanal.</p>
-                                <div
-                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
-                                            sugerido</span>
-                                        <span class="fs-5 fw-bold text-brand-fuchsia">18.500$cop</span>
-                                    </div>
-                                    <button
-                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
-                                        <span>Apartar / Reservar</span>
-                                        <i class="bi bi-bag-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!--tarjeta 2-->
-                        <div class="carousel-slide-item">
-                            <div class="catalog-card h-100 d-flex flex-column p-3">
-                                <div
-                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
-                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
-                                    <div class="position-absolute top-2 left-2">
-                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
-                                    </div>
-                                    <div class="position-absolute bottom-2 right-2">
-                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
-                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
-                                    </span>
-                                    <span
-                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
-                                </div>
-                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
-                                    Crudo</h3>
-                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
-                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
-                                <div
-                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
-                                            sugerido</span>
-                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
-                                    </div>
-                                    <button
-                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
-                                        <span>Apartar / Reservar</span>
-                                        <i class="bi bi-bag-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!--tarjeta 3-->
-                        <div class="carousel-slide-item">
-                            <div class="catalog-card h-100 d-flex flex-column p-3">
-                                <div
-                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
-                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
-                                    <div class="position-absolute top-2 left-2">
-                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
-                                    </div>
-                                    <div class="position-absolute bottom-2 right-2">
-                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
-                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
-                                    </span>
-                                    <span
-                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
-                                </div>
-                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
-                                    Crudo</h3>
-                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
-                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
-                                <div
-                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
-                                            sugerido</span>
-                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
-                                    </div>
-                                    <button
-                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
-                                        <span>Apartar / Reservar</span>
-                                        <i class="bi bi-bag-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!--tarjeta 4-->
-                        <div class="carousel-slide-item">
-                            <div class="catalog-card h-100 d-flex flex-column p-3">
-                                <div
-                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
-                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
-                                    <div class="position-absolute top-2 left-2">
-                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
-                                    </div>
-                                    <div class="position-absolute bottom-2 right-2">
-                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
-                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
-                                    </span>
-                                    <span
-                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
-                                </div>
-                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
-                                    Crudo</h3>
-                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
-                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
-                                <div
-                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
-                                            sugerido</span>
-                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
-                                    </div>
-                                    <button
-                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
-                                        <span>Apartar / Reservar</span>
-                                        <i class="bi bi-bag-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!--tarjeta 5-->
-                        <div class="carousel-slide-item">
-                            <div class="catalog-card h-100 d-flex flex-column p-3">
-                                <div
-                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
-                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
-                                    <div class="position-absolute top-2 left-2">
-                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
-                                    </div>
-                                    <div class="position-absolute bottom-2 right-2">
-                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
-                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
-                                    </span>
-                                    <span
-                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
-                                </div>
-                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
-                                    Crudo</h3>
-                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
-                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
-                                <div
-                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
-                                            sugerido</span>
-                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
-                                    </div>
-                                    <button
-                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
-                                        <span>Apartar / Reservar</span>
-                                        <i class="bi bi-bag-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!--tarjeta 6-->
-                        <div class="carousel-slide-item">
-                            <div class="catalog-card h-100 d-flex flex-column p-3">
-                                <div
-                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
-                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
-                                    <div class="position-absolute top-2 left-2">
-                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
-                                    </div>
-                                    <div class="position-absolute bottom-2 right-2">
-                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
-                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
-                                    </span>
-                                    <span
-                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
-                                </div>
-                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
-                                    Crudo</h3>
-                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
-                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
-                                <div
-                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
-                                            sugerido</span>
-                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
-                                    </div>
-                                    <button
-                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
-                                        <span>Apartar / Reservar</span>
-                                        <i class="bi bi-bag-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!--tarjeta 7-->
-                        <div class="carousel-slide-item">
-                            <div class="catalog-card h-100 d-flex flex-column p-3">
-                                <div
-                                    class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
-                                    <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
-                                    <div class="position-absolute top-2 left-2">
-                                        <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
-                                    </div>
-                                    <div class="position-absolute bottom-2 right-2">
-                                        <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
-                                        <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
-                                    </span>
-                                    <span
-                                        class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
-                                </div>
-                                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
-                                    Crudo</h3>
-                                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
-                                    tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
-                                <div
-                                    class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
-                                            sugerido</span>
-                                        <span class="fs-5 fw-bold text-brand-fuchsia"></span>
-                                    </div>
-                                    <button
-                                        class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
-                                        <span>Apartar / Reservar</span>
-                                        <i class="bi bi-bag-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+        <div class="d-flex flex-column flex-md-row md:items-end justify-content-between mb-4 gap-3">
+          <div>
+            <span class="text-xs fw-bold tracking-wider text-uppercase text-brand-fuchsia d-block mb-1">Selección
+              Comunitaria</span>
+            <h2 class="fs-2 fw-bold text-slate-900 mb-1">Catálogo Destacado de Temporada</h2>
+            <p class="text-slate-600 mb-0">Prendas únicas lavadas, revisadas por costureras del barrio y
+              preparadas para su nuevo hogar.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button aria-label="Prenda anterior"
+              class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center justify-content-center shadow-sm"
+              id="prevCatalogBtn" title="Anterior"><i class="bi bi-arrow-left"></i></button>
+            <button aria-label="Siguiente prenda"
+              class="btn btn-outline-berry rounded-circle w-10 h-10 p-0 d-flex align-items-center justify-content-center shadow-sm"
+              id="nextCatalogBtn" title="Siguiente"><i class="bi bi-arrow-right"></i></button>
+            <a class="btn btn-berry rounded-pill px-4 py-2 text-sm ms-2 d-inline-flex align-items-center gap-2 shadow-sm"
+              href="/paginas/catalogo.html"><span>Ver más en el Catálogo Completo</span><i
+                class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <!--carrusel-->
+        </a>
+      </div>
+      </div>
+      <div class="carousel-infinite-container" id="catalogCarouselSection">
+        <div class="carousel-infinite-wrapper" id="carouselWrapper">
+          <div class="carousel-infinite-track" id="catalogTrack">
+            <!--tarjeta 1-->
 
-                        <!-- indicadores de carrusel y loop-->
-                        <div class="d-flex align-items-center justify-center gap-2 mt-4 pt-1">
-                            <div
-                                class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-neutral-border text-xs text-slate-500 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brand-amethyst animate-ping"></span>
-                                
-                            </div>
-                        </div>
-                    </div>
+            <div class="carousel-slide-item">
+              <div class="catalog-card h-100 d-flex flex-column p-3">
+                <div class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                  <img alt="Chaqueta de Pana Vintage" class="w-full h-full object-cover" src="#">
+                  <div class="position-absolute top-2 left-2">
+                    <span class="badge badge-circular rounded-pill px-2.5 py-1">Circular</span>
+                  </div>
+                  <div class="position-absolute bottom-2 right-2">
+                    <span class="badge badge-tag-size rounded px-2 py-0.5">Talla M</span>
+                  </div>
                 </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Excelente
+                  </span>
+
+                </div>
+                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Chaqueta de Pana Vintage
+                  Olivácea</h3>
+                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Pana gruesa 100% algodón, forro
+                  térmico recuperado y botones de madera artesanal.</p>
+                <div class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                      sugerido</span>
+                    <span class="fs-5 fw-bold text-brand-fuchsia">18.500$cop</span>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                    <span>Apartar / Reservar</span>
+                    <i class="bi bi-bag-plus"></i>
+                  </button>
+                </div>
+              </div>
             </div>
+            <!--tarjeta 2-->
+            <div class="carousel-slide-item">
+              <div class="catalog-card h-100 d-flex flex-column p-3">
+                <div class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                  <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                  <div class="position-absolute top-2 left-2">
+                    <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                  </div>
+                  <div class="position-absolute bottom-2 right-2">
+                    <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                  </span>
+                  <span
+                    class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                </div>
+                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                  Crudo</h3>
+                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                  tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                <div class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                      sugerido</span>
+                    <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                    <span>Apartar / Reservar</span>
+                    <i class="bi bi-bag-plus"></i>
+                  </button>
+                </div>
+              </div>
             </div>
-        </section>
+            <!--tarjeta 3-->
+            <div class="carousel-slide-item">
+              <div class="catalog-card h-100 d-flex flex-column p-3">
+                <div class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                  <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                  <div class="position-absolute top-2 left-2">
+                    <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                  </div>
+                  <div class="position-absolute bottom-2 right-2">
+                    <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                  </span>
+                  <span
+                    class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                </div>
+                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                  Crudo</h3>
+                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                  tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                <div class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                      sugerido</span>
+                    <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                    <span>Apartar / Reservar</span>
+                    <i class="bi bi-bag-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!--tarjeta 4-->
+            <div class="carousel-slide-item">
+              <div class="catalog-card h-100 d-flex flex-column p-3">
+                <div class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                  <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                  <div class="position-absolute top-2 left-2">
+                    <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                  </div>
+                  <div class="position-absolute bottom-2 right-2">
+                    <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                  </span>
+                  <span
+                    class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                </div>
+                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                  Crudo</h3>
+                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                  tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                <div class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                      sugerido</span>
+                    <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                    <span>Apartar / Reservar</span>
+                    <i class="bi bi-bag-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!--tarjeta 5-->
+            <div class="carousel-slide-item">
+              <div class="catalog-card h-100 d-flex flex-column p-3">
+                <div class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                  <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                  <div class="position-absolute top-2 left-2">
+                    <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                  </div>
+                  <div class="position-absolute bottom-2 right-2">
+                    <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                  </span>
+                  <span
+                    class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                </div>
+                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                  Crudo</h3>
+                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                  tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                <div class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                      sugerido</span>
+                    <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                    <span>Apartar / Reservar</span>
+                    <i class="bi bi-bag-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!--tarjeta 6-->
+            <div class="carousel-slide-item">
+              <div class="catalog-card h-100 d-flex flex-column p-3">
+                <div class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                  <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                  <div class="position-absolute top-2 left-2">
+                    <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                  </div>
+                  <div class="position-absolute bottom-2 right-2">
+                    <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                  </span>
+                  <span
+                    class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                </div>
+                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                  Crudo</h3>
+                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                  tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                <div class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                      sugerido</span>
+                    <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                    <span>Apartar / Reservar</span>
+                    <i class="bi bi-bag-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!--tarjeta 7-->
+            <div class="carousel-slide-item">
+              <div class="catalog-card h-100 d-flex flex-column p-3">
+                <div class="position-relative rounded-2xl overflow-hidden mb-3 aspect-square bg-slate-100">
+                  <img alt="Suéter de Lana Merino" class="w-full h-full object-cover" src="#" />
+                  <div class="position-absolute top-2 left-2">
+                    <span class="badge badge-circular rounded-pill px-2.5 py-1">Revisado</span>
+                  </div>
+                  <div class="position-absolute bottom-2 right-2">
+                    <span class="badge badge-tag-size rounded px-2 py-0.5">Talla L</span>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="text-xs text-slate-500 d-flex align-items-center gap-1">
+                    <i class="bi bi-shield-check text-brand-fuchsia"></i> Estado: Como nuevo
+                  </span>
+                  <span
+                    class="text-xs fw-semibold text-brand-berry bg-brand-pink-subtle px-2 py-0.5 rounded-full">Artesanal</span>
+                </div>
+                <h3 class="fs-6 fw-bold text-slate-800 mb-1 leading-snug">Suéter de Lana Merino
+                  Crudo</h3>
+                <p class="text-xs text-slate-500 mb-3 flex-grow-1">Punto grueso en ochos
+                  tradicionales, lana pura sin tintes sintéticos, suave y cálido.</p>
+                <div class="pt-2 border-top border-slate-100 d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-xs text-slate-400 d-block leading-none mb-1">Aporte
+                      sugerido</span>
+                    <span class="fs-5 fw-bold text-brand-fuchsia"></span>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-berry rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 text-xs shadow-sm">
+                    <span>Apartar / Reservar</span>
+                    <i class="bi bi-bag-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- loop inicio/fin-->
+            <div class="d-flex align-items-center justify-center gap-2 mt-4 pt-1">
+              <div
+                class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-neutral-border text-xs text-slate-500 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-brand-amethyst animate-ping"></span>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!--COMO FUNCIONA-->
+    <section class="py-5 bg-white border-y border-brand-neutral-border" id="como-funciona">
+      <div class="container py-md-3">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+         
+          <h2 class="fs-2 fw-bold text-slate-900 mb-2">¿Cómo funciona la economía circular en Flor de Amatista?</h2>
+        </div>
+      </div>
+
+    </section>"
+
+    </section>
 
 
-        </section>
+  </main>
 
 
-    </main>
-
-
-    <!-- =========================================
+  <!-- =========================================
              PIE DE PÁGINA
         ========================================== -->
 
-    <footer class="footer">
+  <footer class="footer">
 
-        <div class="footer-content">
+    <div class="footer-content">
 
-            <div class="footer-brand">
+      <div class="footer-brand">
 
-                <div class="footer-logo">
+        <div class="footer-logo">
 
-                    <img src="./img/logo.jpeg" alt="Flor de Amatista">
+          <img src="./img/logo.jpeg" alt="Flor de Amatista">
 
-                    <strong>Flor de Amatista</strong>
-
-                </div>
-
-                <p>
-                    Espacio de moda circular que promueve la reutilización
-                    de prendas y el consumo responsable. Dale una segunda
-                    oportunidad a la moda y sé parte del cambio.
-                </p>
-
-                <span>
-                    <i class="bi bi-heart-fill"></i>
-                    Comunidad que transforma vidas.
-                </span>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h3>SEDE Y HORARIOS</h3>
-
-                <p>
-                    <i class="bi bi-geo-alt"></i>
-                    Carrera 45 # 10-25, El Poblado.
-                </p>
-
-                <p>Medellín, Antioquia, Colombia.</p>
-
-                <p>
-                    <i class="bi bi-clock"></i>
-                    Lunes a viernes: 8:00 a. m. – 5:00 p. m.
-                </p>
-
-                <p>
-                    <i class="bi bi-calendar"></i>
-                    Sábados: 9:00 a. m. – 2:00 p. m.
-                </p>
-
-                <p>Domingos y festivos: cerrado.</p>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h3>COMUNIDAD Y ENLACES</h3>
-
-                <a href="./index.html">
-                    <i class="bi bi-house"></i>
-                    Inicio
-                </a>
-
-                <a href="./paginas/catalogo.html">
-                    <i class="bi bi-grid"></i>
-                    Catálogo
-                </a>
-
-                <a href="./paginas/donar.html">
-                    <i class="bi bi-heart"></i>
-                    Donaciones
-                </a>
-
-                <a href="./paginas/nosotros.html">
-                    <i class="bi bi-info-circle"></i>
-                    Sobre nosotros
-                </a>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h3>CONTACTO</h3>
-
-                <a href="mailto:contacto@flordeamatista.example">
-                    <i class="bi bi-envelope"></i>
-                    contacto@flordeamatista.example
-                </a>
-
-                <a href="tel:+576040000000">
-                    <i class="bi bi-telephone"></i>
-                    (604) 000 0000
-                </a>
-
-                <p>
-                    <i class="bi bi-chat-heart"></i>
-                    ¡Estamos para ayudarte!
-                </p>
-
-            </div>
+          <strong>Flor de Amatista</strong>
 
         </div>
 
+        <p>
+          Espacio de moda circular que promueve la reutilización
+          de prendas y el consumo responsable. Dale una segunda
+          oportunidad a la moda y sé parte del cambio.
+        </p>
 
-        <div class="footer-bottom">
+        <span>
+          <i class="bi bi-heart-fill"></i>
+          Comunidad que transforma vidas.
+        </span>
 
-            <span>
-                Flor de Amatista | Moda circular con propósito.
-            </span>
+      </div>
 
-            <span>
-                © 2026 Todos los derechos reservados.
-            </span>
 
-        </div>
+      <div class="footer-column">
 
-    </footer>
-    <script>
-            (function initInfiniteCarousel() {
-                const track = document.getElementById('catalogTrack');
-                const prevBtn = document.getElementById('prevCatalogBtn');
-                const nextBtn = document.getElementById('nextCatalogBtn');
-                const container = document.getElementById('catalogCarouselSection');
-                const wrapper = document.getElementById('carouselWrapper');
-                if (!track || !prevBtn || !nextBtn || !wrapper) return;
+        <h3>SEDE Y HORARIOS</h3>
 
-                // Preserve original children and prepare clones for continuous circular buffer
-                const originalItems = Array.from(track.children);
-                const count = originalItems.length;
-                if (count === 0) return;
+        <p>
+          <i class="bi bi-geo-alt"></i>
+          Carrera 45 # 10-25, El Poblado.
+        </p>
 
-                // Clone before and after to create a seamless infinite circular ring
-                originalItems.forEach(item => {
-                    const cloneBefore = item.cloneNode(true);
-                    cloneBefore.classList.add('clone-before');
-                    cloneBefore.setAttribute('aria-hidden', 'true');
-                    track.insertBefore(cloneBefore, track.firstChild);
-                });
+        <p>Medellín, Antioquia, Colombia.</p>
 
-                originalItems.forEach(item => {
-                    const cloneAfter = item.cloneNode(true);
-                    cloneAfter.classList.add('clone-after');
-                    cloneAfter.setAttribute('aria-hidden', 'true');
-                    track.appendChild(cloneAfter);
-                });
+        <p>
+          <i class="bi bi-clock"></i>
+          Lunes a viernes: 8:00 a. m. – 5:00 p. m.
+        </p>
 
-                let currentIndex = count; // Start right at the first original slide
-                let isTransitioning = false;
-                let autoplayTimer = null;
-                const AUTOPLAY_INTERVAL = 3800;
-                const ANIMATION_DURATION = 450; // ms
+        <p>
+          <i class="bi bi-calendar"></i>
+          Sábados: 9:00 a. m. – 2:00 p. m.
+        </p>
 
-                function getSlideWidth() {
-                    const slide = track.querySelector('.carousel-slide-item');
-                    return slide ? slide.getBoundingClientRect().width : 300;
-                }
+        <p>Domingos y festivos: cerrado.</p>
 
-                function updateTrackPosition(withTransition = true) {
-                    const slideWidth = getSlideWidth();
-                    if (withTransition) {
-                        track.style.transition = `transform ${ANIMATION_DURATION}ms cubic-bezier(0.25, 1, 0.5, 1)`;
-                    } else {
-                        track.style.transition = 'none';
-                    }
-                    track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-                }
+      </div>
 
-                // Set initial position without animation
-                requestAnimationFrame(() => {
-                    updateTrackPosition(false);
-                });
 
-                function nextSlide() {
-                    if (isTransitioning) return;
-                    isTransitioning = true;
-                    currentIndex++;
-                    updateTrackPosition(true);
-                }
+      <div class="footer-column">
 
-                function prevSlide() {
-                    if (isTransitioning) return;
-                    isTransitioning = true;
-                    currentIndex--;
-                    updateTrackPosition(true);
-                }
+        <h3>COMUNIDAD Y ENLACES</h3>
 
-                track.addEventListener('transitionend', () => {
-                    isTransitioning = false;
-                    // If we walked into the cloned sets, jump instantaneously without transition to original range
-                    if (currentIndex >= count * 2) {
-                        currentIndex = count;
-                        updateTrackPosition(false);
-                    } else if (currentIndex < count) {
-                        currentIndex = count * 2 - 1;
-                        updateTrackPosition(false);
-                    }
-                });
+        <a href="./index.html">
+          <i class="bi bi-house"></i>
+          Inicio
+        </a>
 
-                nextBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    stopAutoplay();
-                    nextSlide();
-                    startAutoplay();
-                });
+        <a href="./paginas/catalogo.html">
+          <i class="bi bi-grid"></i>
+          Catálogo
+        </a>
 
-                prevBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    stopAutoplay();
-                    prevSlide();
-                    startAutoplay();
-                });
+        <a href="./paginas/donar.html">
+          <i class="bi bi-heart"></i>
+          Donaciones
+        </a>
 
-                // Handle touch & drag swipe gestures for mobile & desktop
-                let startX = 0;
-                let isDragging = false;
-                let currentTranslate = 0;
+        <a href="./paginas/nosotros.html">
+          <i class="bi bi-info-circle"></i>
+          Sobre nosotros
+        </a>
 
-                wrapper.addEventListener('touchstart', (e) => {
-                    stopAutoplay();
-                    startX = e.touches[0].clientX;
-                    isDragging = true;
-                }, { passive: true });
+      </div>
 
-                wrapper.addEventListener('touchmove', (e) => {
-                    if (!isDragging) return;
-                    currentTranslate = e.touches[0].clientX - startX;
-                }, { passive: true });
 
-                wrapper.addEventListener('touchend', () => {
-                    if (!isDragging) return;
-                    isDragging = false;
-                    if (currentTranslate < -40) {
-                        nextSlide();
-                    } else if (currentTranslate > 40) {
-                        prevSlide();
-                    }
-                    currentTranslate = 0;
-                    startAutoplay();
-                });
+      <div class="footer-column">
 
-                // Autoplay implementation with pause on hover
-                function startAutoplay() {
-                    stopAutoplay();
-                    autoplayTimer = setInterval(() => {
-                        nextSlide();
-                    }, AUTOPLAY_INTERVAL);
-                }
+        <h3>CONTACTO</h3>
 
-                function stopAutoplay() {
-                    if (autoplayTimer) {
-                        clearInterval(autoplayTimer);
-                        autoplayTimer = null;
-                    }
-                }
+        <a href="mailto:contacto@flordeamatista.example">
+          <i class="bi bi-envelope"></i>
+          contacto@flordeamatista.example
+        </a>
 
-                if (container) {
-                    container.addEventListener('mouseenter', stopAutoplay);
-                    container.addEventListener('mouseleave', startAutoplay);
-                    container.addEventListener('focusin', stopAutoplay);
-                    container.addEventListener('focusout', startAutoplay);
-                }
+        <a href="tel:+576040000000">
+          <i class="bi bi-telephone"></i>
+          (604) 000 0000
+        </a>
 
-                // Adapt on resize
-                let resizeDebounce;
-                window.addEventListener('resize', () => {
-                    clearTimeout(resizeDebounce);
-                    resizeDebounce = setTimeout(() => {
-                        updateTrackPosition(false);
-                    }, 100);
-                });
+        <p>
+          <i class="bi bi-chat-heart"></i>
+          ¡Estamos para ayudarte!
+        </p>
 
-                // Start running
-                startAutoplay();
-            })();
-    </script>
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <span>
+        Flor de Amatista | Moda circular con propósito.
+      </span>
+
+      <span>
+        © 2026 Todos los derechos reservados.
+      </span>
+
+    </div>
+
+  </footer>
+  <script>
+      (function initInfiniteCarousel() {
+        const track = document.getElementById('catalogTrack');
+        const prevBtn = document.getElementById('prevCatalogBtn');
+        const nextBtn = document.getElementById('nextCatalogBtn');
+        const container = document.getElementById('catalogCarouselSection');
+        const wrapper = document.getElementById('carouselWrapper');
+        if (!track || !prevBtn || !nextBtn || !wrapper) return;
+
+        // Preserve original children and prepare clones for continuous circular buffer
+        const originalItems = Array.from(track.children);
+        const count = originalItems.length;
+        if (count === 0) return;
+
+        // Clone before and after to create a seamless infinite circular ring
+        originalItems.forEach(item => {
+          const cloneBefore = item.cloneNode(true);
+          cloneBefore.classList.add('clone-before');
+          cloneBefore.setAttribute('aria-hidden', 'true');
+          track.insertBefore(cloneBefore, track.firstChild);
+        });
+
+        originalItems.forEach(item => {
+          const cloneAfter = item.cloneNode(true);
+          cloneAfter.classList.add('clone-after');
+          cloneAfter.setAttribute('aria-hidden', 'true');
+          track.appendChild(cloneAfter);
+        });
+
+        let currentIndex = count; // Start right at the first original slide
+        let isTransitioning = false;
+        let autoplayTimer = null;
+        const AUTOPLAY_INTERVAL = 3800;
+        const ANIMATION_DURATION = 450; // ms
+
+        function getSlideWidth() {
+          const slide = track.querySelector('.carousel-slide-item');
+          return slide ? slide.getBoundingClientRect().width : 300;
+        }
+
+        function updateTrackPosition(withTransition = true) {
+          const slideWidth = getSlideWidth();
+          if (withTransition) {
+            track.style.transition = `transform ${ANIMATION_DURATION}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+          } else {
+            track.style.transition = 'none';
+          }
+          track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        }
+
+        // Set initial position without animation
+        requestAnimationFrame(() => {
+          updateTrackPosition(false);
+        });
+
+        function nextSlide() {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          currentIndex++;
+          updateTrackPosition(true);
+        }
+
+        function prevSlide() {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          currentIndex--;
+          updateTrackPosition(true);
+        }
+
+        track.addEventListener('transitionend', () => {
+          isTransitioning = false;
+          // If we walked into the cloned sets, jump instantaneously without transition to original range
+          if (currentIndex >= count * 2) {
+            currentIndex = count;
+            updateTrackPosition(false);
+          } else if (currentIndex < count) {
+            currentIndex = count * 2 - 1;
+            updateTrackPosition(false);
+          }
+        });
+
+        nextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          stopAutoplay();
+          nextSlide();
+          startAutoplay();
+        });
+
+        prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          stopAutoplay();
+          prevSlide();
+          startAutoplay();
+        });
+
+        // Handle touch & drag swipe gestures for mobile & desktop
+        let startX = 0;
+        let isDragging = false;
+        let currentTranslate = 0;
+
+        wrapper.addEventListener('touchstart', (e) => {
+          stopAutoplay();
+          startX = e.touches[0].clientX;
+          isDragging = true;
+        }, { passive: true });
+
+        wrapper.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          currentTranslate = e.touches[0].clientX - startX;
+        }, { passive: true });
+
+        wrapper.addEventListener('touchend', () => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (currentTranslate < -40) {
+            nextSlide();
+          } else if (currentTranslate > 40) {
+            prevSlide();
+          }
+          currentTranslate = 0;
+          startAutoplay();
+        });
+
+        // Autoplay implementation with pause on hover
+        function startAutoplay() {
+          stopAutoplay();
+          autoplayTimer = setInterval(() => {
+            nextSlide();
+          }, AUTOPLAY_INTERVAL);
+        }
+
+        function stopAutoplay() {
+          if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+          }
+        }
+
+        if (container) {
+          container.addEventListener('mouseenter', stopAutoplay);
+          container.addEventListener('mouseleave', startAutoplay);
+          container.addEventListener('focusin', stopAutoplay);
+          container.addEventListener('focusout', startAutoplay);
+        }
+
+        // Adapt on resize
+        let resizeDebounce;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeDebounce);
+          resizeDebounce = setTimeout(() => {
+            updateTrackPosition(false);
+          }, 100);
+        });
+
+        // Start running
+        startAutoplay();
+      })();
+  </script>
 
 </body>
 
